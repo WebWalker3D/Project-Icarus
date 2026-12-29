@@ -7,6 +7,12 @@ features DJI never gave this model: a live map, waypoint-style photo missions
 tilt readout, and manual virtual-stick flight — all driven by the phone/tablet and sent
 down the controller's cable.
 
+![The app's live overlay composited onto a real aerial from the drone](docs/img/aerial_tracking.jpg)
+
+<sub>*Illustration — the app's live overlay (on-device detection + telemetry) composited onto a
+real aerial shot by the drone, to show the look. Houses are blurred and all image metadata is
+stripped. Genuine, unretouched in-app screenshots are further down.*</sub>
+
 The Mini 4K (like the Mini 2 SE, Flip and Neo) was left out of DJI's SDK, so Litchi,
 Dronelink and friends cannot fly it. This project skips the SDK entirely and speaks DJI's
 **DUML** protocol straight over the controller's USB/AOA link.
@@ -128,6 +134,39 @@ an explicit "I take responsibility" confirmation, resets to off on every app sta
 shows a 120 m warning. It does **not** change the aircraft's firmware limit — the app still
 reads that limit and tells you to change it in DJI Fly yourself if you really mean to.
 Tracking and missions stay disabled in mountain mode.
+
+---
+
+## Screenshots
+
+**Map mission planner — built into the app.** Draw an area for a photo grid (orthophoto or
+oblique meander) or drop a point to orbit; the app then flies every waypoint itself, since the
+Mini 4K accepts no native mission uploads. These are real, unretouched screenshots from the
+tablet (map data © basemap.de / BKG, © OpenStreetMap; a random Berlin location is shown).
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/planner_grid.png" alt="Area mapping-grid mission"><br><sub><em>Area → orthophoto grid. Line spacing is derived from the overlap and altitude you set — 96 photos, ~1.2 km, ~17 min here.</em></sub></td>
+<td width="50%"><img src="docs/img/planner_circle.png" alt="Orbit mission"><br><sub><em>Point → orbit. The gimbal faces the centre and takes a photo at every step around the circle.</em></sub></td>
+</tr>
+</table>
+
+**In-app menus** — flight profiles with a return-battery estimate, the camera menu, and the
+radio page (with the root-only "refuse charging" option that spares the controller's battery,
+and one-tap live-view streaming to VLC on the LAN). Real screenshots:
+
+<table>
+<tr>
+<td width="33%"><img src="docs/img/menu_flight.png" alt="Flight settings menu"></td>
+<td width="33%"><img src="docs/img/menu_camera.png" alt="Camera menu"></td>
+<td width="33%"><img src="docs/img/menu_radio.png" alt="Radio and link settings menu"></td>
+</tr>
+</table>
+
+**Live HUD** — a DJI-Fly-style overlay (status pill, flight data, home-radar, and a Sony-style
+gimbal-tilt strip). Shown here composited onto a real aerial, to illustrate the look:
+
+![Live HUD overlay on an aerial](docs/img/aerial_hud.jpg)
 
 ---
 
