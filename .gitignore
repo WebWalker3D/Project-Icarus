@@ -1,0 +1,10 @@
+# fetched runtime deps (run fetch-deps.sh)
+app/lib/
+# build artifacts
+app/build/
+app/*.apk
+app/*.apk.idsig
+app/debug.keystore
+# python
+__pycache__/
+*.pyc

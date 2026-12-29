@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini4K Gitter-Planer</title>
+<link rel="stylesheet" href="leaflet/leaflet.css"/>
+<style>
+  :root{--bg:#0d0f12;--pan:#14171c;--ac:#2d7ff9;--gr:#2dff9f;--tx:#e8eaed;--mut:#8a93a0;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,sans-serif}
+  #wrap{display:flex;height:100%}
+  #map{flex:1;min-width:0}
+  #side{width:360px;background:var(--pan);padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+  #side>*{flex-shrink:0}
+  h1{font-size:16px;margin:0 0 4px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:10px 0 2px}
+  label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
+  input,select{background:#0d0f12;color:var(--tx);border:1px solid #2a2f37;border-radius:6px;padding:5px 7px;width:120px}
+  button{background:#232a33;color:var(--tx);border:0;border-radius:7px;padding:9px;cursor:pointer;font-size:13px}
+  button:hover{background:#2c343f}
+  button.pri{background:var(--ac)}
+  button.gr{background:#1f6b32}
+  .row{display:flex;gap:8px}.row button{flex:1}
+  .seg{display:flex;border:1px solid #2a2f37;border-radius:7px;overflow:hidden}
+  .seg button{flex:1;border-radius:0;background:transparent}
+  .seg button.on{background:var(--ac)}
+  #stat{font-size:12px;color:var(--mut);white-space:pre-wrap;background:#0d0f12;border-radius:6px;padding:8px;min-height:40px}
+  #out{font:11px/1.35 monospace;background:#0d0f12;border-radius:6px;padding:8px;max-height:180px;overflow:auto;white-space:pre-wrap;color:var(--gr)}
+  .hint{font-size:11px;color:var(--mut)}
+  .warn{color:#ffb454}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="map"></div>
+  <div id="side">
+    <div>
+      <h1>Mini 4K · Gitter-Planer</h1>
+      <div class="hint">Plant Luftbild-Gitter (Orthofoto oder Oblique) und Kreise. Datei herunterladen, dann in der App „Mini4K Brücke“ unter <b>Mission → Datei aus Downloads laden</b> öffnen.</div>
+    </div>
+
+    <div class="seg" id="modus">
+      <button data-m="gitter" class="on">Gitter</button>
+      <button data-m="kreis">Kreis</button>
+    </div>
+
+    <div id="p-gitter">
+      <h2>Fläche</h2>
+      <div class="row">
+        <button id="draw">▭ Rechteck zeichnen</button>
+        <button id="clr">Löschen</button>
+      </div>
+      <h2>Aufnahme</h2>
+      <div class="seg" id="aufnahme">
+        <button data-a="orthofoto" class="on">Orthofoto</button>
+        <button data-a="oblique">Oblique</button>
+        <button data-a="">Kamera frei</button>
+      </div>
+      <div class="hint" id="a_text" style="margin:6px 0"></div>
+      <div id="a_schraeg" style="display:none">
+        <label>Kamerawinkel (°)<input id="g_neig" type="number" value="-45" min="-90" max="20"></label>
+        <label>Dazu senkrecht<select id="g_senk"><option value="">nein</option><option value="1">ja, ein 5. Foto</option></select></label>
+      </div>
+      <label id="a_ruhe">Kamera zwischen den Fotos (°)<input id="g_ruhe" type="number" value="-10" min="-90" max="20"></label>
+      <h2>Parameter</h2>
+      <label>Höhe (m)<input id="g_alt" type="number" value="30" min="5" max="120"></label>
+      <label>Bahnabstand (m)<input id="g_spacing" type="number" value="15" min="2" max="100"></label>
+      <label>Bahn-Winkel (°)<input id="g_angle" type="number" value="0" min="0" max="179"></label>
+      <label>Tempo (m/s)<input id="g_speed" type="number" value="4" min="1" max="15"></label>
+      <label>Foto alle (m)<input id="g_photo" type="number" value="8" min="0" max="200"></label>
+      <label>Ende<select id="g_finish"><option value="gohome">Heimflug</option><option value="land">Landen</option><option value="none">Schweben</option></select></label>
+      <div class="hint">„Foto alle“ setzt zusätzliche Wegpunkte auf die Bahnen, 0 = nur an den Enden. Fotografiert wird an jedem Wegpunkt.</div>
+    </div>
+
+    <div id="p-kreis" style="display:none">
+      <h2>Kreis</h2>
+      <div class="row"><button id="setc">◉ Mittelpunkt setzen</button><button id="clrc">Löschen</button></div>
+      <label>Radius (m)<input id="k_rad" type="number" value="30" min="5" max="500"></label>
+      <label>Höhe (m)<input id="k_alt" type="number" value="30" min="5" max="120"></label>
+      <label>Winkeltempo (°/s)<input id="k_as" type="number" value="10" min="1" max="30"></label>
+      <label>Richtung<select id="k_dir"><option value="cw">im Uhrzeigersinn</option><option value="ccw">gegen UZS</option></select></label>
+      <div class="hint">HotPoint: die Drohne fliegt den Kreis und schaut automatisch zum Mittelpunkt — genau für Fotogrammetrie-Umkreisen.</div>
+    </div>
+
+    <h2>Status</h2>
+    <div id="stat">—</div>
+
+    <div class="row">
+      <button id="gen" class="pri">Berechnen</button>
+      <button id="dl" class="gr">Datei herunterladen</button>
+    </div>
+    <div id="out">noch nichts berechnet</div>
+    <div class="hint warn">⚠️ Nur im Freien, offenes Feld, RC griffbereit. Höhen-/Zonengrenzen gelten weiter.</div>
+  </div>
+</div>
+
+<script src="leaflet/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([52.5186, 13.3762], 16); // default start location
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OSM'}).addTo(map);
+
+let modus='gitter', rect=null, drawing=false, p0=null;
+let center=null, circle=null, settingC=false;
+let layer=L.layerGroup().addTo(map);     // berechnete Geometrie
+let mission=null;
+
+// ---- Mode-Umschalter ----
+document.querySelectorAll('#modus button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#modus button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); modus=b.dataset.m;
+  document.getElementById('p-gitter').style.display = modus==='gitter'?'':'none';
+  document.getElementById('p-kreis').style.display  = modus==='kreis'?'':'none';
+  layer.clearLayers(); mission=null; out('umgeschaltet auf '+modus);
+});
+
+// ---- Aufnahme: Orthofoto, Oblique oder Kamera frei ----
+let aufnahme='orthofoto';
+const el=id=>document.getElementById(id);
+const A_TEXT={orthofoto:'Ein Foto je Wegpunkt, immer senkrecht nach unten.',
+  oblique:'Vier Fotos je Wegpunkt nach Nord, Ost, Süd und West. −90 = senkrecht nach unten, 0 = waagerecht, 20 = nach oben.',
+  '':'Ein Foto je Wegpunkt. Die App lässt die Kamera in Ruhe, den Winkel stellst du am Rädchen ein.'};
+function zeigAufnahme(){
+  document.querySelectorAll('#aufnahme button').forEach(b=>b.classList.toggle('on',b.dataset.a===aufnahme));
+  el('a_text').textContent=A_TEXT[aufnahme];
+  el('a_schraeg').style.display=aufnahme==='oblique'?'':'none';
+  el('a_ruhe').style.display=aufnahme?'':'none';
+}
+document.querySelectorAll('#aufnahme button').forEach(b=>b.onclick=()=>{aufnahme=b.dataset.a;zeigAufnahme();veraltet();});
+zeigAufnahme();
+const inWorten=g=>g===0?'waagerecht':Math.abs(g)+'° nach '+(g<0?'unten':'oben');
+// Sekunden für s Meter von Halt zu Halt, wie in der App (Plan.strecke)
+function strecke(s,v){let r=s,u=0,t=0;while(r>0.35){if(u>=v&&r>60){t+=(r-60)/v;r=60;}u=Math.min(v,Math.sqrt(2.4*r),0.6*r,u+0.15);r-=Math.max(0.05,u)*0.1;t+=0.1;}return t;}
+
+// ---- Geo-Helfer (lokale Meter-Ebene um einen Bezugspunkt) ----
+const R=6378137;
+function toXY(lat,lon,lat0,lon0){
+  const x=(lon-lon0)*Math.PI/180*R*Math.cos(lat0*Math.PI/180);
+  const y=(lat-lat0)*Math.PI/180*R; return [x,y];
+}
+function toLL(x,y,lat0,lon0){
+  const lat=lat0 + (y/R)*180/Math.PI;
+  const lon=lon0 + (x/(R*Math.cos(lat0*Math.PI/180)))*180/Math.PI;
+  return [lat,lon];
+}
+
+// ---- Rechteck zeichnen ----
+document.getElementById('draw').onclick=()=>{drawing=true;p0=null;stat('Klicke zwei Ecken des Rechtecks.');};
+document.getElementById('clr').onclick=()=>{if(rect){map.removeLayer(rect);rect=null;}layer.clearLayers();mission=null;stat('Fläche gelöscht.');};
+document.getElementById('setc').onclick=()=>{settingC=true;stat('Klicke den Mittelpunkt.');};
+document.getElementById('clrc').onclick=()=>{if(circle){map.removeLayer(circle);circle=null;}center=null;layer.clearLayers();mission=null;stat('Kreis gelöscht.');};
+
+map.on('click',e=>{
+  if(drawing){
+    if(!p0){p0=e.latlng;stat('zweite Ecke…');}
+    else{
+      if(rect)map.removeLayer(rect);
+      rect=L.rectangle([p0,e.latlng],{color:'#2d7ff9',weight:2,fillOpacity:.08}).addTo(map);
+      drawing=false;stat('Rechteck gesetzt. „Berechnen“ drücken.');
+    }
+  } else if(settingC){
+    center=e.latlng;settingC=false;
+    if(circle)map.removeLayer(circle);
+    const rad=+document.getElementById('k_rad').value;
+    circle=L.circle(center,{radius:rad,color:'#2dff9f',weight:2,fillOpacity:.05}).addTo(map);
+    stat('Mittelpunkt gesetzt. „Berechnen“ drücken.');
+  }
+});
+document.getElementById('k_rad').oninput=()=>{if(circle&&center)circle.setRadius(+document.getElementById('k_rad').value);};
+
+// ---- Gitter berechnen (Mäander) ----
+function genGitter(){
+  if(!rect){stat('Erst ein Rechteck zeichnen.');return;}
+  const b=rect.getBounds(), lat0=b.getCenter().lat, lon0=b.getCenter().lng;
+  const corners=[b.getSouthWest(),b.getSouthEast(),b.getNorthEast(),b.getNorthWest()]
+      .map(c=>toXY(c.lat,c.lng,lat0,lon0));
+  const alt=+document.getElementById('g_alt').value;
+  const sp=+document.getElementById('g_spacing').value;
+  const ang=+document.getElementById('g_angle').value*Math.PI/180;
+  const photo=+document.getElementById('g_photo').value;
+  const ca=Math.cos(-ang), sa=Math.sin(-ang);
+  // in Bahn-Koordinaten drehen
+  const rot=corners.map(([x,y])=>[x*ca - y*sa, x*sa + y*ca]);
+  const xs=rot.map(p=>p[0]), ys=rot.map(p=>p[1]);
+  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
+  if(!(sp>=2)){mission=null;stat('⚠️ Bahnabstand muss mindestens 2 m sein.');return;}
+  const lines=[]; let i=0;
+  for(let x=minx; x<=maxx+0.01; x+=sp){
+    // Bahn auf das gezeichnete Rechteck zuschneiden, damit auch gedrehte Gitter innerhalb bleiben
+    const ys2=[];
+    for(let e=0;e<4;e++){const p=rot[e],q=rot[(e+1)%4],lo=Math.min(p[0],q[0]),hi=Math.max(p[0],q[0]);
+      if(hi-lo<1e-6){if(Math.abs(x-lo)<0.02)ys2.push(p[1],q[1]);}
+      else if(x>=lo-1e-6&&x<=hi+1e-6)ys2.push(p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0]));}
+    if(!ys2.length)continue;
+    const y1=Math.min(...ys2),y2=Math.max(...ys2); if(y2-y1<1)continue;
+    let a=[x,y1], b2=[x,y2];
+    if(i%2) [a,b2]=[b2,a];        // Mäander
+    lines.push(a,b2); i++;
+  }
+  // zurückdrehen + optional Fotopunkte einfügen
+  const cb=Math.cos(ang), sb=Math.sin(ang);
+  let wps=[];
+  for(let k=0;k<lines.length;k+=2){
+    let seg=[lines[k],lines[k+1]];
+    let pts=[seg[0]];
+    if(photo>0){
+      const dx=seg[1][0]-seg[0][0], dy=seg[1][1]-seg[0][1], len=Math.hypot(dx,dy);
+      const n=Math.max(1,Math.floor(len/photo));
+      for(let j=1;j<=n;j++) pts.push([seg[0][0]+dx*j/n, seg[0][1]+dy*j/n]);
+    } else pts.push(seg[1]);
+    for(const [rx,ry] of pts){
+      const x=rx*cb - ry*sb, y=rx*sb + ry*cb;
+      const [la,lo]=toLL(x,y,lat0,lon0);
+      wps.push({lat:+la.toFixed(7),lon:+lo.toFixed(7),hoehe:alt,foto:true});
+    }
+  }
+  layer.clearLayers();
+  L.polyline(wps.map(w=>[w.lat,w.lon]),{color:'#2dff9f',weight:2}).addTo(layer);
+  wps.forEach((w,idx)=>L.circleMarker([w.lat,w.lon],{radius:3,color:idx===0?'#ffb454':'#2d7ff9'}).addTo(layer));
+  if(wps.length<2){mission=null;out('keine Datei');stat('⚠️ Fläche zu klein.');return;}
+  if(wps.length>999){mission=null;out('keine Datei: zu viele Wegpunkte');stat('⚠️ '+wps.length+' Wegpunkte, höchstens 999 erlaubt. Bahnabstand vergrößern oder Fläche verkleinern.');return;}
+  const neig=el('g_neig').valueAsNumber, ruhe=el('g_ruhe').valueAsNumber, schraeg=aufnahme==='oblique';
+  if(!grenzen([['Höhe',alt,5,120],['Tempo',+document.getElementById('g_speed').value,1,15],['Bahnabstand',sp,2,100],
+     ...(aufnahme?[['Kamera zwischen den Fotos',ruhe,-90,20]]:[]),...(schraeg?[['Kamerawinkel',neig,-90,20]]:[])]))return;
+  mission={typ:'gitter',hoehe_m:alt,tempo_ms:+document.getElementById('g_speed').value,
+           ende:document.getElementById('g_finish').value,wegpunkte:wps};
+  let je=1;
+  if(aufnahme){
+    mission.name=schraeg?'Oblique':'Orthofoto'; mission.aufnahme=aufnahme; mission.ruhe=ruhe; mission.kamera='Kamera senkrecht nach unten (90°)';
+    if(schraeg){
+      mission.neigung=neig; mission.senkrecht=!!el('g_senk').value; je=mission.senkrecht&&neig>-90?5:4;
+      mission.kamera='Je Punkt 4 Fotos nach Nord, Ost, Süd, West, '+inWorten(neig)+(je===5?', dazu 1 senkrecht':'');
+      const l=Math.min(4,sp*0.3);
+      L.polyline(wps.flatMap(w=>[[[-l,0],[l,0]],[[0,-l],[0,l]]].map(s=>s.map(([x,y])=>toLL(x,y,w.lat,w.lon)))),{color:'#ffffff',weight:1.5}).addTo(layer);
+    }
+  }
+  const dist=bahnLaenge(wps); let zeit=wps.length*(je===1?2.6:26.5+(je-4)*5.5);
+  for(let i=1;i<wps.length;i++)zeit+=strecke(bahnLaenge([wps[i-1],wps[i]]),mission.tempo_ms);
+  stat(`${wps.length} Wegpunkte, ${je*wps.length} Fotos, ${Math.round(dist)} m Flugweg, etwa ${Math.ceil(zeit/60)} min.`+(zeit>18*60?`\nReicht nicht mit einem Akku, etwa ${Math.ceil(zeit/60/18)}. Nach dem Wechsel geht es am letzten Punkt weiter.`:'')+(aufnahme&&!(photo>0)?'\n⚠️ Nur an den Bahnenden Fotos. Für ein lückenloses Luftbild „Foto alle“ setzen.':''));
+  showJSON();
+}
+function bahnLaenge(w){let d=0;for(let i=1;i<w.length;i++){const a=toXY(w[i-1].lat,w[i-1].lon,w[0].lat,w[0].lon),b=toXY(w[i].lat,w[i].lon,w[0].lat,w[0].lon);d+=Math.hypot(b[0]-a[0],b[1]-a[1]);}return d;}
+
+// ---- Kreis berechnen ----
+function genKreis(){
+  if(!center){stat('Erst Mittelpunkt setzen.');return;}
+  if(!grenzen([['Radius',+document.getElementById('k_rad').value,5,500],['Höhe',+document.getElementById('k_alt').value,5,120],['Winkeltempo',+document.getElementById('k_as').value,1,30]]))return;
+  mission={typ:'kreis',kreis:{
+    lat:+center.lat.toFixed(7),lon:+center.lng.toFixed(7),
+    radius_m:+document.getElementById('k_rad').value,
+    hoehe_m:+document.getElementById('k_alt').value,
+    winkel_degs:+document.getElementById('k_as').value,
+    richtung:document.getElementById('k_dir').value}};
+  const u=2*Math.PI*mission.kreis.radius_m, t=360/mission.kreis.winkel_degs;
+  stat(`Kreis: r=${mission.kreis.radius_m} m, Umfang ~${Math.round(u)} m, 1 Umlauf ~${Math.round(t)} s. Drohne schaut zum Zentrum.`);
+  showJSON();
+}
+
+document.getElementById('gen').onclick=()=> modus==='gitter'?genGitter():genKreis();
+document.getElementById('dl').onclick=()=>{
+  if(!mission){stat('Erst „Berechnen“.');return;}
+  const blob=new Blob([JSON.stringify(mission,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=dateiname();document.body.appendChild(a);a.click();a.remove();
+  stat('Heruntergeladen: '+a.download);
+};
+function grenzen(l){for(const [n,v,a,b] of l)if(!(v>=a&&v<=b)){mission=null;out('keine Datei');stat('⚠️ '+n+' muss zwischen '+a+' und '+b+' liegen.');return false;}return true;}
+function dateiname(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `mission-${mission.typ}-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`;}
+// Geänderte Werte machen das alte Ergebnis ungültig: sonst lädt man versehentlich die vorige Mission.
+function veraltet(){if(mission){mission=null;layer.clearLayers();out('Werte geändert');stat('Werte geändert, bitte neu berechnen.');}}
+document.querySelectorAll('#side input,#side select').forEach(e=>e.addEventListener('input',veraltet));
+function showJSON(){document.getElementById('out').textContent=JSON.stringify(mission,null,1);}
+function stat(s){document.getElementById('stat').textContent=s;}
+function out(s){document.getElementById('out').textContent=s;}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+package de.mini4k.bruecke;
+
+import android.graphics.*;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.*;
+import java.util.*;
+
+/** Missionsplaner in der App: Karte links, Auswahl und Regler rechts (hochkant unten). Sendet nichts an die Drohne. */
+final class Planer implements KartenView.Gast {
+    final MainActivity m; final Plan plan=new Plan(); final FrameLayout sicht; final KartenView karte; final Kartendaten daten;
+    private final LinearLayout knoepfe, feld, inhalt; private final Button fertig; private final TextView ergebnis, warnung; private Plan.Ergebnis e=new Plan.Ergebnis(); private final Deque<String> zurueck=new ArrayDeque<>();
+    private final RundKnopf kEbene, kSichern; private volatile boolean sichert=false; private int hausStand=-1; private String vorZug=null;
+    private static final int GRUEN=0xff37d67a, GELB=0xffffb02e;
+
+    Planer(MainActivity m){ this.m=m; daten=new Kartendaten(new java.io.File(m.getFilesDir(),"karten"),()->m.ui.post(this::nachgeladen)); sicht=new FrameLayout(m); sicht.setClickable(true); sicht.setBackgroundColor(0xff14181d);
+        karte=new KartenView(m,daten,this); sicht.addView(karte);
+        knoepfe=new LinearLayout(m); knoepfe.setOrientation(LinearLayout.VERTICAL); m.rund(knoepfe,Symbol.KREUZ,"Schließen",v -> zu()); kEbene=m.rund(knoepfe,Symbol.EBENE,"Karte",v -> { karte.ebene=1-karte.ebene; ebene(); karte.invalidate(); });
+        m.rund(knoepfe,Symbol.ZIEL,"Drohne",v -> zurDrohne()); kSichern=m.rund(knoepfe,Symbol.SICHERN,"Speichern",v -> sichere()); sicht.addView(knoepfe);
+        feld=new LinearLayout(m); feld.setOrientation(LinearLayout.VERTICAL); feld.setBackgroundColor(0xff14181d); feld.setClickable(true); feld.setPadding(m.dp(16),m.dp(10),m.dp(16),m.dp(12));
+        ScrollView s=new ScrollView(m); inhalt=new LinearLayout(m); inhalt.setOrientation(LinearLayout.VERTICAL); s.addView(inhalt); feld.addView(s,new LinearLayout.LayoutParams(-1,0,1));
+        ergebnis=m.text(14,0xffffffff); ergebnis.setLineSpacing(m.dp(3),1); ergebnis.setPadding(0,m.dp(10),0,m.dp(4)); feld.addView(ergebnis); warnung=m.text(13,GELB); warnung.setPadding(0,0,0,m.dp(6)); feld.addView(warnung);
+        LinearLayout z=new LinearLayout(m); z.addView(m.knopf("Zurück",MainActivity.FELD,v -> einsZurueck()),new LinearLayout.LayoutParams(0,m.dp(48),1)); LinearLayout.LayoutParams l=new LinearLayout.LayoutParams(0,m.dp(48),1); l.leftMargin=m.dp(8); z.addView(m.knopf("Leeren",MainActivity.FELD,v -> leere()),l);
+        l=new LinearLayout.LayoutParams(0,m.dp(48),1.7f); l.leftMargin=m.dp(8); z.addView(fertig=m.knopf("Übernehmen",MainActivity.BLAU,v -> uebernimm()),l); feld.addView(z); sicht.addView(feld);
+        sicht.setVisibility(View.GONE); lade(); ebene(); baue(); }
+    private void ebene(){ kEbene.setze(Symbol.EBENE,karte.ebene==Kartendaten.LUFT?"Karte":"Luftbild",RundKnopf.GLAS,0xffffffff); }
+
+    boolean offen(){ return sicht.getVisibility()==View.VISIBLE; }
+    void auf(){ if(karteLeer&&ort()!=null) zurDrohne(); sicht.setVisibility(View.VISIBLE); if(m.flach()) m.lage(); rechne(); }
+    void zu(){ merke(); sicht.setVisibility(View.GONE); if(m.flach()) m.lage(); m.zeige(); }
+    void lage(boolean hoch){ int b=m.dp(370), h=m.dp(430), u=m.dp(84); sicht.setLayoutParams(m.platz(-1,-1,Gravity.TOP,0,m.dp(48),0,0));
+        karte.setLayoutParams(m.platz(-1,-1,Gravity.TOP,0,0,hoch?0:b,hoch?h+u:0)); feld.setLayoutParams(hoch?m.platz(-1,h,Gravity.BOTTOM,0,0,0,u):m.platz(b,-1,Gravity.RIGHT,0,0,0,0)); knoepfe.setLayoutParams(m.platz(-2,-2,Gravity.TOP|Gravity.LEFT,m.dp(10),m.dp(14),0,0)); }
+    /** 4x je Sekunde, solange offen: Drohne bewegt sich, Hinweise altern. */
+    void takt(){ if(offen()){ karte.invalidate(); } }
+    private boolean drohneDa(){ return m.frisch(m.osdMs)&&m.sats>=6&&(m.lat!=0||m.lon!=0); }
+    private double[] ort(){ return drohneDa()?new double[]{m.lat,m.lon}:m.heimOk&&(m.heimLat!=0||m.heimLon!=0)?new double[]{m.heimLat,m.heimLon}:null; }
+    private void zurDrohne(){ double[] o=ort(); if(o==null){ m.sys("Noch keine Position von der Drohne"); return; } karteLeer=false; karte.hin(o[0],o[1],Math.max(karte.zoom,18.5)); }
+
+    // ---- Regler ----
+    private void baue(){ inhalt.removeAllViews(); m.wahl(inhalt,Plan.NAME,plan.art,i -> { plan.art=i; zurueck.clear(); baue(); rechne(); });
+        TextView t=m.text(13,0xffa9b3bd); t.setLineSpacing(m.dp(2),1); t.setPadding(0,m.dp(8),0,m.dp(2)); inhalt.addView(t);
+        switch(plan.art){
+            case Plan.FLAECHE: t.setText(plan.schraeg?"Vier Schrägbilder je Punkt, eins in jede Himmelsrichtung. Ecken antippen, zum Ändern ziehen.":"Ein Bild je Punkt, immer senkrecht nach unten. Ecken antippen, zum Ändern ziehen.");
+                m.wahl(inhalt,new String[]{"Orthofoto","Oblique"},plan.schraeg?1:0,i -> { plan.schraeg=i==1; baue(); rechne(); });
+                if(plan.schraeg){ regler("Kamerawinkel",20,-90,-5,plan.sWinkel,"°",v -> plan.sWinkel=v); m.wahl(inhalt,new String[]{"Nur schräg","Dazu senkrecht"},plan.senkrecht?1:0,i -> { plan.senkrecht=i==1; baue(); rechne(); }); }
+                regler("Kamera zwischen den Fotos",20,-90,-5,plan.ruhe,"°",v -> plan.ruhe=v); regler("Höhe",10,115,1,plan.fHoehe,"m",v -> plan.fHoehe=v);
+                if(plan.schraeg){ regler("Überlappung längs",30,90,5,plan.sLaengs,"%",v -> plan.sLaengs=v); regler("Überlappung quer",30,90,5,plan.sQuer,"%",v -> plan.sQuer=v); }
+                else { regler("Überlappung längs",50,90,5,plan.laengs,"%",v -> plan.laengs=v); regler("Überlappung quer",40,90,5,plan.quer,"%",v -> plan.quer=v); } regler("Bahnrichtung",-5,175,5,plan.richtung<0?-5:plan.richtung,"°",v -> plan.richtung=v<0?-1:v); regler("Tempo",1,10,1,plan.fTempo,"m/s",v -> plan.fTempo=v); break;
+            case Plan.GEBAEUDE: t.setText("Gebäude antippen: Fotos ringsum, Blick zur Fassade.");
+                regler("Höhe",6,60,1,plan.gHoehe,"m",v -> plan.gHoehe=v); regler("Abstand zur Wand",8,50,1,plan.abstand,"m",v -> plan.abstand=v); regler("Runden",1,4,1,plan.runden,"",v -> { boolean neu=(v>1)!=(plan.runden>1); plan.runden=v; if(neu) inhalt.post(this::baue); }); if(plan.runden>1) regler("Unterste Runde",5,50,1,plan.gUnten,"m",v -> plan.gUnten=v); regler("Fotos je Runde",8,120,1,plan.gFotos,"",v -> plan.gFotos=v); regler("Tempo",1,6,1,plan.gTempo,"m/s",v -> plan.gTempo=v); break;
+            case Plan.KREIS: t.setText("Mitte antippen, Radius am Rand ziehen. 0 Fotos = Kreisen ohne Halt.");
+                regler("Radius",8,200,1,plan.radius,"m",v -> plan.radius=v); regler("Höhe",6,115,1,plan.kHoehe,"m",v -> plan.kHoehe=v); regler("Fotos",0,180,6,plan.kFotos,"",v -> plan.kFotos=v); regler("Tempo",1,10,1,plan.kTempo,"m/s",v -> plan.kTempo=v); m.wahl(inhalt,new String[]{"Rechtsherum","Linksherum"},plan.uhr?0:1,i -> { plan.uhr=i==0; baue(); rechne(); }); break;
+            default: t.setText("Wegpunkte der Reihe nach antippen, zum Ändern ziehen.");
+                regler("Höhe",6,115,1,plan.pHoehe,"m",v -> plan.pHoehe=v); regler("Tempo",1,10,1,plan.pTempo,"m/s",v -> plan.pTempo=v); m.wahl(inhalt,new String[]{"Fotos","Ohne Fotos"},plan.pFoto?0:1,i -> { plan.pFoto=i==0; baue(); rechne(); }); }
+        if(!(plan.art==Plan.KREIS&&plan.kFotos<1)){ TextView a=m.text(14,0xffffffff); a.setText("Danach"); a.setPadding(0,m.dp(12),0,m.dp(6)); inhalt.addView(a); m.wahl(inhalt,new String[]{"Schweben","Zurück","Landen"},plan.ende[plan.art],i -> { plan.ende[plan.art]=i; baue(); rechne(); }); }
+        regler("Weg zur Mission höchstens",MainActivity.ANFLUG_MIN,MainActivity.ANFLUG_MAX,100,m.maxAnflug,"m",v -> m.setzeAnflug((int)v)); }
+    private void regler(String n,int von,int bis,int schritt,double wert,String einheit,java.util.function.DoubleConsumer ziel){
+        LinearLayout z=new LinearLayout(m); z.setPadding(0,m.dp(8),0,0); TextView a=m.text(14,0xffffffff), b=m.text(14,0xffffffff); a.setText(n); b.setGravity(Gravity.RIGHT); b.setTypeface(Typeface.create("sans-serif-medium",0)); z.addView(a); z.addView(b,new LinearLayout.LayoutParams(0,-2,1)); inhalt.addView(z);
+        java.util.function.IntConsumer zeig=v -> b.setText(n.equals("Bahnrichtung")&&v<0?"automatisch":v+(einheit.isEmpty()?"":einheit.equals("°")?"°":" "+einheit)); SeekBar s=new SeekBar(m); s.setMax((bis-von)/schritt); s.setProgress((int)Math.round((wert-von)/schritt)); zeig.accept(von+s.getProgress()*schritt); s.setContentDescription(n);
+        s.setProgressTintList(android.content.res.ColorStateList.valueOf(MainActivity.BLAU)); s.setThumbTintList(android.content.res.ColorStateList.valueOf(0xffffffff)); s.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0x80ffffff));
+        s.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){ public void onProgressChanged(SeekBar q,int i,boolean u){ if(!u) return; int v=von+i*schritt; zeig.accept(v); ziel.accept(v); rechne(); } public void onStartTrackingTouch(SeekBar q){} public void onStopTrackingTouch(SeekBar q){ if(n.equals("Fotos")) baue(); } });
+        inhalt.addView(s,new LinearLayout.LayoutParams(-1,m.dp(32))); }
+
+    // ---- Ergebnis ----
+    private List<Kartendaten.Haus> nah(){ List<Kartendaten.Haus> r=new ArrayList<>(); for(List<Kartendaten.Haus> l:daten.haeuser.values()) r.addAll(l); return r; }
+    private void rechne(){ List<double[][]> u=new ArrayList<>(); List<Double> h=new ArrayList<>(); for(Kartendaten.Haus x:nah()){ u.add(x.u); h.add(x.hoehe); }
+        e=plan.rechne(ort(),u,h); String t, w=e.warnung; double[] o=ort();
+        if(e.fehler!=null) t=e.fehler; else { t=(plan.art==Plan.KREIS&&e.stetig?"Eine Runde "+dauer(e.dauer):(e.je>1?e.wp.size()+" Punkte · "+e.je*e.wp.size()+" Fotos":e.wp.size()+(e.foto?" Fotos":" Punkte"))+" · "+Math.round(e.weg)+" m · etwa "+dauer(e.dauer))+(e.kamera.isEmpty()?"":"\n"+e.kamera)+(e.text.isEmpty()?"":"\n"+e.text);
+            double f=o==null?0:Plan.meter(o,plan.art==Plan.KREIS&&e.stetig?plan.mitte:e.wp.get(0)); String x=f>m.maxAnflug?"Der erste Punkt ist "+MainActivity.weit(f)+" entfernt, eingestellt sind höchstens "+MainActivity.weit(m.maxAnflug)+".":f>Flieger.WEIT?anflug(f):""; if(!x.isEmpty()) w+=(w.isEmpty()?"":"\n")+x; }
+        if(m.flach()){ String x=""+t; int i=x.indexOf('\n'); ergebnis.setTextSize(12); warnung.setTextSize(12); ergebnis.setText(i<0?x:x.substring(0,i+1)+x.substring(i+1).replace("\n"," · ")); } else ergebnis.setText(t); warnung.setText(w); warnung.setVisibility(w.isEmpty()?View.GONE:View.VISIBLE); fertig.setAlpha(e.fehler==null?1:0.4f); karte.invalidate(); }
+    /** Weiter Anflug: Reicht der Akku fuer hin und zurueck? */
+    private String anflug(double f){ double[] z=e.stetig?plan.mitte:e.wp.get(0); double h=e.wp.get(0)[2], heim=m.heimOk&&(m.heimLat!=0||m.heimLon!=0)?Plan.meter(z,new double[]{m.heimLat,m.heimLon}):f; int a=Reserve.fuerAnflug(f,Math.max(e.tempo,Flieger.REISE),h,heim,h);
+        return a>95?"Der erste Punkt ist "+MainActivity.weit(f)+" entfernt. Hin und zurück reicht dafür kein voller Akku.":"Weiter Anflug, "+MainActivity.weit(f)+": braucht mindestens "+a+" % Akku. Die Höhe zählt ab dem Startpunkt, nicht über dem Gelände dort."; }
+    private static String dauer(double s){ return s<90?Math.round(s)+" s":String.format(Locale.GERMANY,"%.0f min",Math.ceil(s/60)); }
+    org.json.JSONObject mission() throws Exception { org.json.JSONObject j=new org.json.JSONObject(); if(e.stetig) return j.put("typ","kreis").put("name","Kreis").put("kreis",new org.json.JSONObject().put("lat",plan.mitte[0]).put("lon",plan.mitte[1]).put("radius_m",plan.radius).put("hoehe_m",plan.kHoehe).put("winkel_degs",e.winkelTempo).put("richtung",plan.uhr?"cw":"ccw"));
+        org.json.JSONArray w=new org.json.JSONArray(); for(double[] p:e.wp){ org.json.JSONObject q=new org.json.JSONObject().put("lat",p[0]).put("lon",p[1]).put("hoehe",p[2]).put("foto",e.foto); if(!Double.isNaN(p[3])) q.put("blick",(int)p[3]); w.put(q); }
+        if(plan.art==Plan.FLAECHE){ j.put("aufnahme",plan.schraeg?"oblique":"orthofoto").put("ruhe",plan.ruhe); if(plan.schraeg) j.put("neigung",plan.sWinkel).put("senkrecht",plan.senkrecht); }
+        return j.put("typ","gitter").put("name",plan.art!=Plan.FLAECHE?Plan.NAME[plan.art]:plan.schraeg?"Oblique":"Orthofoto").put("tempo_ms",e.tempo).put("ende",new String[]{"none","gohome","land"}[plan.ende[plan.art]]).put("kamera",e.kamera).put("wegpunkte",w); }
+    private void uebernimm(){ if(e.fehler!=null){ m.sys(e.fehler); return; } if(m.flieger.fliegt){ m.sys("Drohne fliegt selbst: erst STOPP"); return; }
+        try { m.setzeMission(mission()); zu(); m.blattAuf(3); } catch(Exception x){ m.sys("Nicht übernommen: "+x.getMessage()); } }
+
+    // ---- Karte: antippen, ziehen, zeichnen ----
+    private void vorher(){ zurueck.push(stand()); if(zurueck.size()>40) zurueck.removeLast(); }
+    private void einsZurueck(){ if(zurueck.isEmpty()){ m.sys("Nichts zum Zurücknehmen"); return; } setze(zurueck.pop()); rechne(); }
+    private void leere(){ vorher(); if(plan.art==Plan.FLAECHE) plan.ecken.clear(); else if(plan.art==Plan.GEBAEUDE) plan.haus=null; else if(plan.art==Plan.KREIS) plan.mitte=null; else plan.punkte.clear(); rechne(); }
+    public void tipp(double la,double lo){ double[] p={la,lo}; karteLeer=false;
+        if(plan.art==Plan.GEBAEUDE){ for(Kartendaten.Haus h:nah()) if(la>=h.s&&la<=h.n&&lo>=h.w&&lo<=h.o&&Plan.drin(la,lo,h.u)){ vorher(); plan.haus=h.u; plan.hausHoehe=h.hoehe; if(h.hoehe>0){ plan.gHoehe=Math.min(60,Math.max(plan.gHoehe,Math.ceil(h.hoehe+6))); baue(); } rechne(); return; }
+            m.sys(karte.zoom<HAUS_ZOOM?"Näher heranzoomen":hausFehlt()?"Gebäudedaten fehlen noch"+(daten.fehler==null?"":": "+daten.fehler):"Hier ist kein Gebäude eingetragen. Nimm Kreis oder Fläche."); return; }
+        vorher(); if(plan.art==Plan.FLAECHE) plan.ecke(p); else if(plan.art==Plan.KREIS) plan.mitte=p; else if(plan.punkte.size()>=Plan.MAX_WP) m.sys("Höchstens "+Plan.MAX_WP+" Punkte"); else plan.punkte.add(p); rechne(); }
+    private List<double[]> griffe(){ if(plan.art==Plan.FLAECHE) return plan.ecken; if(plan.art==Plan.PUNKTE) return plan.punkte; List<double[]> l=new ArrayList<>(); if(plan.art==Plan.KREIS&&plan.mitte!=null){ l.add(plan.mitte); l.add(new double[]{plan.mitte[0],plan.mitte[1]+Math.toDegrees(plan.radius/(6378137*Math.cos(Math.toRadians(plan.mitte[0]))))}); } return l; }
+    public int griff(float x,float y){ int g=-1; double b=26*karte.d; List<double[]> l=griffe(); for(int i=0;i<l.size();i++){ double z=Math.hypot(karte.px(l.get(i)[1])-x,karte.py(l.get(i)[0])-y); if(z<b){ b=z; g=i; } } if(g>=0) vorZug=stand(); return g; }
+    public void zieh(int g,double la,double lo){ double[] p={la,lo}; if(plan.art==Plan.KREIS){ if(g==0) plan.mitte=p; else plan.radius=Math.max(8,Math.min(200,Math.rint(Plan.meter(plan.mitte,p)))); } else griffe().set(g,p); if(vorZug!=null){ zurueck.push(vorZug); vorZug=null; } rechne(); }
+    public void los(){ vorZug=null; if(plan.art==Plan.KREIS) baue(); }
+
+    private static final double HAUS_ZOOM=16.5;
+    /** Gebaeude des sichtbaren Ausschnitts anfordern; true, wenn noch welche fehlen. */
+    private boolean hausFehlt(){ if(karte.zoom<HAUS_ZOOM||karte.getWidth()==0) return false; int n=1<<Kartendaten.HZ; double w=karte.welt(); boolean f=false; for(int x=(int)((karte.mx-karte.getWidth()/2.0/w)*n);x<=(int)((karte.mx+karte.getWidth()/2.0/w)*n);x++) for(int y=(int)((karte.my-karte.getHeight()/2.0/w)*n);y<=(int)((karte.my+karte.getHeight()/2.0/w)*n);y++) if(daten.haus(x,y,true)==null) f=true; return f; }
+    private void nachgeladen(){ if(!offen()) return; if(daten.haeuser.size()!=hausStand){ hausStand=daten.haeuser.size(); rechne(); } else karte.invalidate(); }
+    private Path zug(List<double[]> l,boolean zu){ Path q=new Path(); for(int i=0;i<l.size();i++){ float x=karte.px(l.get(i)[1]), y=karte.py(l.get(i)[0]); if(i==0) q.moveTo(x,y); else q.lineTo(x,y); } if(zu) q.close(); return q; }
+    private static void linie(Canvas c,Paint p,Path q,float b,int col){ p.setStyle(Paint.Style.STROKE); p.setStrokeJoin(Paint.Join.ROUND); p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeWidth(b); p.setColor(col); c.drawPath(q,p); }
+    private void punkt(Canvas c,Paint p,float x,float y,float r,int innen,String t){ p.setStyle(Paint.Style.FILL); p.setColor(0xff14181d); c.drawCircle(x,y,r+1.5f*karte.d,p); p.setColor(innen); c.drawCircle(x,y,r,p); if(t!=null){ p.setTypeface(Typeface.create("sans-serif-medium",0)); p.setTextSize(r*1.15f); p.setTextAlign(Paint.Align.CENTER); p.setColor(0xff14181d); c.drawText(t,x,y+r*0.4f,p); } }
+    public void male(Canvas c,Paint p){ float d=karte.d; boolean fehlt=hausFehlt();
+        if(plan.art==Plan.GEBAEUDE&&karte.zoom>=HAUS_ZOOM){ double s=karte.la(karte.getHeight()), n=karte.la(0), w=karte.lo(0), o=karte.lo(karte.getWidth()); Path q=new Path(); for(Kartendaten.Haus h:nah()) if(h.n>=s&&h.s<=n&&h.o>=w&&h.w<=o) q.addPath(zug(Arrays.asList(h.u),true)); linie(c,p,q,1.2f*d,karte.ebene==Kartendaten.LUFT?0xb3ffffff:0xb3405468); }
+        List<double[]> um=plan.art==Plan.FLAECHE?plan.ecken:plan.art==Plan.GEBAEUDE&&plan.haus!=null?Arrays.asList(plan.haus):null;
+        if(um!=null&&um.size()>1){ Path q=zug(um,true); p.setStyle(Paint.Style.FILL); p.setColor(0x401f7ae0); c.drawPath(q,p); linie(c,p,q,2.5f*d,MainActivity.BLAU); }
+        if(e.fehler==null&&!e.wp.isEmpty()){ Path q=zug(e.wp,false); linie(c,p,q,4.5f*d,0x99000000); linie(c,p,q,2.2f*d,GRUEN);
+            if(!e.stetig){ float r=(float)Math.min(4*d,Math.max(1.5*d,karte.jeMeter()*0.6)); boolean vier=e.je>1; float lang=vier?(float)Math.min(11*d,karte.jeMeter()*plan.fHoehe*0.12):11*d; if(vier&&lang>=3*d) for(double[] w:e.wp){ float x=karte.px(w[1]), y=karte.py(w[0]); p.setStrokeWidth(1.4f*d); p.setColor(0xffffffff); p.setStyle(Paint.Style.STROKE); c.drawLine(x-lang,y,x+lang,y,p); c.drawLine(x,y-lang,x,y+lang,p); }
+                for(double[] w:e.wp){ float x=karte.px(w[1]), y=karte.py(w[0]); if(!Double.isNaN(w[3])){ double a=Math.toRadians(w[3]); p.setStrokeWidth(1.6f*d); p.setColor(0xffffffff); p.setStyle(Paint.Style.STROKE); c.drawLine(x,y,x+(float)Math.sin(a)*11*d,y-(float)Math.cos(a)*11*d,p); } if(plan.art!=Plan.PUNKTE){ p.setStyle(Paint.Style.FILL); p.setColor(0xffffffff); c.drawCircle(x,y,r,p); } } }
+            double[] a=e.wp.get(0); if(plan.art!=Plan.PUNKTE&&!e.stetig) punkt(c,p,karte.px(a[1]),karte.py(a[0]),9*d,GELB,"1"); }
+        List<double[]> g=griffe(); for(int i=0;i<g.size();i++) punkt(c,p,karte.px(g.get(i)[1]),karte.py(g.get(i)[0]),(plan.art==Plan.PUNKTE?11:8)*d,0xffffffff,plan.art==Plan.PUNKTE?""+(i+1):null);
+        for(Fundbuch.Eintrag f:m.sicht.buch.liste()) punkt(c,p,karte.px(f.lo),karte.py(f.la),9*d,new int[]{0xff5ec8ff,0xffc79bff,0xffff9d5c,0xffa5e06b}[f.art],new String[]{"P","R","A","T"}[f.art]);
+        if(m.heimOk&&(m.heimLat!=0||m.heimLon!=0)) punkt(c,p,karte.px(m.heimLon),karte.py(m.heimLat),10*d,GELB,"H");
+        if(drohneDa()&&!Double.isNaN(m.kurs)){ float x=karte.px(m.lon), y=karte.py(m.lat); c.save(); c.rotate((float)m.kurs,x,y); Path q=new Path(); q.moveTo(x,y-17*d); q.lineTo(x+11*d,y+12*d); q.lineTo(x,y+6*d); q.lineTo(x-11*d,y+12*d); q.close(); p.setStyle(Paint.Style.FILL); p.setColor(GRUEN); c.drawPath(q,p); linie(c,p,q,2*d,0xff14181d); c.restore(); }
+        String t=daten.fehler!=null&&MainActivity.uhr()-daten.fehlerMs<20000?daten.fehler+": nur gespeicherte Karten":plan.art==Plan.GEBAEUDE&&karte.zoom<HAUS_ZOOM?"Näher heranzoomen, um Gebäude zu sehen":plan.art==Plan.GEBAEUDE&&fehlt?"Gebäude werden geladen …":null;
+        if(t!=null){ p.setTypeface(Typeface.create("sans-serif-medium",0)); p.setTextSize(13*d); p.setTextAlign(Paint.Align.CENTER); float b=p.measureText(t)/2+14*d, x=karte.getWidth()/2f; p.setStyle(Paint.Style.FILL); p.setColor(0xd914181d); c.drawRoundRect(x-b,62*d,x+b,92*d,15*d,15*d,p); p.setColor(0xffffffff); c.drawText(t,x,81.5f*d,p); } }
+
+    // ---- Fuer unterwegs speichern ----
+    private void sichere(){ if(sichert){ m.sys("Speichert noch"); return; } double w=karte.welt(), bx=karte.getWidth()/2.0/w, by=karte.getHeight()/2.0/w; List<int[]> l=Kartendaten.ausschnitt(karte.mx-bx,karte.my-by,karte.mx+bx,karte.my+by,(int)Math.floor(karte.zoom)-3);
+        if(l.size()>Kartendaten.MAX_AUSSCHNITT){ m.sys("Ausschnitt zu groß: näher heranzoomen"); return; } int n=1<<Kartendaten.HZ; List<int[]> f=new ArrayList<>(); for(int x=(int)((karte.mx-bx)*n);x<=(int)((karte.mx+bx)*n);x++) for(int y=(int)((karte.my-by)*n);y<=(int)((karte.my+by)*n);y++) f.add(new int[]{x,y});
+        sichert=true; m.sys("Speichere den Ausschnitt für unterwegs"); daten.speichere(l,f,s -> m.ui.post(()->{ boolean da=s[0]+s[1]>=s[2]; kSichern.setze(Symbol.SICHERN,da?"Speichern":100*(s[0]+s[1])/s[2]+" %",da?RundKnopf.GLAS:MainActivity.BLAU,0xffffffff); if(da){ sichert=false; m.sys(s[1]==0?"Gespeichert: dieser Ausschnitt geht jetzt ohne Internet":s[1]+" von "+s[2]+" Teilen fehlen, bitte noch einmal speichern"); } })); }
+
+    // ---- Merken zwischen den Starts ----
+    private boolean karteLeer=true;
+    private static org.json.JSONArray liste(List<double[]> l) throws Exception { org.json.JSONArray a=new org.json.JSONArray(); if(l!=null) for(double[] p:l) a.put(p[0]).put(p[1]); return a; }
+    private static List<double[]> liste(org.json.JSONArray a) throws Exception { List<double[]> l=new ArrayList<>(); for(int i=0;a!=null&&i+1<a.length();i+=2) l.add(new double[]{a.getDouble(i),a.getDouble(i+1)}); return l; }
+    /** Nur was auf der Karte liegt, fuer Zurueck. */
+    private String stand(){ try { return new org.json.JSONObject().put("ecken",liste(plan.ecken)).put("punkte",liste(plan.punkte)).put("mitte",liste(plan.mitte==null?null:Collections.singletonList(plan.mitte))).put("haus",liste(plan.haus==null?null:Arrays.asList(plan.haus))).put("hausHoehe",plan.hausHoehe).put("radius",plan.radius).toString(); } catch(Exception x){ return "{}"; } }
+    private void setze(String s){ try { org.json.JSONObject j=new org.json.JSONObject(s); plan.ecken.clear(); plan.ecken.addAll(liste(j.optJSONArray("ecken"))); plan.punkte.clear(); plan.punkte.addAll(liste(j.optJSONArray("punkte"))); List<double[]> a=liste(j.optJSONArray("mitte")), h=liste(j.optJSONArray("haus")); plan.mitte=a.isEmpty()?null:a.get(0); plan.haus=null; plan.hausHoehe=j.optDouble("hausHoehe",-1); plan.radius=j.optDouble("radius",plan.radius);
+            if(h.size()>2){ plan.haus=h.toArray(new double[0][]); eigenes(); } if(plan.art==Plan.KREIS&&inhalt.getChildCount()>0) baue(); } catch(Exception x){ m.sys("Alter Plan nicht lesbar"); } }
+    /** Das gewaehlte Gebaeude ist dasselbe Objekt wie in den Kartendaten, sonst warnt der Plan vor ihm selbst. */
+    private void eigenes(){ for(Kartendaten.Haus x:nah()) if(x.u.length==plan.haus.length&&Math.abs(x.u[0][0]-plan.haus[0][0])<1e-7&&Math.abs(x.u[0][1]-plan.haus[0][1])<1e-7) plan.haus=x.u; }
+    void merke(){ try { org.json.JSONArray r=new org.json.JSONArray(); for(double v:new double[]{plan.fHoehe,plan.laengs,plan.quer,plan.richtung,plan.fTempo,plan.gHoehe,plan.gUnten,plan.abstand,plan.runden,plan.gFotos,plan.gTempo,plan.radius,plan.kHoehe,plan.kFotos,plan.kTempo,plan.uhr?1:0,plan.pHoehe,plan.pTempo,plan.pFoto?1:0,plan.ende[0],plan.ende[1],plan.ende[2],plan.ende[3],plan.schraeg?1:0,plan.sWinkel,plan.senkrecht?1:0,plan.sLaengs,plan.sQuer,plan.ruhe}) r.put(v);
+            m.getSharedPreferences("planer",0).edit().putString("stand",stand()).putString("regler",r.toString()).putInt("art",plan.art).putInt("ebene",karte.ebene).putBoolean("leer",karteLeer).putString("blick",karte.mx+" "+karte.my+" "+karte.zoom).apply(); } catch(Exception x){} }
+    private void lade(){ try { android.content.SharedPreferences s=m.getSharedPreferences("planer",0); if(!s.contains("regler")) return; plan.art=s.getInt("art",0); karte.ebene=s.getInt("ebene",1); karteLeer=s.getBoolean("leer",true); org.json.JSONArray r=new org.json.JSONArray(s.getString("regler","")); int i=0;
+            plan.fHoehe=r.getDouble(i++); plan.laengs=r.getDouble(i++); plan.quer=r.getDouble(i++); plan.richtung=r.getDouble(i++); plan.fTempo=r.getDouble(i++); plan.gHoehe=r.getDouble(i++); plan.gUnten=r.getDouble(i++); plan.abstand=r.getDouble(i++); plan.runden=r.getDouble(i++); plan.gFotos=r.getDouble(i++); plan.gTempo=r.getDouble(i++); plan.radius=r.getDouble(i++); plan.kHoehe=r.getDouble(i++); plan.kFotos=r.getDouble(i++); plan.kTempo=r.getDouble(i++); plan.uhr=r.getDouble(i++)>0; plan.pHoehe=r.getDouble(i++); plan.pTempo=r.getDouble(i++); plan.pFoto=r.getDouble(i++)>0; for(int k=0;k<4;k++) plan.ende[k]=r.getInt(i++);
+            if(r.length()>=i+6){ plan.schraeg=r.getDouble(i++)>0; plan.sWinkel=r.getDouble(i++); plan.senkrecht=r.getDouble(i++)>0; plan.sLaengs=r.getDouble(i++); plan.sQuer=r.getDouble(i++); plan.ruhe=r.getDouble(i++); }      // seit 4.8
+            String[] b=s.getString("blick","").split(" "); karte.mx=Double.parseDouble(b[0]); karte.my=Double.parseDouble(b[1]); karte.zoom=Double.parseDouble(b[2]); setze(s.getString("stand","{}")); } catch(Exception x){ Protokoll.i(MainActivity.TAG,"PLANER Stand verworfen: "+x); } }
+}

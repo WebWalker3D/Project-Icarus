@@ -1,0 +1,178 @@
+# Mini4K Bridge — scripted control for the DJI Mini 4K (no SDK)
+
+A self-built Android app that talks to a **DJI Mini 4K** through the **DJI RC-N1C**
+controller over USB, without DJI's Mobile SDK and without the DJI Fly app. It adds the
+features DJI never gave this model: a live map, waypoint-style photo missions
+(orthophoto / oblique), on-device subject detection and tracking, quick-shots, a camera
+tilt readout, and manual virtual-stick flight — all driven by the phone/tablet and sent
+down the controller's cable.
+
+The Mini 4K (like the Mini 2 SE, Flip and Neo) was left out of DJI's SDK, so Litchi,
+Dronelink and friends cannot fly it. This project skips the SDK entirely and speaks DJI's
+**DUML** protocol straight over the controller's USB/AOA link.
+
+> This is a hobby interoperability project for **hardware I own**. It is **not affiliated
+> with, endorsed by, or connected to DJI**. "DJI", "Mini 4K" and "RC-N1C" are trademarks of
+> their respective owner, used here only to say what the code talks to.
+
+---
+
+## ⚠️ Safety and legal — read this first
+
+This software flies a real aircraft. You are the pilot in command and you carry all
+responsibility.
+
+- **No obstacle sensing.** The Mini 4K has no obstacle sensors, so the app cannot see what
+  it is about to hit. Keep the aircraft in sight and keep clear airspace around it.
+- **You can always take over.** The physical sticks are never locked out. The moment you
+  touch them, control snaps back to the controller. There is also a STOP and a LAND
+  action. Keep a finger near the sticks during any automatic flight.
+- **It does not remove DJI's limits.** Height, distance and no-fly-zone enforcement stay
+  exactly as DJI set them in the aircraft. The app reads the drone's own limit and refuses
+  to plan above it; it never patches geofencing, altitude or zone restrictions. (See
+  "Mountain mode" below for the one app-side soft cap, which is off by default and does not
+  touch the firmware limit.)
+- **Flying is regulated.** In the EU the Open category ceiling is 120 m AGL, plus
+  registration, no-fly zones and keep-your-distance rules; other countries differ. Checking
+  that you may fly where and how you intend is **your** job, not the app's. Check the zone
+  first (e.g. the dipul map in Germany).
+- **Don't fly over people** and don't track uninvolved bystanders.
+- **First flights low and slow.** If the cable is pulled or the app crashes mid-flight, the
+  aircraft's behaviour is not characterised. Start low, start slow, over an open field.
+
+Using this likely violates DJI's Terms of Service. Reverse engineering for
+interoperability is generally permitted in the EU; your jurisdiction may differ. Use it on
+your own aircraft, at your own risk.
+
+---
+
+## Status (be honest about what has actually flown)
+
+**Flown for real:** manual virtual sticks, five "follow" runs of 14–21 s each, and the
+start of a waypoint-style photo mission that was ended early on low battery.
+
+**Simulated / ground-tested only:** orbit, quick-shots, mapping grids, oblique missions,
+and the gimbal following a person. These pass an extensive offline simulation and a
+closed-loop test on the real tablet, but have **not** been flown yet. The included
+`FIRST-FLIGHT.md` is the checklist for taking them into the air step by step.
+
+**Known weak spots:** animals are detected poorly; two similar-looking people can be
+swapped for a few seconds (the app pauses and asks instead of silently switching); there
+is no obstacle avoidance.
+
+**Measured on the real hardware:** stick command → aircraft reaction ≈ 0.05–0.10 s, plus
+≈ 0.15–0.25 s of inertia. Live video is 1280×720 at ~30 fps and arrives ≈ 100 ms after the
+telemetry. On-device detection (NanoDet-Plus, ONNX Runtime) ≈ 83–114 ms per frame on a
+Galaxy Tab A7; between detections a lightweight image tracker bridges the gap, giving
+13–17 evaluated frames/s.
+
+---
+
+## How it works (short version)
+
+The controller exposes a USB accessory link; the app registers for it using DJI's own
+accessory filter strings, so Android offers **this** app (not DJI Fly) when the RC-N1C is
+plugged in. Live H.264 video and DUML telemetry/commands share the one cable.
+
+1. **Hand-over of control authority.** The app sends `03/80 OPEN_GROUND_STATION` (payload
+   `01`). The flight controller acknowledges and the OSD telemetry then reports the app as
+   the controlling device (`ctrlDev = APP`). `CLOSE_GROUND_STATION` (`02`) hands control
+   back to the RC. This ground-station authority path is what the SDK-based apps never
+   reach on this model — it is the key that makes everything else possible.
+2. **Virtual sticks.** While the app holds authority it streams `03/8e` stick values
+   (roll / pitch / yaw / throttle as float32). A link keepalive and, for arming, an
+   advancing `03/da` counter keep the link alive.
+3. **Physical sticks win.** While the app is flying, the drone ignores the RC sticks — so
+   the app reads them itself and immediately releases authority the instant the pilot moves
+   them.
+4. **No native missions.** The Mini 4K does not accept waypoint-mission uploads
+   (`03/82…8b` stay silent), so the app flies to every point itself with stick inputs,
+   using an on-board position controller.
+
+Full protocol notes are in [`docs/PROTOCOL.md`](docs/PROTOCOL.md); what works and what does
+not is in [`docs/FINDINGS.md`](docs/FINDINGS.md).
+
+## The release gate (important, and not a bypass)
+
+Until the aircraft has been "released" once through DJI Fly, it stays limited to ~30 m
+height and ~50 m distance and only accepts app control within ~20 m of the home point —
+this was the cause of early "drone won't accept app control" drop-outs. Opening DJI Fly on
+the ground, waiting for the camera image and confirming the flight-zone notice clears it;
+it comes back after a battery swap. The app **detects** this state, stays inside the
+limit, and sends you to DJI Fly — it does not defeat the gate. Once released, flights up to
+110 m high and 194 m out were stable.
+
+---
+
+## Features
+
+- Live camera view with a DJI-Fly-style overlay; live map that follows the aircraft; in
+  mission mode the planned route is drawn on the map; a Sony-style white tilt strip in the
+  image (gimbal pitch + bank line). All overlays individually toggleable.
+- Manual virtual-stick flight (Cine / Default / Sport profiles).
+- On-device detection + tracking (6 modes: follow, orbit, side, lead, fixed-bearing,
+  turn-only), short-video moves, search patterns, and profiles.
+- Photo missions planned on a map: **orthophoto** (one nadir photo per point) and
+  **oblique** (four photos N/E/S/W per point), with a configurable transit tilt.
+- Pro camera menu (ISO / shutter / exposure / colour) — the set commands are taken from
+  DJI's own classes and are ground/sim-tested, not yet confirmed in flight.
+- Camera tilt by command (`04/0c`, 0° / 45° / 90°).
+- A "Measure" recorder button that logs everything but video, to tune the controllers
+  against the real aircraft after a test flight.
+- STOP (hover, pilot takes over) and LAND actions; wind watchdog.
+
+### Mountain mode (off by default)
+
+Raises **only the app's own** soft ceiling for the manual + return-path case; it requires
+an explicit "I take responsibility" confirmation, resets to off on every app start, and
+shows a 120 m warning. It does **not** change the aircraft's firmware limit — the app still
+reads that limit and tells you to change it in DJI Fly yourself if you really mean to.
+Tracking and missions stay disabled in mountain mode.
+
+---
+
+## Build and run
+
+You build the APK yourself — see **[`BUILD.md`](BUILD.md)**. In short:
+
+1. `./fetch-deps.sh` — downloads the official ONNX Runtime 1.22.0 Android runtime.
+2. Point the build at a toolchain (JDK 17, Android SDK build-tools 34.0.0, platform
+   android-33) and run `app/build.sh`. There is no Gradle; it is a plain
+   aapt2 → javac → d8 → zipalign → apksigner pipeline.
+3. Install on an Android device, plug in the RC-N1C, and Android will offer the app.
+
+A prebuilt APK is attached to the GitHub **release** for convenience. It is **debug-signed**
+— rebuild and sign it with your own key if you want to trust it.
+
+Root is **not** required to fly: the accessory link is plain rootless AOA. The app only
+uses root, if present, to auto-stop DJI Fly when it launches; without root you just close
+DJI Fly yourself.
+
+Hardware and the passive tap used during reverse engineering are described in
+[`docs/WIRING.md`](docs/WIRING.md). The `tools/` folder holds the passive DUML analysis
+scripts (codec, recorder, decoder) used to work the protocol out. `planner/` is a
+standalone offline Leaflet map planner that exports a mission file.
+
+---
+
+## Repository layout
+
+```
+app/        Android app source (package de.mini4k.bruecke), no Gradle
+planner/    standalone Leaflet mission planner (exports mission JSON)
+tools/      passive DUML analysis tools (Python) + opcode name table
+docs/       PROTOCOL, FINDINGS, WIRING, FIRST-FLIGHT
+BUILD.md    toolchain + build instructions
+fetch-deps.sh  downloads ONNX Runtime (MIT)
+```
+
+A note on language: the user-facing app text and all of this documentation are in English,
+but the inline code comments are in German (the author's language). The protocol itself is
+documented in English in `docs/`.
+
+## License and credits
+
+Project code: **MIT** (see [`LICENSE`](LICENSE)). Third-party components and the sources of
+the protocol knowledge are credited in [`THIRD_PARTY.md`](THIRD_PARTY.md) — notably the
+ONNX Runtime (MIT), the NanoDet-Plus model (Apache-2.0), Leaflet (BSD-2), and the
+`dji-firmware-tools` project, whose opcode table the human-readable names come from.

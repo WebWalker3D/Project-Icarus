@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Strings aus DJI Flys eigenem Filter: so bietet Android UNSERE App an,
+         sobald die RC-N1C im Accessory-Modus eingesteckt wird. -->
+    <usb-accessory manufacturer="DJI" model="com.dji.logiclink" />
+    <usb-accessory manufacturer="DJI" model="com.dji.link" />
+    <usb-accessory manufacturer="DJI" model="WM160" />
+</resources>
