@@ -172,7 +172,8 @@ documented in English in `docs/`.
 
 ## License and credits
 
-Project code: **MIT** (see [`LICENSE`](LICENSE)). Third-party components and the sources of
+Project code: **GPL-3.0** (see [`LICENSE`](LICENSE)) — anything you distribute that builds on
+it must stay open under the same license. Third-party components and the sources of
 the protocol knowledge are credited in [`THIRD_PARTY.md`](THIRD_PARTY.md) — notably the
 ONNX Runtime (MIT), the NanoDet-Plus model (Apache-2.0), Leaflet (BSD-2), and the
 `dji-firmware-tools` project, whose opcode table the human-readable names come from.

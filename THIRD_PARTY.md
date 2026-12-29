@@ -1,7 +1,7 @@
 # Third-party components and sources
 
-This project (MIT) bundles or depends on the following. Each is the property of its
-authors and keeps its own license.
+This project (GPL-3.0) bundles or depends on the following. Each is the property of its
+authors and keeps its own license; all are GPL-compatible.
 
 ## Bundled in the repository
 
