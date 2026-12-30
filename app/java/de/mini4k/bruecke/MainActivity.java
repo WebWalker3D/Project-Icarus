@@ -412,17 +412,21 @@ public class MainActivity extends Activity {
             String zuViel=freigabe.passt(uhr(),a,ab); if(zuViel!=null){ sys(zuViel); return; }
             // Akku immer bis zum ersten Punkt und zurueck rechnen, auch das Steigen: Am 29.12.2026 war er nach dem Steigen auf 109 m leer, ohne einen einzigen Punkt
             double oben=Math.max(hoehe,z.getDouble(kreis?"hoehe_m":"hoehe")), v=e[0]>Flieger.WEIT?Math.max(a.tempo,Flieger.REISE):a.tempo; float[] r=new float[]{e[0]+(float)Math.max(0,entfernung())}; if(a.heim!=null) android.location.Location.distanceBetween(a.heim[0],a.heim[1],z.getDouble("lat"),z.getDouble("lon"),r); int fern=Reserve.fuerAnflug(e[0],v,oben-hoehe,r[0],oben); if(akku<fern){ sys("Akku reicht nicht bis zum ersten Punkt ("+weit(e[0])+" weit, "+Math.round(oben)+" m hoch) und zurück: "+akku+" %, nötig sind "+fern+" %"); return; }
-            int fotos=!a.foto?0:(a.wp.length-ab)*(!a.schraeg?1:a.senkrecht?5:4); String platz=fotosFrei>=0&&fotos>fotosFrei?"\nAchtung: Es kommen noch "+fotos+" Fotos, auf die SD-Karte passen "+fotosFrei:"";
+            final boolean video=!kreis&&!a.foto&&missionJson.optBoolean("video"); String film=!video?"":filmt?"\nEs läuft schon eine Aufnahme: Sie bleibt an, die App beendet sie nicht.":"\nVideo: Die Aufnahme läuft vom ersten bis zum letzten Punkt."+(karteFrei>=0&&karteFrei<1000?"\nAchtung: Auf der SD-Karte ist kaum noch Platz.":"");
+            int fotos=!a.foto?0:(a.wp.length-ab)*(!a.schraeg?1:a.senkrecht?5:4); String platz=fotosFrei>=0&&fotos>fotosFrei?"\nAchtung: Es kommen noch "+fotos+" Fotos, auf die SD-Karte passen "+fotosFrei:""; if(video) platz=film;
             frage(ab>0?"Mission fortsetzen?":"Mission starten?",missionInfo+"\n"+(kreis?"Mittelpunkt: ":ab>0?"Weiter ab Punkt "+(ab+1)+": ":"Erster Punkt: ")+weit(e[0])+" entfernt"+(e[0]>Flieger.WEIT?", etwa "+Math.max(1,Math.round(e[0]/v/60))+" min":"")+"\nAkku "+akku+" %, "+sats+" Satelliten"+(!kreis&&endeCode(missionJson.optString("ende","gohome"))==1&&!heimOk?"\nStartpunkt unbekannt: bleibt am letzten Punkt stehen":"")+platz+"\n\n"+(stellt?"Die App stellt die Kamera: beim Foto "+Plan.neigung(a.neigung)+(a.senkrecht?" und senkrecht":"")+", sonst "+Plan.neigung(a.ruhe)+".":"Kamera am Rad eingestellt?")+" Weg frei von Bäumen und Leitungen?"+(e[0]>500?" So weit weg siehst du die Drohne kaum. Die Höhe zählt ab dem Startpunkt, nicht über dem Gelände dort.":"")+"\n"+(knueppelDa()?"Abbrechen: STOPP oder einen Knüppel am Controller bewegen.":"Abbrechen: STOPP. Der Controller meldet seine Knüppel nicht, sie brechen nicht ab!"),"Zum Losfliegen halten",()->missionLos());
         } catch(Exception x){ sys("Mission-Fehler: "+x.getMessage()); }
     }
     void missionLos(){
         if(!scharf||joyStrom||!motoren||flieger.fliegt||sicht.auto()!=null){ sys("Nicht gestartet: Zustand hat sich geändert"); return; }
         final Flieger.Auftrag a; try{ a=auftrag(missionJson); }catch(Exception e){ sys("Mission-Fehler: "+e.getMessage()); return; } String nein=abweisung(); if(nein==null) nein=freigabe.passt(uhr(),a,Flieger.ab(flieger.erreicht,missionZahl())); if(nein!=null){ sys(nein); return; }
-        notfall.ende(); serie=false; final int h=halt, n=flieger.nummer(); sys("Übernehme die Steuerung …");
+        notfall.ende(); serie=false; final int h=halt, n=flieger.nummer(); sys("Übernehme die Steuerung …"); filmPlan=0;
+        final boolean video=!a.foto&&a.kreis==null&&missionJson.optBoolean("video")&&!filmt;
         new Thread(()->{ try {
             if(a.foto){ sende(APP,CAM,0x40,0x02,0xe1,new byte[]{KCODE[0]},"Modus Foto"); Thread.sleep(400); }
-            if(holeSteuerung(h)&&scharf&&!joyStrom&&h==halt&&vorn&&flieger.los(n,a)){ ui.post(()->{ if(reiter==3) blattZu(); }); sys("Mission läuft. Abbruch: STOPP"); Protokoll.i(TAG,"FLIEGER los, "+a.wp.length+" Punkte ab "+flieger.erreicht+", Tempo "+a.tempo+", Knueppelmeldung "+knueppelDa()); }
+            else if(video){ sende(APP,CAM,0x40,0x02,0xe1,new byte[]{KCODE[1]},"Modus Video"); ui.post(()->{ kameraModus=1; kamModusMs=uhr(); zeige(); }); Thread.sleep(450); }
+            if(holeSteuerung(h)&&scharf&&!joyStrom&&h==halt&&vorn&&flieger.los(n,a)){ ui.post(()->{ if(reiter==3) blattZu(); }); if(video){ filmVon=flieger.erreicht; if(a.wp.length-Flieger.ab(filmVon,a.wp.length)<2) filmStart(); else filmPlan=1; }      // nur noch ein Punkt offen: gleich aufnehmen
+                sys(video?"Mission läuft. Video ab dem ersten Punkt. Abbruch: STOPP":"Mission läuft. Abbruch: STOPP"); Protokoll.i(TAG,"FLIEGER los, "+a.wp.length+" Punkte ab "+flieger.erreicht+", Tempo "+a.tempo+", Knueppelmeldung "+knueppelDa()); }
             else gibZurueck(h);
         } catch(Exception e){ sys("Mission-Fehler: "+e.getMessage()); } },"mission-los").start();
     }
@@ -465,6 +469,17 @@ public class MainActivity extends Activity {
 
     /** Fuer das IFrame-Anfordern: Stand der Videobytes und wann zuletzt ein IDR angefordert wurde. */
     private volatile long videoBytesAlt = 0, iframeMs = 0;
+    /** Video in der Punkte-Mission (seit 5.3): 0 = keins, 1 = wartet auf den ersten Punkt, 2 = Aufnahme von der App gestartet. filmVon = Stand von flieger.erreicht beim Losfliegen. */
+    private volatile int filmPlan = 0, filmVon = 0; private volatile long filmSeit = 0; private volatile boolean filmGewarnt = false, filmLief = false;
+    private void filmStart(){ filmPlan=2; filmSeit=uhr(); filmLief=filmGewarnt=false; if(!filmt) sende(APP,CAM,0x40,0x02,0x02,new byte[]{1},"MISSION REC"); sys("Video läuft"); }
+    private void filmStopp(){ if(filmt||uhr()-filmSeit<4000){ sende(APP,CAM,0x40,0x02,0x02,new byte[]{0},"MISSION STOP"); sys("Video beendet"); } }
+    /** Im Sendetakt: Aufnahme am ersten Punkt starten, am letzten oder beim Ende der Mission beenden. Eine Aufnahme, die der Pilot selbst gestartet hat, fasst die App nie an. */
+    private void filmTakt(){ int z=filmPlan; if(z==0) return;
+        if(!flieger.fliegt){ filmPlan=0; if(z==2) filmStopp(); return; }
+        if(z==1){ if(flieger.erreicht!=filmVon) filmStart(); return; }
+        if(filmt) filmLief=true;
+        if(flieger.erreicht>=missionZahl()){ filmPlan=0; filmStopp(); }
+        else if(!filmLief&&!filmGewarnt&&uhr()-filmSeit>4000){ filmGewarnt=true; sys("Video startet nicht: bitte von Hand auslösen"); } }
     private volatile boolean senderAn = true;
     /** 20 Hz im festen Raster: Rechenzeit und verspaetetes Aufwachen verschieben den naechsten Schlag nicht. */
     void starteSender() {
@@ -488,6 +503,7 @@ public class MainActivity extends Activity {
                     if (scharf) { sendeDa(); if (tick % 20 == 0) sendeGps(); }
                     float[] w = flieger.schritt();
                     if (w!=null) sendeFlug(w); else if (joyStrom) { String weg = wache.pruefe(uhr(), osdMs, inLuft, rcWeg?modus|0x80:modus, ctrlDev, knueppelDa()?rcAusschlag:-1, schalterEben(), freigabe.abweisung(uhr(), entfernung())); if (weg==null) sendeJoy(); else { Protokoll.i(TAG,"WACHE "+weg+String.format(java.util.Locale.ROOT," | modus=%d ctrlDev=%d weit=%.1f",modus,ctrlDev,entfernung())); vstickAus(weg); if (toene) ui.post(() -> ton(Warner.ENDE)); } } else if (scharf) sendeNeutral();   // nie beide zugleich
+                    filmTakt();
                     if (Rekorder.an()) try { Rekorder.text('S', schrieb(w)); } catch (RuntimeException e) { Rekorder.text('L',"FEHLER Schrieb "+e); }      // immer erst nach dem Senden
                 } } catch (RuntimeException e) { Protokoll.e(TAG,"SENDER",e); }        // ein Fehler darf den Takt nie beenden
             }

@@ -127,7 +127,14 @@ limit, and sends you to DJI Fly — it does not defeat the gate. Once released, 
   against the real aircraft after a test flight.
 - STOP (hover, pilot takes over) and LAND actions; wind watchdog.
 
-### New since 5.0 (current source: 5.2, work in progress)
+### New since 5.0 (current source: 5.3, work in progress)
+
+- **Video in waypoint missions (5.3)**: in the planner's "Points" mode choose Photos / Video /
+  None. With Video the app switches the camera to video when the mission starts, begins
+  recording at the first waypoint and stops at the last one (before the flight home) or
+  as soon as the mission ends for any other reason. The aircraft flies through the points
+  without stopping. A recording you started yourself is left alone. Built and checked on
+  the PC only — **not yet run on a device or flown.**
 
 - **Phone layout**: on phones the screen follows DJI Fly's arrangement — small flight data
   bottom-left next to the map, camera values bottom-right, all buttons in the black bars,
@@ -149,8 +156,9 @@ limit, and sends you to DJI Fly — it does not defeat the gate. Once released, 
   (`02/b3`) and starts decoding at the next parameter sets. With that the picture came back
   on a Galaxy Tab A7 (pilot's observation, no log of it yet). On a Redmi Note 11S it stays
   black: its MediaTek HEVC decoder delivered no picture at all (logged). A fix for such
-  devices is open; the source still carries diagnostic logging for it (`H265KOPF`,
-  `VENC-GET`). Without DJI Fly in between (H.264) the live view works as before.
+  devices is open. Since 5.3 the app switches to Android's software HEVC decoder when the
+  hardware decoder delivers nothing — an untested attempt. The source still carries
+  diagnostic logging for it (`H265KOPF`, `VENC-GET`). Without DJI Fly in between (H.264) the live view works as before.
 
 ### Mountain mode (off by default)
 

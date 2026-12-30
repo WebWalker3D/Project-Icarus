@@ -26,12 +26,12 @@ final class Plan {
     boolean schraeg=false, senkrecht=false; double sWinkel=-45, sLaengs=70, sQuer=60, ruhe=-10;
     double gHoehe=20, gUnten=10, abstand=15, runden=1, gFotos=24, gTempo=3;
     double radius=30, kHoehe=30, kFotos=24, kTempo=3; boolean uhr=true;      // kFotos 0 = Kreis ohne Halt
-    double pHoehe=30, pTempo=4; boolean pFoto=true;
+    double pHoehe=30, pTempo=4; boolean pFoto=true; /** Punkte: statt Fotos ein Video vom ersten bis zum letzten Punkt (seit 5.3) */ boolean pVideo=false;
     int[] ende={1,0,1,1};                                                     // je Art: 0 Schweben, 1 Heimflug, 2 Landen
 
     static final class Ergebnis {
         final List<double[]> wp=new ArrayList<>();      // Breite, Laenge, Hoehe, Blick (NaN = Flugrichtung)
-        boolean stetig=false, foto=true; /** Fotos je Punkt */ int je=1; double tempo, weg, dauer, winkelTempo; String fehler, warnung="", text="", kamera="";
+        boolean stetig=false, foto=true, video=false; /** Fotos je Punkt */ int je=1; double tempo, weg, dauer, winkelTempo; String fehler, warnung="", text="", kamera="";
     }
 
     // ---- Meter-Ebene ----
@@ -130,7 +130,7 @@ final class Plan {
     // ---- Freie Punkte ----
     private void punkte(Ergebnis e){
         if(punkte.size()<2){ e.fehler=punkte.isEmpty()?"Tippe die Wegpunkte der Reihe nach an.":"Noch ein Punkt fehlt."; return; }
-        e.tempo=pTempo; e.foto=pFoto; for(double[] p:punkte) e.wp.add(new double[]{p[0],p[1],pHoehe,Double.NaN}); e.text=pFoto?"Ein Foto an jedem Punkt, Blick in Flugrichtung":"Ohne Fotos, Blick in Flugrichtung"; }
+        e.tempo=pTempo; e.foto=pFoto; e.video=!pFoto&&pVideo; for(double[] p:punkte) e.wp.add(new double[]{p[0],p[1],pHoehe,Double.NaN}); e.text=pFoto?"Ein Foto an jedem Punkt, Blick in Flugrichtung":e.video?"Video vom ersten bis zum letzten Punkt, Blick in Flugrichtung":"Ohne Fotos, Blick in Flugrichtung"; }
 
     // ---- Abstand zu anderen Gebaeuden ----
     private void nachbarn(Ergebnis e,List<double[][]> haeuser,List<Double> hoehen){
