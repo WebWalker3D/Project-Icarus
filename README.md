@@ -143,13 +143,14 @@ limit, and sends you to DJI Fly — it does not defeat the gate. Once released, 
   another object of the same kind was actually close by; a lone subject whose appearance
   drifts (light, pose, viewing angle) is simply re-learned. Regression-tested in the
   simulation, the real-world effect is not yet confirmed in flight.
-- **Known issue — black live view after switching back from DJI Fly**: after DJI Fly the
-  aircraft streamed H.265 with gradual refresh and no key frame at all in the session we
-  logged, so the decoder
-  has nothing to start from. The current source contains an attempt (key-frame request
-  `02/b3`, starting at the next parameter sets, more patience for the decoder) plus
-  diagnostic logging (`H265KOPF`, `VENC-GET`); **it does not fix the problem yet.**
-  Without DJI Fly in between (H.264) the live view works as before.
+- **Live view after switching back from DJI Fly — works on some devices only**: after DJI
+  Fly the aircraft streamed H.265 with gradual refresh and no key frame at all in the session
+  we logged, so a decoder has nothing clean to start from. The app now requests a key frame
+  (`02/b3`) and starts decoding at the next parameter sets. With that the picture came back
+  on a Galaxy Tab A7 (pilot's observation, no log of it yet). On a Redmi Note 11S it stays
+  black: its MediaTek HEVC decoder delivered no picture at all (logged). A fix for such
+  devices is open; the source still carries diagnostic logging for it (`H265KOPF`,
+  `VENC-GET`). Without DJI Fly in between (H.264) the live view works as before.
 
 ### Mountain mode (off by default)
 
