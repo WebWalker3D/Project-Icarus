@@ -127,6 +127,30 @@ limit, and sends you to DJI Fly — it does not defeat the gate. Once released, 
   against the real aircraft after a test flight.
 - STOP (hover, pilot takes over) and LAND actions; wind watchdog.
 
+### New since 5.0 (current source: 5.2, work in progress)
+
+- **Phone layout**: on phones the screen follows DJI Fly's arrangement — small flight data
+  bottom-left next to the map, camera values bottom-right, all buttons in the black bars,
+  STOP and LAND always in the same place. The tablet layout is unchanged.
+- **Language pack**: German, English, Spanish, French, Italian, Portuguese
+  (`app/assets/sprachen.txt`, switch under Info → Language; unknown device language falls
+  back to English). The translations have **not** been reviewed by native speakers.
+- **Battery stop for automatic flight is adjustable** (5–50 %, default 30 %), the return
+  reserve from 5 %. This only concerns missions and tracking; the distance- and
+  height-dependent return reserve still applies on top. Going below ~15 % leaves little
+  margin in wind or far out — your call, your risk.
+- **Tracking**: "the target suddenly looks different" now only asks you to re-tap when
+  another object of the same kind was actually close by; a lone subject whose appearance
+  drifts (light, pose, viewing angle) is simply re-learned. Regression-tested in the
+  simulation, the real-world effect is not yet confirmed in flight.
+- **Known issue — black live view after switching back from DJI Fly**: after DJI Fly the
+  aircraft streamed H.265 with gradual refresh and no key frame at all in the session we
+  logged, so the decoder
+  has nothing to start from. The current source contains an attempt (key-frame request
+  `02/b3`, starting at the next parameter sets, more patience for the decoder) plus
+  diagnostic logging (`H265KOPF`, `VENC-GET`); **it does not fix the problem yet.**
+  Without DJI Fly in between (H.264) the live view works as before.
+
 ### Mountain mode (off by default)
 
 Raises **only the app's own** soft ceiling for the manual + return-path case; it requires
@@ -205,8 +229,9 @@ BUILD.md    toolchain + build instructions
 fetch-deps.sh  downloads ONNX Runtime (MIT)
 ```
 
-A note on language: the user-facing app text and all of this documentation are in English,
-but the inline code comments are in German (the author's language). The protocol itself is
+A note on language: this documentation is in English; the app's interface is written in
+German and translated at display time (six languages, see above); the inline code comments
+are in German (the author's language). The protocol itself is
 documented in English in `docs/`.
 
 ## License and credits

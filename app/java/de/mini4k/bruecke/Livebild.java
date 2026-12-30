@@ -41,7 +41,8 @@ final class Livebild {
                     if(b!=null){ Integer i=l.frei.poll(200,TimeUnit.MILLISECONDS);
                         if(i!=null){ ByteBuffer z=c.getInputBuffer(i); z.clear(); byte[] d=vor!=null?vor:b.daten; int n=Math.min(z.remaining(),d.length); z.put(d,0,n);
                             pts=Math.max(pts+1,b.an*1000); if(vor==null) l.offen.incrementAndGet(); c.queueInputBuffer(i,0,n,pts,0); if(vor!=null) vor=null; else b=null; } }
-                    if(MainActivity.uhr()-l.seit>2000&&(l.offen.get()>60||b!=null&&l.offen.get()>0)){ neustarts++; if(!l.lief) einfach=true; Protokoll.i(MainActivity.TAG,"LIVEBILD Decoder liefert nichts, Neustart "+neustarts); b=null; break; }
+                    long warte=avc?2000:12000; int stau=avc?60:400;   // H.265 (nach DJI Fly) laeuft als GDR ohne IDR: dem Decoder mehr Zeit zur schrittweisen Auffrischung geben, statt gleich neu zu starten
+                    if(MainActivity.uhr()-l.seit>warte&&(l.offen.get()>stau||avc&&b!=null&&l.offen.get()>0)){ neustarts++; if(!l.lief) einfach=true; Protokoll.i(MainActivity.TAG,"LIVEBILD Decoder liefert nichts, Neustart "+neustarts); b=null; break; }
                     if(b==null) b=q.poll(200,TimeUnit.MILLISECONDS);
                 }
                 if(l.fehler!=null) throw l.fehler;

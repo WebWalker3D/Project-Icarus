@@ -22,7 +22,7 @@ final class Sicht implements Verfolger.Welt {
 
     // ---- Einstellungen ----
     void setze(String id,double x){ werte.setze(id,x); merke(); } void merke(){ nachWerten(); m.getSharedPreferences("verfolgung",0).edit().putString("werte",werte.alsText()).putInt("art",art).apply(); Rekorder.text('E',"werte "+art+" "+werte.alsText()); }
-    private void nachWerten(){ Reserve.rest=(int)werte.g("rest"); }
+    private void nachWerten(){ Reserve.rest=(int)werte.g("rest"); Flieger.AKKU_MIN=(int)werte.g("autostopp"); }
 
     // ---- Erkennung ein/aus ----
     synchronized void schalte(boolean ein){ if(ein==an) return; if(!ein&&programm!=null){ m.sys("Erst anhalten"); return; } an=ein; if(ein){ fehler=null; Thread t=new Thread(this::lauf,"sicht"); th=t; t.start(); } else { th=null; Sehen s=sehen; if(s!=null){ s.loese(); s.funde=new java.util.ArrayList<>(); s.spuren.leere(); } } }

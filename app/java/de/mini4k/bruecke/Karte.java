@@ -97,7 +97,7 @@ final class KartenView extends View {
     static double wx(double lo){ return (lo+180)/360; } static double wy(double la){ double s=Math.sin(Math.toRadians(la)); return 0.5-Math.log((1+s)/(1-s))/(4*Math.PI); }
     static double laenge(double x){ return x*360-180; } static double breite(double y){ return Math.toDegrees(Math.atan(Math.sinh(Math.PI*(1-2*y)))); }
 
-    final Kartendaten daten; final Gast gast; final float d; private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG); Runnable beiZug;
+    final Kartendaten daten; final Gast gast; final float d; private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG); Runnable beiZug; /** Beginn der Quellenangabe in dp, wenn sie oben steht */ float quelleX=96, /** Abstand des Massstabs vom rechten Rand in dp */ massX=14; /** ohne Massstab und Quelle: die winzige Karte am Handy, beides steht in der grossen */ boolean knapp=false;
     double mx=wx(13.3762), my=wy(52.5186), zoom=17; int ebene=Kartendaten.LUFT;
     KartenView(Context c,Kartendaten k,Gast g){ super(c); setDefaultFocusHighlightEnabled(false); daten=k; gast=g; d=getResources().getDisplayMetrics().density; setBackgroundColor(0xffdfe3e6); }
     double welt(){ return 256*Math.pow(2,zoom); }
@@ -109,15 +109,16 @@ final class KartenView extends View {
 
     // ---- Zeichnen ----
     @Override protected void onDraw(Canvas c){
-        boolean luft=ebene==Kartendaten.LUFT&&zoom>=12.5; ebene(c,luft?Kartendaten.LUFT:Kartendaten.KARTE); gast.male(c,p); massstab(c,luft); }
+        boolean luft=ebene==Kartendaten.LUFT&&zoom>=12.5; ebene(c,luft?Kartendaten.LUFT:Kartendaten.KARTE); gast.male(c,p); if(!knapp) massstab(c,luft); }
     private void ebene(Canvas c,int l){ int z=Math.max(5,Math.min(Kartendaten.MAXZ[l],(int)Math.round(zoom-(l==Kartendaten.LUFT?1:0.45)))), n=1<<z; double g=welt()/n, x0=mx*n-getWidth()/2.0/g, y0=my*n-getHeight()/2.0/g; int x2=(int)Math.floor(x0+getWidth()/g), y2=(int)Math.floor(y0+getHeight()/g);
         for(int y=Math.max(0,(int)Math.floor(y0));y<=y2&&y<n;y++) for(int x=Math.max(0,(int)Math.floor(x0));x<=x2&&x<n;x++){ RectF r=new RectF((float)((x-x0)*g),(float)((y-y0)*g),(float)((x+1-x0)*g)+0.5f,(float)((y+1-y0)*g)+0.5f);
             if(l==Kartendaten.LUFT&&daten.ohneBild(z,x,y)){ kachel(c,Kartendaten.KARTE,z,x,y,r); continue; } kachel(c,l,z,x,y,r); } }
     private void kachel(Canvas c,int l,int z,int x,int y,RectF r){ p.setStyle(Paint.Style.FILL); p.setColor(0xffffffff); p.setAlpha(255);
         for(int h=0;h<=6&&z-h>=0;h++){ Bitmap b=daten.hol(l,z-h,x>>h,y>>h,h==0); if(b==null) continue; int t=1<<h; float s=b.getWidth()/(float)t; Rect q=new Rect((int)((x&(t-1))*s),(int)((y&(t-1))*s),(int)Math.ceil(((x&(t-1))+1)*s),(int)Math.ceil(((y&(t-1))+1)*s)); c.drawBitmap(b,q,r,p); return; } }
-    private void massstab(Canvas c,boolean luft){ double je=jeMeter(); int[] w={1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,50000}; int m=w[0]; for(int v:w) if(v*je<=110*d) m=v; float b=(float)(m*je), x=getWidth()-14*d, y=getHeight()-12*d;
-        p.setTypeface(Typeface.create("sans-serif-medium",0)); p.setTextSize(11*d); p.setTextAlign(Paint.Align.RIGHT); p.setShadowLayer(3*d,0,0,0xe6000000); p.setStyle(Paint.Style.FILL); p.setColor(0xffffffff);
-        c.drawText(m<1000?m+" m":m/1000+" km",x,y-6*d,p); c.drawRect(x-b,y-1*d,x,y+1*d,p); p.setTextSize(9.5f*d); p.setTypeface(Typeface.DEFAULT); p.setTextAlign(Paint.Align.LEFT); c.drawText(luft?"© LGLN (2026) CC BY 4.0 · © OpenStreetMap":"© basemap.de / BKG (2026) CC BY 4.0 · © OpenStreetMap",(getHeight()<450*d?96:14)*d,getHeight()<450*d?14*d:y,p); p.clearShadowLayer(); }
+    private void massstab(Canvas c,boolean luft){ double je=jeMeter(); int[] w={1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,50000}; int m=w[0]; for(int v:w) if(v*je<=110*d) m=v; float b=(float)(m*je), x=getWidth()-massX*d, y=getHeight()-12*d;
+        String q=luft?"© LGLN (2026) CC BY 4.0 · © OpenStreetMap":"© basemap.de / BKG (2026) CC BY 4.0 · © OpenStreetMap"; boolean o=getHeight()<450*d; float qx=(o?quelleX:14)*d, qy=o?14*d:y; p.setStyle(Paint.Style.FILL); p.setTypeface(Typeface.DEFAULT); p.setTextSize(9.5f*d); p.setColor(0x80101418); if(!luft) c.drawRoundRect(qx-5*d,qy-10*d,qx+p.measureText(q)+5*d,qy+4*d,4*d,4*d,p); if(!luft) c.drawRoundRect(x-Math.max(b,34*d)-5*d,y-18*d,x+5*d,y+5*d,4*d,4*d,p);
+        p.setTypeface(Schrift.FETT); p.setTextSize(11*d); p.setTextAlign(Paint.Align.RIGHT); p.setShadowLayer(3*d,0,0,0xe6000000); p.setColor(0xffffffff);
+        c.drawText(m<1000?m+" m":m/1000+" km",x,y-6*d,p); c.drawRect(x-b,y-1*d,x,y+1*d,p); p.setTextSize(9.5f*d); p.setTypeface(Typeface.DEFAULT); p.setTextAlign(Paint.Align.LEFT); c.drawText(q,qx,qy,p); p.clearShadowLayer(); }
 
     // ---- Finger ----
     private float ax, ay, sx, sy, sp; private int griff=-1; private boolean tipp; private int finger=0;

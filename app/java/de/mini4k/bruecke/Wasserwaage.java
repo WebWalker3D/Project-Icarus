@@ -9,14 +9,14 @@ import java.util.Locale;
  *  dazu eine dezente Linie fuer die Schraeglage (Roll) der Drohne. Beides nur Anzeige.
  *  Ab-/zuschaltbar ueber m.zeigeWaage. Werte werden weich nachgezogen, damit nichts zittert. */
 final class Wasserwaage extends View {
-    private final MainActivity m; private final float d;
+    private final MainActivity m; private final float d; /** Abstand der Skala von der Bildmitte in Bildbreiten */ float skala=0.28f;
     private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Typeface fett=Typeface.create("sans-serif-medium",0);
+    private final Typeface fett=Schrift.FETT;
     private double rollA=Double.NaN, nickA=Double.NaN; private long letzt=0;   // geglaettete Anzeigewerte
     /** Dreht sich die Roll-Linie falsch herum, hier das Vorzeichen tauschen (nach dem ersten Flug pruefen). */
     static final double ROLL_VZ=1;
 
-    Wasserwaage(MainActivity m){ super(m); setDefaultFocusHighlightEnabled(false); this.m=m; d=getResources().getDisplayMetrics().density; setClickable(false); }
+    Wasserwaage(MainActivity m){ super(m); setDefaultFocusHighlightEnabled(false); this.m=m; d=getResources().getDisplayMetrics().density*(m.flach()?0.85f:1); setClickable(false); }
 
     private boolean nickFrisch(){ return MainActivity.uhr()-m.gimbalMs<2000; }
     private boolean rollFrisch(){ return m.frisch(m.osdMs); }
@@ -46,7 +46,7 @@ final class Wasserwaage extends View {
         // ---- Kameraneigung (Gimbal) als senkrechte Hauptskala ----
         if(nickFrisch()){
             double ziel=Math.max(-95,Math.min(30,m.gimbal)); if(Double.isNaN(nickA)) nickA=ziel; else { double a=1-Math.exp(-dt/0.10); nickA+=(ziel-nickA)*a; if(Math.abs(ziel-nickA)>0.05) bewegt=true; }
-            float sx=cx-0.28f*W, k=(0.30f*H)/90f;      // Bildpunkte je Grad; Skala links von der Mitte
+            float sx=cx-skala*W, k=(0.30f*H)/90f;      // Bildpunkte je Grad; Skala links von der Mitte
             float yT=cy-25*k, yB=cy+95*k;               // +25 Grad oben .. -95 unten
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.4f*d); p.setColor(0x4dffffff); c.drawLine(sx,yT,sx,yB,p);
             p.setShadowLayer(3*d,0,0,0xd9000000);

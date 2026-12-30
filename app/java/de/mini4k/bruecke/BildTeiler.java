@@ -17,7 +17,7 @@ final class BildTeiler {
     private static byte[] hex(String s){ byte[] b=new byte[s.length()/2]; for(int i=0;i<b.length;i++) b[i]=(byte)Integer.parseInt(s.substring(2*i,2*i+2),16); return b; }
     private boolean h264=false; private int spsPos=-1, ppsPos=-1, scheibePos=-1;
     private byte[] buf=new byte[1<<16]; private int len=0, scan=0;
-    private int letzterNal=-1, letzterPos=0; private boolean hatTeil=false, hatSchluessel=false, hatVps=false;
+    private int letzterNal=-1, letzterPos=0; private boolean hatTeil=false, hatSchluessel=false, hatVps=false, hatSps=false, hatPps=false; private boolean geloggt=false;
 
     /** Diagnose: Bytes, Bilder, Schluesselbilder und gesehene NAL-Typen (Bitmaske). */
     volatile long bytes=0, typen=0; volatile int bilder=0, schluessel=0;
@@ -29,7 +29,7 @@ final class BildTeiler {
         while(scan+3<len){
             if(buf[scan]!=0||buf[scan+1]!=0||buf[scan+2]!=1){ scan++; continue; }
             int kopf=buf[scan+3]&0xff;
-            if(kopf==0x09 && !h264 || kopf==0x46 && h264){ if(hatTeil){ aus.add(schneide(scan>0&&buf[scan-1]==0?scan-1:scan)); h264=!h264; continue; } h264=!h264; hatSchluessel=hatVps=false; }
+            if(kopf==0x09 && !h264 || kopf==0x46 && h264){ if(hatTeil){ aus.add(schneide(scan>0&&buf[scan-1]==0?scan-1:scan)); h264=!h264; continue; } h264=!h264; hatSchluessel=hatVps=hatSps=hatPps=false; }
             if(h264){
                 int t=kopf&31; boolean teil=t==1||t==5;
                 if(hatTeil && !teil && t!=6){ aus.add(schneide(scan>0&&buf[scan-1]==0?scan-1:scan)); continue; }
@@ -42,7 +42,7 @@ final class BildTeiler {
             typen|=1L<<t;
             if(t<32) hatTeil=true;
             if(t>=16&&t<=21) hatSchluessel=true;
-            if(t==32) hatVps=true;
+            if(t==32) hatVps=true; if(t==33) hatSps=true; if(t==34) hatPps=true;
             letzterNal=t; letzterPos=scan; scan+=4;
         }
         // SEI vollstaendig am Blockende: Bild sofort abgeben statt auf das naechste zu warten
@@ -50,13 +50,14 @@ final class BildTeiler {
         return aus;
     }
     private Bild schneide(int bis){
-        Bild b=new Bild(); b.daten=java.util.Arrays.copyOf(buf,bis); b.h264=h264; b.schluessel=h264?spsPos>=0&&ppsPos>spsPos&&scheibePos>ppsPos:hatSchluessel&&hatVps;
+        Bild b=new Bild(); b.daten=java.util.Arrays.copyOf(buf,bis); b.h264=h264; b.schluessel=h264?spsPos>=0&&ppsPos>spsPos&&scheibePos>ppsPos:hatVps&&(hatSchluessel||hatSps&&hatPps);
         if(h264&&b.schluessel&&!hatSchluessel&&gleich(b.daten,spsPos+3,SPS264)&&gleich(b.daten,ppsPos+3,PPS264)){
             b.vorspann=new byte[scheibePos-spsPos+IDR264.length]; System.arraycopy(b.daten,spsPos,b.vorspann,0,scheibePos-spsPos); System.arraycopy(IDR264,0,b.vorspann,scheibePos-spsPos,IDR264.length); }
+        if(!h264&&b.schluessel&&!geloggt){ geloggt=true; Protokoll.i(MainActivity.TAG,"H265KOPF len="+b.daten.length+" d="+Duml.hex(b.daten,Math.min(176,b.daten.length))); }   // DIAG: DJIs echte VPS/SPS/PPS einmal mitschreiben
         spsPos=ppsPos=scheibePos=-1; bilder++; if(b.schluessel) schluessel++;
-        System.arraycopy(buf,bis,buf,0,len-bis); len-=bis; scan=0; letzterNal=-1; letzterPos=0; hatTeil=hatSchluessel=hatVps=false;
+        System.arraycopy(buf,bis,buf,0,len-bis); len-=bis; scan=0; letzterNal=-1; letzterPos=0; hatTeil=hatSchluessel=hatVps=hatSps=hatPps=false;
         return b;
     }
     private static boolean gleich(byte[] d,int o,byte[] m){ if(o+m.length>d.length) return false; for(int i=0;i<m.length;i++) if(d[o+i]!=m[i]) return false; return true; }
-    private void zurueck(){ len=scan=0; spsPos=ppsPos=scheibePos=-1; letzterNal=-1; hatTeil=hatSchluessel=hatVps=false; }
+    private void zurueck(){ len=scan=0; spsPos=ppsPos=scheibePos=-1; letzterNal=-1; hatTeil=hatSchluessel=hatVps=hatSps=hatPps=false; }
 }

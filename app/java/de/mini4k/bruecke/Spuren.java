@@ -72,7 +72,10 @@ final class Spuren {
                     // nach einer Begegnung: ist es noch derselbe? Vergleich mit dem Aussehen von vorher
                     if(eng>0&&t-eng>250){ Spur r=null; float rb=9; for(Spur s:alle) if(s!=ziel&&s.art==ziel.art&&t-s.gesehen<400&&Math.abs(s.x-ziel.x)<0.35){ float e=Fund.anders(modell,s.merkmal); if(e<rb){ rb=e; r=s; } } float za=Fund.anders(modell,ziel.merkmal);
                         if(r!=null&&(rb<za-0.1f||verdeckt&&rb<aehnlich&&rb<za+0.08f)||za>aehnlich){ unsicher("Nach der Begegnung nicht sicher, wer das Ziel ist"); return; } eng=0; }
-                    if(ab>aehnlich+0.12f){ if(++fremd>=8){ unsicher("Das Ziel sieht plötzlich anders aus"); return; } } else { fremd=Math.max(0,fremd-1); if(modell==null) modell=q==null?null:q.clone(); else if(q!=null&&ab<aehnlich&&offen<=t) mische(modell,q,0.03f); } }
+                    // "Sieht anders aus" nur als Verwechslung werten, wenn ueberhaupt ein anderes festes Objekt gleicher Art kuerzlich in der Naehe war. Allein auf der Wiese ist eine Aussehens-Drift (Licht, Pose, Blickwinkel) harmlos: Ziel halten und das Aussehen langsam nachlernen, statt zu fragen.
+                    boolean konkurrenz=false; for(Spur s:alle) if(s!=ziel&&s.art==ziel.art&&s.fest()&&t-s.gesehen<1500&&Math.abs(s.x-ziel.x)<(s.w+ziel.w)+0.03f&&Math.abs(s.y-ziel.y)<(s.h+ziel.h)+0.03f){ konkurrenz=true; break; }
+                    if(ab>aehnlich+0.12f&&konkurrenz){ if(++fremd>=8){ unsicher("Das Ziel sieht plötzlich anders aus"); return; } }
+                    else { fremd=Math.max(0,fremd-1); if(modell==null) modell=q==null?null:q.clone(); else if(q!=null&&offen<=t){ if(!konkurrenz) mische(modell,q,ab<aehnlich?0.03f:0.06f); else if(ab<aehnlich) mische(modell,q,0.03f); } } }
                 merke(); }
             else if(t-Math.max(ziel.gesehen,halte)>500){ if(eng>0&&t-eng<1500) for(Spur s:alle) if(s!=ziel&&s.art==ziel.art&&t-s.gesehen<1500&&Fund.anders(modell,s.merkmal)<aehnlich+0.05f){ unsicher("Jemand, der genauso aussieht, steht beim Ziel"); return; }
                 zustand=SUCHT; hSoll=0; kandNr=-1; kandZahl=0; Spur z=ziel; ziel=null; if(eng==0||t-eng>1500) alle.remove(z); else { alle.remove(z); for(Spur s:alle) if(t-s.seit<2500) s.neben=false; } meldung="Ziel nicht zu sehen"; }

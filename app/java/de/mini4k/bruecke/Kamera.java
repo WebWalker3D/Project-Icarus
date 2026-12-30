@@ -38,6 +38,9 @@ final class Kamera {
     String zeile(boolean video,boolean kurz){ if(!da()) return ""; String x="ISO "+isoReal()+"  "+zeitReal()+(modus()==MANUELL?"  M":"  EV "+evText(ev())); if(kurz) return x;
         return x+"  "+(video?(aufl()<0?"?":AUFL[aufl()])+(rate()<0?"":" "+RATE[rate()]):format()==RAW?"RAW":format()==RAW_JPEG?"RAW+JPEG":"JPEG"); }
 
+    /** Dieselben Werte einzeln, {Beschriftung, Wert}, fuer die Anzeige unten rechts am Handy. Leer ohne Kamerastatus. */
+    String[][] felder(boolean video){ if(!da()) return new String[0][]; String art=video?(aufl()<0?"?":AUFL[aufl()])+(rate()<0?"":" "+RATE[rate()]):format()==RAW?"RAW":format()==RAW_JPEG?"RAW+J":"JPEG"; return new String[][]{{video?"Video":"Foto",art},{"ISO",""+isoReal()},{"Zeit",zeitReal()},modus()==MANUELL?new String[]{"Modus","M"}:new String[]{"EV",evText(ev())}}; }
+
     // ---- Setzen: null = uebernommen, sonst Grund ----
     private interface Pruef { boolean ok(); }
     private String setze(int id,String was,Pruef p,byte[]... versuche){

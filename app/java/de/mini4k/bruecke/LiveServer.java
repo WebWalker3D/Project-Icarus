@@ -44,7 +44,7 @@ final class LiveServer {
             java.io.BufferedReader r=new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(),"ISO-8859-1"),2048);
             String zeile=r.readLine(); if(zeile==null) return; for(int i=0;i<60;i++){ String h=r.readLine(); if(h==null||h.isEmpty()) break; }
             OutputStream o=c.getOutputStream();
-            if(!zeile.startsWith("GET /live.ts")){ byte[] t="Livebild: diese Adresse mit /live.ts in VLC oeffnen (Medien, Netzwerkstream).\n".getBytes("UTF-8");
+            if(!zeile.startsWith("GET /live.ts")){ byte[] t=(Sprache.t("Livebild: diese Adresse mit /live.ts in VLC oeffnen (Medien, Netzwerkstream).")+"\n").getBytes("UTF-8");
                 o.write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: "+t.length+"\r\nConnection: close\r\n\r\n").getBytes()); o.write(t); return; }
             if(z.size()>=MAX){ o.write("HTTP/1.1 503 Voll\r\nConnection: close\r\n\r\n".getBytes()); return; }
             o.write("HTTP/1.1 200 OK\r\nContent-Type: video/mp2t\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n".getBytes()); o.flush();

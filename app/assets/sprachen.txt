@@ -1,0 +1,963 @@
+// Anzeigetexte der App: deutsch|english|español|français|italiano|português. Regeln stehen in Woerter.java, geprueft mit app/sprachen/pruefe.sh.
+// ---- Kopfleiste ----
+Controller getrennt|Controller disconnected|Mando desconectado|Radiocommande déconnectée|Radiocomando scollegato|Controle desconectado
+Drohne nicht verbunden|Drone not connected|Dron no conectado|Drone non connecté|Drone non collegato|Drone não conectado
+Akku fast leer|Battery almost empty|Batería casi agotada|Batterie presque vide|Batteria quasi scarica|Bateria quase vazia
+Start gesperrt|Takeoff blocked|Despegue bloqueado|Décollage bloqué|Decollo bloccato|Decolagem bloqueada
+Bereit|Ready|Listo|Prêt|Pronto|Pronto
+schwaches GPS|weak GPS|GPS débil|GPS faible|GPS debole|GPS fraco
+Nicht freigegeben: 30 m hoch, 50 m weit|Not cleared: 30 m high, 50 m out|Sin autorizar: 30 m de altura, 50 m de radio|Non autorisé : 30 m de haut, 50 m de rayon|Non autorizzato: 30 m di quota, 50 m di raggio|Não autorizado: 30 m de altura, 50 m de raio
+Startbereit|Ready for takeoff|Listo para despegar|Prêt à décoller|Pronto al decollo|Pronto para decolar
+Landung|Landing|Aterrizando|Atterrissage|Atterraggio|Pousando
+Rückkehr zum Startpunkt|Returning to home point|Volviendo al punto de origen|Retour au point de départ|Ritorno al punto di partenza|Voltando ao ponto de origem
+Im Flug|In flight|En vuelo|En vol|In volo|Em voo
+Akku niedrig|low battery|batería baja|batterie faible|batteria scarica|bateria fraca
+nicht freigegeben|not cleared|sin autorizar|non autorisé|non autorizzato|não autorizado
+V-Stick|V-Stick|V-Stick|V-Stick|V-Stick|V-Stick
+Folgt|Following|Siguiendo|Suit|Segue|Seguindo
+Mission # von #|Mission # of #|Misión # de #|Mission # sur #|Missione # di #|Missão # de #
+Kreis, Runde #|Circle, lap #|Círculo, vuelta #|Cercle, tour #|Cerchio, giro #|Círculo, volta #
+Mission läuft|Mission running|Misión en curso|Mission en cours|Missione in corso|Missão em andamento
+Startet|Taking off|Despegando|Décollage|Decollo in corso|Decolando
+Cine|Cine|Cine|Cine|Cine|Cine
+Default|Default|Normal|Normal|Normale|Normal
+Sport|Sport|Sport|Sport|Sport|Sport
+Berg|Mountain|Montaña|Montagne|Montagna|Montanha
+Speicher|Storage|Memoria|Stockage|Memoria|Memória
+// ---- Dienst ----
+Verbindung zur Drohne|Connection to the drone|Conexión con el dron|Connexion au drone|Collegamento al drone|Conexão com o drone
+Mini4K verbunden|Mini4K connected|Mini4K conectado|Mini4K connecté|Mini4K collegato|Mini4K conectado
+// ---- Automatik: Grund fuers Anhalten ----
+Fertig: # von #|Done: # of #|Hecho: # de #|Fait : # sur #|Fatto: # di #|Feito: # de #
+Knüppel am Controller bewegt: du steuerst|Stick on the controller moved: you have control|Has movido una palanca del mando: tienes el control|Joystick de la radiocommande bougé : vous avez le contrôle|Stick del radiocomando mosso: hai tu il controllo|Alavanca do controle movida: você está no comando
+Keine Flugdaten mehr: am Controller übernehmen|No more flight data: take over on the controller|Ya no llegan datos de vuelo: toma el control con el mando|Plus de données de vol : reprenez la main sur la radiocommande|Nessun dato di volo: prendi il controllo dal radiocomando|Sem dados de voo: assuma pelo controle
+Motoren aus|Motors off|Motores apagados|Moteurs arrêtés|Motori spenti|Motores desligados
+Drohne nimmt die App-Steuerung nicht an|The drone does not accept control from the app|El dron no acepta el control desde la app|Le drone n'accepte pas le pilotage par l'app|Il drone non accetta il comando dall'app|O drone não aceita o comando do app
+Schalter am Controller umgelegt: du steuerst|Switch on the controller flipped: you have control|Has accionado el interruptor del mando: tienes el control|Commutateur de la radiocommande basculé : vous avez le contrôle|Selettore del radiocomando spostato: hai tu il controllo|Chave do controle acionada: você está no comando
+Controller hat übernommen|The controller has taken over|El mando ha tomado el control|La radiocommande a repris la main|Il radiocomando ha preso il controllo|O controle assumiu o comando
+Drohne fliegt von selbst zum Startpunkt|The drone is flying home by itself|El dron vuelve solo al punto de origen|Le drone rentre de lui-même au point de départ|Il drone torna da solo al punto di partenza|O drone está voltando sozinho ao ponto de origem
+Drohne landet von selbst|The drone is landing by itself|El dron está aterrizando solo|Le drone atterrit de lui-même|Il drone sta atterrando da solo|O drone está pousando sozinho
+Drohne hat keinen Kontakt zum Controller|The drone has lost contact with the controller|El dron no tiene contacto con el mando|Le drone n'a plus de contact avec la radiocommande|Il drone non ha contatto con il radiocomando|O drone está sem contato com o controle
+Drohne hat den Flugmodus gewechselt|The drone has changed its flight mode|El dron ha cambiado de modo de vuelo|Le drone a changé de mode de vol|Il drone ha cambiato modalità di volo|O drone mudou de modo de voo
+Akku # %: angehalten|Battery #%: stopped|Batería al # %: detenido|Batterie à # % : arrêt|Batteria al #%: fermo|Bateria em #%: parado
+Bitte zurückfliegen und Akku wechseln|Please fly back and change the battery|Vuelve y cambia la batería|Rentrez et changez la batterie|Torna indietro e cambia la batteria|Volte e troque a bateria
+GPS zu schwach: angehalten|GPS too weak: stopped|GPS demasiado débil: detenido|GPS trop faible : arrêt|GPS troppo debole: fermo|GPS fraco demais: parado
+Akku # %: reicht nur noch für den Rückweg (# %)|Battery #%: only enough for the way back (#%)|Batería al # %: solo alcanza para volver (# %)|Batterie à # % : juste assez pour rentrer (# %)|Batteria al #%: basta solo per il rientro (#%)|Bateria em #%: só dá para voltar (#%)
+Angehalten|Stopped|Detenido|Arrêt|Fermo|Parado
+Angehalten, bitte zurückfliegen|Stopped, please fly back|Detenido, vuelve ya|Arrêt, veuillez rentrer|Fermo, torna indietro|Parado, volte agora
+Bitte zurückfliegen|Please fly back|Vuelve ya|Veuillez rentrer|Torna indietro|Volte agora
+Kommt nicht voran, Wind oder Sperre: angehalten|Making no progress, wind or restriction: stopped|No avanza, viento o restricción: detenido|N'avance pas, vent ou restriction : arrêt|Non avanza, vento o blocco: fermo|Não avança, vento ou bloqueio: parado
+Drohne dreht nicht wie gesteuert: angehalten|The drone is not turning as commanded: stopped|El dron no gira como se le ordena: detenido|Le drone ne tourne pas comme commandé : arrêt|Il drone non ruota come comandato: fermo|O drone não gira como comandado: parado
+Zu weit vom Weg abgekommen: angehalten|Too far off the route: stopped|Demasiado lejos de la ruta: detenido|Trop loin du trajet : arrêt|Troppo lontano dal percorso: fermo|Longe demais da rota: parado
+Zu weit vom Kreis abgekommen: angehalten|Too far off the circle: stopped|Demasiado lejos del círculo: detenido|Trop loin du cercle : arrêt|Troppo lontano dal cerchio: fermo|Longe demais do círculo: parado
+Kamera meldet ihre Neigung nicht: angehalten|The camera does not report its tilt: stopped|La cámara no comunica su inclinación: detenido|La caméra ne transmet pas son inclinaison : arrêt|La fotocamera non comunica l'inclinazione: fermo|A câmera não informa a inclinação: parado
+Kamera meldet ihre Neigung nicht|The camera does not report its tilt|La cámara no comunica su inclinación|La caméra ne transmet pas son inclinaison|La fotocamera non comunica l'inclinazione|A câmera não informa a inclinação
+Kamera erreicht #° nicht: angehalten|The camera does not reach #°: stopped|La cámara no llega a #°: detenido|La caméra n'atteint pas #° : arrêt|La fotocamera non raggiunge #°: fermo|A câmera não chega a #°: parado
+Fehler im Programm (*): angehalten|Program error (*): stopped|Error en el programa (*): detenido|Erreur du programme (*) : arrêt|Errore nel programma (*): fermo|Erro no programa (*): parado
+Rechenfehler im Programm: angehalten|Calculation error in the program: stopped|Error de cálculo en el programa: detenido|Erreur de calcul du programme : arrêt|Errore di calcolo nel programma: fermo|Erro de cálculo no programa: parado
+Nicht freigegeben: nur # m um den Startpunkt|Not cleared: only # m around the home point|Sin autorizar: solo # m alrededor del origen|Non autorisé : # m max. autour du départ|Non autorizzato: solo # m intorno alla partenza|Não autorizado: só # m em volta da origem
+Grenze erreicht: # m um den Startpunkt|Limit reached: # m around the home point|Límite alcanzado: # m alrededor del origen|Limite atteinte : # m autour du départ|Limite raggiunto: # m intorno alla partenza|Limite atingido: # m em volta da origem
+Nicht freigegeben: nur # m hoch|Not cleared: only # m high|Sin autorizar: solo # m de altura|Non autorisé : # m de haut au maximum|Non autorizzato: solo # m di quota|Não autorizado: só # m de altura
+Grenze erreicht: # m hoch|Limit reached: # m high|Límite alcanzado: # m de altura|Limite atteinte : # m de haut|Limite raggiunto: # m di quota|Limite atingido: # m de altura
+Weiter weg geht es nicht: Drohne nicht freigegeben, nur # m um den Startpunkt|Cannot go farther: drone not cleared, only # m around the home point|No puede alejarse más: dron sin autorizar, solo # m alrededor del punto de origen|Impossible d'aller plus loin : drone non autorisé, # m max. autour du point de départ|Non può andare oltre: drone non autorizzato, solo # m intorno al punto di partenza|Não pode ir mais longe: drone não autorizado, só # m em volta do ponto de origem
+Weiter weg geht es nicht: höchstens # m vom Startpunkt (unter Werte einstellbar)|Cannot go farther: # m from the home point at most (adjustable under Values)|No puede alejarse más: # m del punto de origen como máximo (ajustable en Valores)|Impossible d'aller plus loin : # m max. du point de départ (réglable sous Valeurs)|Non può andare oltre: al massimo # m dal punto di partenza (regolabile in Valori)|Não pode ir mais longe: no máximo # m do ponto de origem (ajustável em Valores)
+Höher geht es nicht: Die Drohne steigt nur bis # m|Cannot go higher: the drone only climbs to # m|No puede subir más: el dron solo sube hasta # m|Impossible de monter plus : le drone ne monte qu'à # m|Non può salire oltre: il drone sale solo fino a # m|Não pode subir mais: o drone só sobe até # m
+Höher geht es nicht: höchstens # m|Cannot go higher: # m at most|No puede subir más: # m como máximo|Impossible de monter plus : # m au maximum|Non può salire oltre: al massimo # m|Não pode subir mais: no máximo # m
+Auf der SD-Karte kommen keine Fotos an!|No photos are arriving on the SD card!|¡No llegan fotos a la tarjeta SD!|Aucune photo n'arrive sur la carte SD !|Sulla scheda SD non arrivano foto!|Nenhuma foto está chegando ao cartão SD!
+Mission fertig: # Punkte|Mission finished: # points|Misión terminada: # puntos|Mission terminée : # points|Missione completata: # punti|Missão concluída: # pontos
+Drohne landet|The drone is landing|El dron está aterrizando|Le drone atterrit|Il drone sta atterrando|O drone está pousando
+Über dem Startpunkt, bitte landen|Above the home point, please land|Sobre el punto de origen, aterriza|Au-dessus du point de départ, veuillez atterrir|Sopra il punto di partenza, atterra|Sobre o ponto de origem, pouse
+Drohne schwebt, Controller steuert|Drone hovering, controller has control|Dron en el aire, controla el mando|Drone en vol stationnaire, la radiocommande a la main|Drone fermo in volo, comanda il radiocomando|Drone pairando, o controle está no comando
+Drohne schwebt|Drone hovering|Dron en el aire|Drone en vol stationnaire|Drone fermo in volo|Drone pairando
+Drohne fliegt nicht in die gesteuerte Richtung: angehalten|The drone is not flying in the commanded direction: stopped|El dron no vuela en la dirección ordenada: detenido|Le drone ne vole pas dans la direction commandée : arrêt|Il drone non vola nella direzione comandata: fermo|O drone não voa na direção comandada: parado
+Wind zu stark: Drohne treibt mit # m/s ab, angehalten|Wind too strong: drone drifting at # m/s, stopped|Viento demasiado fuerte: el dron deriva a # m/s, detenido|Vent trop fort : le drone dérive à # m/s, arrêt|Vento troppo forte: il drone deriva a # m/s, fermo|Vento forte demais: o drone deriva a # m/s, parado
+Tiefer gehen und heimfliegen|Go lower and fly home|Baja y vuelve|Descendez et rentrez|Scendi e torna indietro|Desça e volte
+Höhengrenze der Drohne erreicht (# m): angehalten|Altitude limit of the drone reached (# m): stopped|Límite de altura del dron alcanzado (# m): detenido|Limite d'altitude du drone atteinte (# m) : arrêt|Limite di quota del drone raggiunto (# m): fermo|Limite de altura do drone atingido (# m): parado
+Drohne steigt oder sinkt nicht wie gesteuert: angehalten|The drone is not climbing or descending as commanded: stopped|El dron no sube ni baja como se le ordena: detenido|Le drone ne monte ou ne descend pas comme commandé : arrêt|Il drone non sale o scende come comandato: fermo|O drone não sobe ou desce como comandado: parado
+// ---- Freigabe ----
+Drohne nicht freigegeben|Drone not cleared|Dron sin autorizar|Drone non autorisé|Drone non autorizzato|Drone não autorizado
+Am Boden DJI Fly öffnen und freigeben.|Open DJI Fly on the ground and clear it.|Abre DJI Fly en tierra y autorízalo.|Ouvrez DJI Fly au sol et validez l'autorisation.|Apri DJI Fly a terra e autorizzalo.|Abra o DJI Fly no chão e autorize.
+Ab # m vom Startpunkt nimmt sie die App nicht an.|Beyond # m from the home point it does not accept the app.|A partir de # m del punto de origen no acepta la app.|Au-delà de # m du point de départ, il n'accepte pas l'app.|Oltre # m dal punto di partenza non accetta l'app.|A partir de # m do ponto de origem ele não aceita o app.
+Grenze der Drohne erreicht (Flugzone oder eingestellte Entfernung): Hier nimmt sie die App nicht an.|Drone limit reached (flight zone or distance setting): it does not accept the app here.|Límite del dron alcanzado (zona de vuelo o distancia ajustada): aquí no acepta la app.|Limite du drone atteinte (zone de vol ou distance réglée) : ici, il n'accepte pas l'app.|Limite del drone raggiunto (zona di volo o distanza impostata): qui non accetta l'app.|Limite do drone atingido (zona de voo ou distância definida): aqui ele não aceita o app.
+Controller steuert|Controller has control|Controla el mando|La radiocommande a la main|Comanda il radiocomando|O controle está no comando
+Ab # m vom Startpunkt nimmt die Drohne die App nicht an, sie ist nicht freigegeben.|Beyond # m from the home point the drone does not accept the app, it is not cleared.|A partir de # m del punto de origen el dron no acepta la app, no está autorizado.|Au-delà de # m du point de départ, le drone n'accepte pas l'app, il n'est pas autorisé.|Oltre # m dal punto di partenza il drone non accetta l'app, non è autorizzato.|A partir de # m do ponto de origem o drone não aceita o app, não está autorizado.
+Grenze der Drohne erreicht (Flugzone oder eingestellte Entfernung).|Drone limit reached (flight zone or distance setting).|Límite del dron alcanzado (zona de vuelo o distancia ajustada).|Limite du drone atteinte (zone de vol ou distance réglée).|Limite del drone raggiunto (zona di volo o distanza impostata).|Limite do drone atingido (zona de voo ou distância definida).
+Der Startpunkt ist noch nicht gesetzt.|The home point has not been set yet.|El punto de origen aún no está fijado.|Le point de départ n'est pas encore défini.|Il punto di partenza non è ancora impostato.|O ponto de origem ainda não foi definido.
+Die Mission reicht # m weit, die App darf jetzt nur # m um den Startpunkt.|The mission reaches # m out, the app may currently only fly # m around the home point.|La misión llega a # m, ahora la app solo puede volar # m alrededor del punto de origen.|La mission va jusqu'à # m, l'app n'a droit pour l'instant qu'à # m autour du point de départ.|La missione arriva a # m, ora l'app può volare solo # m intorno al punto di partenza.|A missão vai até # m, agora o app só pode voar # m em volta do ponto de origem.
+Die Mission geht # m hoch, die Drohne steigt nur bis # m.|The mission goes # m high, the drone only climbs to # m.|La misión sube a # m, el dron solo sube hasta # m.|La mission monte à # m, le drone ne monte qu'à # m.|La missione sale a # m, il drone sale solo fino a # m.|A missão sobe a # m, o drone só sobe até # m.
+Tiefer planen oder die Grenze in DJI Fly ändern.|Plan lower or change the limit in DJI Fly.|Planifica más bajo o cambia el límite en DJI Fly.|Planifiez plus bas ou modifiez la limite dans DJI Fly.|Pianifica più in basso o cambia il limite in DJI Fly.|Planeje mais baixo ou mude o limite no DJI Fly.
+höchstens # m hoch und # m weit|# m high and # m out at most|# m de altura y # m de distancia como máximo|# m de haut et # m de distance au maximum|al massimo # m di quota e # m di distanza|no máximo # m de altura e # m de distância
+V-Stick, Folgen und Mission gehen nur bis # m um den Startpunkt.|V-Stick, Follow and Mission only work within # m of the home point.|V-Stick, Seguir y Misión solo funcionan a # m del punto de origen.|V-Stick, Suivre et Mission ne marchent qu'à # m autour du point de départ.|V-Stick, Segui e Missione funzionano solo entro # m dal punto di partenza.|V-Stick, Seguir e Missão só funcionam até # m do ponto de origem.
+Vorher in DJI Fly freigeben hebt das auf.|Clearing it in DJI Fly beforehand lifts this.|Autorizarlo antes en DJI Fly quita este límite.|Une autorisation préalable dans DJI Fly lève cette limite.|Autorizzandolo prima in DJI Fly il limite sparisce.|Autorizar antes no DJI Fly remove esse limite.
+bleibt höchstens # m vom Startpunkt und unter # m Höhe|stays within # m of the home point and below # m altitude|se queda a # m del punto de origen como máximo y por debajo de # m de altura|reste à # m max. du point de départ et sous # m d'altitude|resta entro # m dal punto di partenza e sotto # m di quota|fica a no máximo # m do ponto de origem e abaixo de # m de altura
+// ---- Notfall ----
+Keine Verbindung: Pause-Taste am Controller drücken|No connection: press the pause button on the controller|Sin conexión: pulsa el botón de pausa del mando|Pas de liaison : appuyez sur la touche pause de la radiocommande|Nessun collegamento: premi il tasto pausa sul radiocomando|Sem conexão: aperte o botão de pausa no controle
+STOPP ...|STOP ...|STOP ...|STOP ...|STOP ...|STOP ...
+STOPP|STOP|STOP|STOP|STOP|STOP
+STOPP NICHT bestätigt: Pause-Taste am Controller drücken|STOP NOT confirmed: press the pause button on the controller|STOP NO confirmado: pulsa el botón de pausa del mando|STOP NON confirmé : appuyez sur la touche pause de la radiocommande|STOP NON confermato: premi il tasto pausa sul radiocomando|STOP NÃO confirmado: aperte o botão de pausa no controle
+Gestoppt, Motoren sind aus|Stopped, motors are off|Detenido, los motores están apagados|Arrêté, les moteurs sont coupés|Fermato, i motori sono spenti|Parado, os motores estão desligados
+Landung läuft weiter: linken Knüppel am Controller hoch|Landing continues: push the left stick on the controller up|El aterrizaje sigue: palanca izquierda del mando hacia arriba|L'atterrissage continue : joystick gauche de la radiocommande vers le haut|L'atterraggio continua: stick sinistro del radiocomando in su|O pouso continua: alavanca esquerda do controle para cima
+Heimflug läuft weiter: Pause-Taste am Controller drücken|Return flight continues: press the pause button on the controller|El regreso sigue: pulsa el botón de pausa del mando|Le retour continue : appuyez sur la touche pause de la radiocommande|Il rientro continua: premi il tasto pausa sul radiocomando|O retorno continua: aperte o botão de pausa no controle
+Gestoppt. Drohne schwebt, Controller steuert|Stopped. Drone hovering, controller has control|Detenido. Dron en el aire, controla el mando|Arrêté. Drone en vol stationnaire, la radiocommande a la main|Fermato. Drone fermo in volo, comanda il radiocomando|Parado. Drone pairando, o controle está no comando
+Keine Verbindung: linken Knüppel am Controller ganz nach unten|No connection: hold the left stick on the controller all the way down|Sin conexión: palanca izquierda del mando abajo del todo|Pas de liaison : joystick gauche de la radiocommande tout en bas|Nessun collegamento: stick sinistro del radiocomando tutto in basso|Sem conexão: alavanca esquerda do controle toda para baixo
+Motoren sind aus|Motors are off|Los motores están apagados|Les moteurs sont coupés|I motori sono spenti|Os motores estão desligados
+SOFORT LANDEN ...|LAND NOW ...|ATERRIZAR YA ...|POSER D'URGENCE ...|ATTERRA SUBITO ...|POUSAR JÁ ...
+SOFORT LANDEN|LAND NOW|ATERRIZAR YA|POSER D'URGENCE|ATTERRA SUBITO|POUSAR JÁ
+Landung NICHT bestätigt: linken Knüppel am Controller ganz nach unten|Landing NOT confirmed: hold the left stick on the controller all the way down|Aterrizaje NO confirmado: palanca izquierda del mando abajo del todo|Atterrissage NON confirmé : joystick gauche de la radiocommande tout en bas|Atterraggio NON confermato: stick sinistro del radiocomando tutto in basso|Pouso NÃO confirmado: alavanca esquerda do controle toda para baixo
+Drohne landet. Abbruch: STOPP|Drone is landing. Cancel: STOP|El dron aterriza. Cancelar: STOP|Le drone atterrit. Annuler : STOP|Il drone atterra. Annulla: STOP|O drone está pousando. Cancelar: STOP
+Landung unterbrochen, Controller steuert|Landing interrupted, controller has control|Aterrizaje interrumpido, controla el mando|Atterrissage interrompu, la radiocommande a la main|Atterraggio interrotto, comanda il radiocomando|Pouso interrompido, o controle está no comando
+Verbindung weg: linken Knüppel am Controller ganz nach unten|Connection lost: hold the left stick on the controller all the way down|Conexión perdida: palanca izquierda del mando abajo del todo|Liaison perdue : joystick gauche de la radiocommande tout en bas|Collegamento perso: stick sinistro del radiocomando tutto in basso|Conexão perdida: alavanca esquerda do controle toda para baixo
+Gelandet, Motoren aus|Landed, motors off|Aterrizado, motores apagados|Posé, moteurs coupés|Atterrato, motori spenti|Pousado, motores desligados
+Gelandet, Controller steuert|Landed, controller has control|Aterrizado, controla el mando|Posé, la radiocommande a la main|Atterrato, comanda il radiocomando|Pousado, o controle está no comando
+Motoren aus, Controller steuert|Motors off, controller has control|Motores apagados, controla el mando|Moteurs coupés, la radiocommande a la main|Motori spenti, comanda il radiocomando|Motores desligados, o controle está no comando
+Drohne nimmt die Bildschirmknüppel nicht an|the drone does not accept the on-screen sticks|el dron no acepta las palancas en pantalla|le drone n'accepte pas les joysticks à l'écran|il drone non accetta gli stick sullo schermo|o drone não aceita as alavancas na tela
+Motoren gestoppt: Ein Motor läuft schwer oder stößt an. Propeller prüfen|Motors stopped: one motor turns heavily or is obstructed. Check the propellers|Motores parados: un motor gira con dificultad o roza. Revisa las hélices|Moteurs arrêtés : un moteur force ou touche quelque chose. Vérifiez les hélices|Motori fermati: un motore gira a fatica o tocca. Controlla le eliche|Motores parados: um motor gira pesado ou encosta em algo. Verifique as hélices
+Motoren gestoppt, Grund der Drohne: Code #|Motors stopped, reason given by the drone: code #|Motores parados, motivo del dron: código #|Moteurs arrêtés, motif du drone : code #|Motori fermati, motivo del drone: codice #|Motores parados, motivo do drone: código #
+// ---- Kamera ----
+Video|Video|Vídeo|Vidéo|Video|Vídeo
+Foto|Photo|Foto|Photo|Foto|Foto
+Reihe|AEB|AEB|AEB|AEB|AEB
+Zeit|Shutter|Obturador|Vitesse|Tempo|Obturador
+Modus|Mode|Modo|Mode|Modalità|Modo
+kein Kamerastatus|no camera status|sin estado de la cámara|pas d'état de la caméra|nessuno stato della fotocamera|sem status da câmera
+keine Antwort|no response|sin respuesta|pas de réponse|nessuna risposta|sem resposta
+Kamera lehnt ab, Code #|the camera refuses, code #|la cámara lo rechaza, código #|la caméra refuse, code #|la fotocamera rifiuta, codice #|a câmera recusou, código #
+angenommen, aber nicht übernommen|accepted but not applied|aceptado, pero no aplicado|accepté mais non appliqué|accettato ma non applicato|aceito, mas não aplicado
+im Videomodus höchstens #/# s|#/# s at most in video mode|en modo vídeo, #/# s como máximo|en mode vidéo, #/# s au maximum|in modalità video al massimo #/# s|no modo vídeo, no máximo #/# s
+erst die Aufnahme stoppen|stop the recording first|primero detén la grabación|arrêtez d'abord l'enregistrement|prima ferma la registrazione|pare a gravação primeiro
+Belichtung|Exposure|Exposición|Exposition|Esposizione|Exposição
+Belichtungszeit|Shutter speed|Velocidad de obturación|Vitesse d'obturation|Tempo di esposizione|Velocidade do obturador
+Belichtungssperre|Exposure lock|Bloqueo de exposición|Verrouillage d'exposition|Blocco esposizione|Trava de exposição
+Helligkeit|Brightness|Luminosidad|Luminosité|Luminosità|Luminosidade
+Helligkeit (EV)|Brightness (EV)|Luminosidad (EV)|Luminosité (EV)|Luminosità (EV)|Luminosidade (EV)
+Fotoformat|Photo format|Formato de foto|Format photo|Formato foto|Formato da foto
+Seitenverhältnis|Aspect ratio|Relación de aspecto|Format d'image|Proporzioni|Proporção
+Anti-Flimmer|Anti-flicker|Antiparpadeo|Anti-scintillement|Antisfarfallio|Anticintilação
+Bildstil|Picture style|Estilo de imagen|Style d'image|Stile immagine|Estilo de imagem
+Weißabgleich|White balance|Balance de blancos|Balance des blancs|Bilanciamento del bianco|Balanço de branco
+Farbtemperatur|Colour temperature|Temperatura de color|Température de couleur|Temperatura colore|Temperatura de cor
+Videoformat|Video format|Formato de vídeo|Format vidéo|Formato video|Formato de vídeo
+Bildrate|Frame rate|Fotogramas por segundo|Images par seconde|Frequenza fotogrammi|Taxa de quadros
+Keine Daten von der Kamera|No data from the camera|Sin datos de la cámara|Pas de données de la caméra|Nessun dato dalla fotocamera|Sem dados da câmera
+Aufnahme|Recording|Grabación|Prise de vue|Registrazione|Gravação
+Mehrere Fotos mit unterschiedlicher Helligkeit.|Several photos with different brightness.|Varias fotos con distinta luminosidad.|Plusieurs photos de luminosité différente.|Più foto con luminosità diversa.|Várias fotos com luminosidade diferente.
+Einzeln|Single|Única|Unique|Singola|Única
+Serie, ein Foto alle|Interval, one photo every|Serie, una foto cada|Série, une photo toutes les|Serie, una foto ogni|Série, uma foto a cada
+Erst die Serie stoppen|Stop the interval first|Primero detén la serie|Arrêtez d'abord la série|Prima ferma la serie|Pare a série primeiro
+Belichtung, Format und Farbe erscheinen, sobald die Kamera verbunden ist.|Exposure, format and colour appear once the camera is connected.|Exposición, formato y color aparecen en cuanto la cámara esté conectada.|Exposition, format et couleur apparaissent dès que la caméra est connectée.|Esposizione, formato e colore compaiono appena la fotocamera è collegata.|Exposição, formato e cor aparecem assim que a câmera estiver conectada.
+Auto|Auto|Auto|Auto|Auto|Auto
+Manuell|Manual|Manual|Manuel|Manuale|Manual
+Belichtung gesperrt, lösen|Exposure locked, unlock|Exposición bloqueada, desbloquear|Exposition verrouillée, déverrouiller|Esposizione bloccata, sblocca|Exposição travada, destravar
+Belichtung sperren|Lock exposure|Bloquear exposición|Verrouiller l'exposition|Blocca esposizione|Travar exposição
+Gemessen|Measured|Medido|Mesuré|Misurato|Medido
+Bilder je Sekunde. 4K geht bis 30.|Frames per second. 4K goes up to 30.|Fotogramas por segundo. 4K llega hasta 30.|Images par seconde. 4K jusqu'à 30.|Fotogrammi al secondo. 4K arriva a 30.|Quadros por segundo. 4K vai até 30.
+Schärfe|Sharpness|Nitidez|Netteté|Nitidezza|Nitidez
+Kontrast|Contrast|Contraste|Contraste|Contrasto|Contraste
+Sättigung|Saturation|Saturación|Saturation|Saturazione|Saturação
+Aus|Off|No|Non|No|Não
+An|On|Sí|Oui|Sì|Sim
+aus|off|no|non|no|não
+ja|yes|sí|oui|sì|sim
+nein|no|no|non|no|não
+Kamera neigen|Tilt camera|Inclinar la cámara|Incliner la caméra|Inclina la fotocamera|Inclinar a câmera
+Geradeaus|Straight ahead|Al frente|Droit devant|In avanti|Para frente
+Nach unten|Down|Abajo|Vers le bas|In basso|Para baixo
+Neigung|Tilt|Inclinación|Inclinaison|Inclinazione|Inclinação
+Hilfen im Bild|Image aids|Ayudas en la imagen|Aides à l'image|Aiuti nell'immagine|Auxílios na imagem
+Ohne Raster|No grid|Sin cuadrícula|Sans grille|Senza griglia|Sem grade
+Drittel|Thirds|Tercios|Tiers|Terzi|Terços
+Ohne Histogramm|No histogram|Sin histograma|Sans histogramme|Senza istogramma|Sem histograma
+Histogramm|Histogram|Histograma|Histogramme|Istogramma|Histograma
+SD-Karte frei|Free on SD card|Libre en la SD|Libre sur la carte SD|Libero sulla SD|Livre no cartão SD
+# GB, # Fotos|# GB, # photos|# GB, # fotos|# Go, # photos|# GB, # foto|# GB, # fotos
+# GB|# GB|# GB|# Go|# GB|# GB
+SD # GB|SD # GB|SD # GB|SD # Go|SD # GB|SD # GB
+● # Fotos|● # photos|● # fotos|● # photos|● # foto|● # fotos
+läuft|running|en curso|en cours|in corso|em andamento
+Livebild|Live view|Imagen en directo|Image en direct|Immagine live|Imagem ao vivo
+kein Bild|no image|sin imagen|pas d'image|nessuna immagine|sem imagem
+Die Mission fotografiert selbst|The mission takes its own photos|La misión hace las fotos sola|La mission prend les photos elle-même|La missione scatta da sola|A missão tira as fotos sozinha
+Serie: ein Foto alle # s|Interval: one photo every # s|Serie: una foto cada # s|Série : une photo toutes les # s|Serie: una foto ogni # s|Série: uma foto a cada # s
+Serie beendet: # Auslösungen|Interval finished: # shots|Serie terminada: # disparos|Série terminée : # déclenchements|Serie terminata: # scatti|Série encerrada: # disparos
+Erst die Aufnahme stoppen|Stop the recording first|Primero detén la grabación|Arrêtez d'abord l'enregistrement|Prima ferma la registrazione|Pare a gravação primeiro
+Aufnahme-Stopp gesendet|Recording stop sent|Parada de grabación enviada|Arrêt de l'enregistrement envoyé|Stop registrazione inviato|Parada da gravação enviada
+Kameraeinstellungen|Camera settings|Ajustes de la cámara|Réglages de la caméra|Impostazioni fotocamera|Configurações da câmera
+Keine Kamera verbunden|No camera connected|Ninguna cámara conectada|Aucune caméra connectée|Nessuna fotocamera collegata|Nenhuma câmera conectada
+// ---- Kamera fuehren ----
+Kamera steht auf #°|Camera is at #°|La cámara está a #°|Caméra à #°|La fotocamera è a #°|A câmera está em #°
+Kamera: Ziel nicht erreicht, steht auf #°|Camera: target angle not reached, now at #°|Cámara: ángulo no alcanzado, está a #°|Caméra : angle non atteint, elle est à #°|Fotocamera: angolo non raggiunto, è a #°|Câmera: ângulo não atingido, está em #°
+Kamera bewegt sich nicht|The camera is not moving|La cámara no se mueve|La caméra ne bouge pas|La fotocamera non si muove|A câmera não se move
+Kamera folgt nicht: Sie bewegt sich nicht|The camera does not follow: it is not moving|La cámara no sigue: no se mueve|La caméra ne suit pas : elle ne bouge pas|La fotocamera non segue: non si muove|A câmera não acompanha: não se move
+Kamera: Verbindung weg|Camera: connection lost|Cámara: conexión perdida|Caméra : liaison perdue|Fotocamera: collegamento perso|Câmera: conexão perdida
+Kamera: keine Rückmeldung, angehalten|Camera: no feedback, stopped|Cámara: sin respuesta, detenida|Caméra : pas de retour, arrêt|Fotocamera: nessun riscontro, ferma|Câmera: sem retorno, parada
+Kamera: Rädchen übernimmt|Camera: the dial takes over|Cámara: manda la rueda|Caméra : la molette prend la main|Fotocamera: comanda la rotellina|Câmera: a roda assume
+Kamera fährt auf #°|Camera moving to #°|La cámara va a #°|La caméra va à #°|La fotocamera va a #°|A câmera vai para #°
+// ---- Meldungen ----
+Erst die Automatik beenden|End the automatic flight first|Primero termina el vuelo automático|Arrêtez d'abord le vol automatique|Prima termina il volo automatico|Encerre primeiro o voo automático
+App nicht mehr im Vordergrund: angehalten|App no longer in the foreground: stopped|La app ya no está en primer plano: detenido|L'app n'est plus au premier plan : arrêt|App non più in primo piano: fermo|O app não está mais em primeiro plano: parado
+App nicht mehr im Vordergrund|App no longer in the foreground|La app ya no está en primer plano|L'app n'est plus au premier plan|App non più in primo piano|O app não está mais em primeiro plano
+Im Flug bleibt die App offen|The app stays open during flight|La app permanece abierta durante el vuelo|L'app reste ouverte pendant le vol|L'app resta aperta durante il volo|O app fica aberto durante o voo
+Kein Accessory gefunden — RC-N1C eingesteckt?|No accessory found — is the RC-N1C plugged in?|No se encontró ningún accesorio — ¿está conectado el RC-N1C?|Aucun accessoire trouvé — le RC-N1C est-il branché ?|Nessun accessorio trovato — RC-N1C collegato?|Nenhum acessório encontrado — o RC-N1C está conectado?
+Frage USB-Berechtigung an …|Requesting USB permission …|Solicitando permiso USB …|Demande d'autorisation USB …|Richiesta di autorizzazione USB …|Solicitando permissão USB …
+USB-Berechtigung abgelehnt|USB permission denied|Permiso USB denegado|Autorisation USB refusée|Autorizzazione USB negata|Permissão USB negada
+Accessory abgezogen|Accessory unplugged|Accesorio desconectado|Accessoire débranché|Accessorio scollegato|Acessório desconectado
+Controller noch belegt: DJI Fly schließen|Controller still in use: close DJI Fly|El mando sigue ocupado: cierra DJI Fly|Radiocommande encore occupée : fermez DJI Fly|Radiocomando ancora occupato: chiudi DJI Fly|Controle ainda em uso: feche o DJI Fly
+Link OFFEN — Controller verbunden|Link OPEN — controller connected|Enlace ABIERTO — mando conectado|Liaison OUVERTE — radiocommande connectée|Link APERTO — radiocomando collegato|Link ABERTO — controle conectado
+Öffnen fehlgeschlagen|Opening failed|Error al abrir|Échec de l'ouverture|Apertura non riuscita|Falha ao abrir
+Befehl nicht gesendet: Controller nimmt nichts an|Command not sent: the controller accepts nothing|Orden no enviada: el mando no acepta nada|Commande non envoyée : la radiocommande n'accepte rien|Comando non inviato: il radiocomando non accetta nulla|Comando não enviado: o controle não aceita nada
+* nicht gesendet: Controller nimmt nichts an|* not sent: the controller accepts nothing|* no enviado: el mando no acepta nada|* non envoyé : la radiocommande n'accepte rien|* non inviato: il radiocomando non accetta nulla|* não enviado: o controle não aceita nada
+Modus *|* mode|Modo *|Mode *|Modalità *|Modo *
+FOTO|PHOTO|FOTO|PHOTO|FOTO|FOTO
+SERIE|INTERVAL|SERIE|SÉRIE|SERIE|SÉRIE
+MISSION FOTO|MISSION PHOTO|FOTO DE MISIÓN|PHOTO DE MISSION|FOTO MISSIONE|FOTO DA MISSÃO
+LANDEN|LAND|ATERRIZAR|ATTERRIR|ATTERRA|POUSAR
+AE-Sperre|AE lock|Bloqueo AE|Verrouillage AE|Blocco AE|Trava AE
+HOEHENGRENZE LESEN|READ ALTITUDE LIMIT|LEER LÍMITE DE ALTURA|LIRE LA LIMITE D'ALTITUDE|LETTURA LIMITE DI QUOTA|LER LIMITE DE ALTURA
+Schreibfehler|Write error|Error de escritura|Erreur d'écriture|Errore di scrittura|Erro de gravação
+Datei nur am Boden laden (Motoren aus)|Load files only on the ground (motors off)|Carga archivos solo en tierra (motores apagados)|Chargez un fichier uniquement au sol (moteurs coupés)|Carica i file solo a terra (motori spenti)|Carregue arquivos só no chão (motores desligados)
+Dateiauswahl fehlt|No file picker|Falta el selector de archivos|Sélecteur de fichiers absent|Selettore di file mancante|Falta o seletor de arquivos
+Mission geladen|Mission loaded|Misión cargada|Mission chargée|Missione caricata|Missão carregada
+Datei NICHT geladen|File NOT loaded|Archivo NO cargado|Fichier NON chargé|File NON caricato|Arquivo NÃO carregado
+Datei zu groß|File too large|Archivo demasiado grande|Fichier trop volumineux|File troppo grande|Arquivo grande demais
+Erst V-Stick ausschalten|Turn off V-Stick first|Primero desactiva V-Stick|Désactivez d'abord V-Stick|Prima disattiva V-Stick|Desligue primeiro o V-Stick
+* # außerhalb #..#|* #: outside #..#|* #: fuera de #..#|* # : hors de #..#|* #: fuori da #..#|* #: fora de #..#
+Breite|Latitude|Latitud|Latitude|Latitudine|Latitude
+Länge|Longitude|Longitud|Longitude|Longitudine|Longitude
+Koordinate 0/0|Coordinate 0/0|Coordenada 0/0|Coordonnée 0/0|Coordinata 0/0|Coordenada 0/0
+Radius|Radius|Radio|Rayon|Raggio|Raio
+Höhe|Altitude|Altura|Altitude|Quota|Altura
+Winkeltempo|Angular speed|Velocidad angular|Vitesse angulaire|Velocità angolare|Velocidade angular
+Kreis, Radius # m, Höhe # m, bis STOPP|Circle, radius # m, altitude # m, until STOP|Círculo, radio # m, altura # m, hasta STOP|Cercle, rayon # m, altitude # m, jusqu'à STOP|Cerchio, raggio # m, quota # m, fino a STOP|Círculo, raio # m, altura # m, até STOP
+unbekannter Typ *|unknown type *|tipo desconocido *|type inconnu *|tipo sconosciuto *|tipo desconhecido *
+Wegpunkte|Waypoints|Puntos de ruta|Points de passage|Waypoint|Pontos da rota
+Tempo|Speed|Velocidad|Vitesse|Velocità|Velocidade
+Höhe WP#|Altitude WP#|Altura WP#|Altitude WP#|Quota WP#|Altura WP#
+Blick WP#|View WP#|Vista WP#|Vue WP#|Vista WP#|Visão WP#
+Abstand WP#-#|Distance WP#-#|Distancia WP#-#|Distance WP#-#|Distanza WP#-#|Distância WP#-#
+Blickrichtung nur bei # von # Punkten|View direction set at only # of # points|Dirección de la vista solo en # de # puntos|Direction de vue définie à seulement # points sur #|Direzione di vista solo in # punti su #|Direção da visão só em # de # pontos
+unbekannte Aufnahme *|unknown capture type *|tipo de toma desconocido *|type de prise de vue inconnu *|tipo di ripresa sconosciuto *|tipo de captura desconhecido *
+Kamera zwischen den Fotos|Camera between photos|Cámara entre fotos|Caméra entre les photos|Fotocamera tra le foto|Câmera entre as fotos
+Kamerawinkel|Camera angle|Ángulo de la cámara|Angle de la caméra|Angolo della fotocamera|Ângulo da câmera
+Gitter|Grid|Cuadrícula|Grille|Griglia|Grade
+# Punkte|# points|# puntos|# points|# punti|# pontos
+# Fotos|# photos|# fotos|# photos|# foto|# fotos
+Höhe # m|altitude # m|altura # m|altitude # m|quota # m|altura # m
+Höhe # bis # m|altitude # to # m|altura de # a # m|altitude de # à # m|quota da # a # m|altura de # a # m
+# m Weg|# m route|# m de ruta|# m de trajet|# m di percorso|# m de rota
+Rückgabe nicht bestätigt: STOPP drücken|Handover not confirmed: press STOP|Devolución del control no confirmada: pulsa STOP|Restitution non confirmée : appuyez sur STOP|Restituzione non confermata: premi STOP|Devolução não confirmada: aperte STOP
+Erst eine Mission planen oder laden|Plan or load a mission first|Primero planifica o carga una misión|Planifiez ou chargez d'abord une mission|Prima pianifica o carica una missione|Planeje ou carregue uma missão primeiro
+Erst entsichern: Schloss antippen|Unlock first: tap the padlock|Primero desbloquea: toca el candado|Déverrouillez d'abord : touchez le cadenas|Prima sblocca: tocca il lucchetto|Destrave primeiro: toque no cadeado
+Es läuft schon ein Flug|An automatic flight is already running|Ya hay un vuelo automático en curso|Un vol automatique est déjà en cours|È già in corso un volo automatico|Já há um voo automático em andamento
+Es läuft schon ein Flug: erst anhalten|An automatic flight is already running: stop it first|Ya hay un vuelo automático en curso: detenlo primero|Un vol automatique est déjà en cours : arrêtez-le d'abord|È già in corso un volo automatico: prima fermalo|Já há um voo automático em andamento: pare-o primeiro
+Start nur in der Luft, ab 1,5 m|Start only in the air, from 1,5 m|Inicio solo en el aire, desde 1,5 m|Lancement uniquement en l'air, à partir de 1,5 m|Avvio solo in volo, da 1,5 m|Início só no ar, a partir de 1,5 m
+Erst Landung oder Rückflug beenden|End the landing or return flight first|Primero termina el aterrizaje o el regreso|Arrêtez d'abord l'atterrissage ou le retour|Prima termina l'atterraggio o il rientro|Encerre primeiro o pouso ou o retorno
+Zu wenig GPS (# Satelliten)|Not enough GPS (# satellites)|GPS insuficiente (# satélites)|GPS insuffisant (# satellites)|GPS insufficiente (# satelliti)|GPS insuficiente (# satélites)
+Akku zu leer für eine Mission: # %, nötig sind # %|Battery too low for a mission: #%, #% needed|Batería insuficiente para una misión: # %, se necesita # %|Batterie trop faible pour une mission : # %, il faut # %|Batteria insufficiente per una missione: #%, serve #%|Bateria insuficiente para uma missão: #%, são necessários #%
+Akku zu leer: # %, nötig sind # %|Battery too low: #%, #% needed|Batería insuficiente: # %, se necesita # %|Batterie trop faible : # %, il faut # %|Batteria insufficiente: #%, serve #%|Bateria insuficiente: #%, são necessários #%
+Zu weit weg: *, eingestellt sind höchstens * (im Planer änderbar)|Too far away: *, the limit is set to * (change it in the planner)|Demasiado lejos: *, el límite ajustado es * (modificable en el planificador)|Trop loin : *, la limite réglée est * (modifiable dans le planificateur)|Troppo lontano: *, il limite impostato è * (modificabile nel pianificatore)|Longe demais: *, o limite definido é * (alterável no planejador)
+Akku reicht nicht bis zum ersten Punkt (* weit, # m hoch) und zurück: # %, nötig sind # %|The battery will not last to the first point (* away, # m high) and back: #%, #% needed|La batería no alcanza para ir al primer punto (a *, # m de altura) y volver: # %, se necesita # %|La batterie ne suffit pas pour aller au premier point (à *, # m de haut) et revenir : # %, il faut # %|La batteria non basta per arrivare al primo punto (a *, # m di quota) e tornare: #%, serve #%|A bateria não dá para ir até o primeiro ponto (a *, # m de altura) e voltar: #%, são necessários #%
+Achtung: Es kommen noch # Fotos, auf die SD-Karte passen #|Caution: # photos still to come, the SD card has room for #|Atención: faltan # fotos y en la tarjeta SD caben #|Attention : encore # photos à prendre, la carte SD a de la place pour #|Attenzione: mancano ancora # foto, sulla scheda SD ce ne stanno #|Atenção: ainda faltam # fotos, no cartão SD cabem #
+Mission fortsetzen?|Resume mission?|¿Reanudar la misión?|Reprendre la mission ?|Riprendere la missione?|Retomar a missão?
+Mission starten?|Start mission?|¿Iniciar la misión?|Lancer la mission ?|Avviare la missione?|Iniciar a missão?
+Mittelpunkt|Centre|Centro|Centre|Centro|Centro
+Weiter ab Punkt #|Resume from point #|Continúa desde el punto #|Reprise au point #|Riprende dal punto #|Continua do ponto #
+Erster Punkt|First point|Primer punto|Premier point|Primo punto|Primeiro ponto
+# m entfernt|# m away|a # m|à # m|a # m|a # m
+# km entfernt|# km away|a # km|à # km|a # km|a # km
+etwa # min|about # min|unos # min|environ # min|circa # min|cerca de # min
+etwa # s|about # s|unos # s|environ # s|circa # s|cerca de # s
+Akku # %|Battery #%|Batería # %|Batterie # %|Batteria #%|Bateria #%
+# Satelliten|# satellites|# satélites|# satellites|# satelliti|# satélites
+Startpunkt unbekannt: bleibt am letzten Punkt stehen|Home point unknown: stays at the last point|Punto de origen desconocido: se queda en el último punto|Point de départ inconnu : reste au dernier point|Punto di partenza sconosciuto: resta all'ultimo punto|Ponto de origem desconhecido: fica no último ponto
+Die App stellt die Kamera: beim Foto * und senkrecht, sonst *.|The app sets the camera: * and straight down for photos, otherwise *.|La app ajusta la cámara: * y en vertical para las fotos, si no, *.|L'app règle la caméra : * et à la verticale pour les photos, sinon *.|L'app regola la fotocamera: * e in verticale per le foto, altrimenti *.|O app ajusta a câmera: * e na vertical para as fotos, senão *.
+Die App stellt die Kamera: beim Foto *, sonst *.|The app sets the camera: * for photos, otherwise *.|La app ajusta la cámara: * para las fotos, si no, *.|L'app règle la caméra : * pour les photos, sinon *.|L'app regola la fotocamera: * per le foto, altrimenti *.|O app ajusta a câmera: * para as fotos, senão *.
+waagerecht|level|en horizontal|à l'horizontale|in orizzontale|na horizontal
+#° nach unten|#° down|#° hacia abajo|#° vers le bas|#° verso il basso|#° para baixo
+#° nach oben|#° up|#° hacia arriba|#° vers le haut|#° verso l'alto|#° para cima
+Kamera am Rad eingestellt?|Camera set with the dial?|¿Has ajustado la cámara con la rueda?|Caméra réglée avec la molette ?|Fotocamera regolata con la rotellina?|Câmera ajustada com a roda?
+Weg frei von Bäumen und Leitungen?|Path clear of trees and power lines?|¿Ruta libre de árboles y cables?|Trajet libre d'arbres et de câbles ?|Percorso libero da alberi e cavi?|Rota livre de árvores e fios?
+So weit weg siehst du die Drohne kaum.|At that distance you can hardly see the drone.|A esa distancia apenas verás el dron.|À cette distance, vous verrez à peine le drone.|A quella distanza il drone si vede a malapena.|A essa distância mal dá para ver o drone.
+Die Höhe zählt ab dem Startpunkt, nicht über dem Gelände dort.|Altitude is measured from the home point, not from the terrain there.|La altura se mide desde el punto de origen, no desde el terreno de allí.|L'altitude se compte depuis le point de départ, pas depuis le terrain sur place.|La quota si misura dal punto di partenza, non dal terreno sul posto.|A altura é medida a partir do ponto de origem, não do terreno no local.
+Abbrechen: STOPP oder einen Knüppel am Controller bewegen.|Cancel: STOP or move a stick on the controller.|Cancelar: STOP o mueve una palanca del mando.|Annuler : STOP ou bougez un joystick de la radiocommande.|Annulla: STOP o muovi uno stick del radiocomando.|Cancelar: STOP ou mova uma alavanca do controle.
+Abbrechen: STOPP. Der Controller meldet seine Knüppel nicht, sie brechen nicht ab!|Cancel: STOP. The controller does not report its sticks, moving them will not cancel!|Cancelar: STOP. El mando no comunica sus palancas: ¡moverlas no cancela!|Annuler : STOP. La radiocommande ne transmet pas ses joysticks, les bouger n'annule pas !|Annulla: STOP. Il radiocomando non comunica gli stick: muoverli non annulla!|Cancelar: STOP. O controle não informa suas alavancas: movê-las não cancela!
+Zum Losfliegen halten|Hold to start flying|Mantén pulsado para volar|Maintenir pour démarrer|Tieni premuto per partire|Segure para voar
+Mission-Fehler|Mission error|Error de misión|Erreur de mission|Errore missione|Erro na missão
+Nicht gestartet: Zustand hat sich geändert|Not started: the situation has changed|No iniciado: el estado ha cambiado|Non lancé : la situation a changé|Non avviato: lo stato è cambiato|Não iniciado: o estado mudou
+Nicht gestartet|Not started|No iniciado|Non lancé|Non avviato|Não iniciado
+Übernehme die Steuerung …|Taking control …|Tomando el control …|Prise de contrôle …|Presa del controllo …|Assumindo o comando …
+Mission läuft. Abbruch: STOPP|Mission running. Cancel: STOP|Misión en curso. Cancelar: STOP|Mission en cours. Annuler : STOP|Missione in corso. Annulla: STOP|Missão em andamento. Cancelar: STOP
+V-Stick aus, Rückgabe nicht bestätigt: STOPP drücken|V-Stick off, handover not confirmed: press STOP|V-Stick desactivado, devolución no confirmada: pulsa STOP|V-Stick désactivé, restitution non confirmée : appuyez sur STOP|V-Stick disattivato, restituzione non confermata: premi STOP|V-Stick desligado, devolução não confirmada: aperte STOP
+V-Stick aus, Controller steuert|V-Stick off, controller has control|V-Stick desactivado, controla el mando|V-Stick désactivé, la radiocommande a la main|V-Stick disattivato, comanda il radiocomando|V-Stick desligado, o controle está no comando
+Erst SCHARF|Unlock first|Primero desbloquea|Déverrouillez d'abord|Prima sblocca|Destrave primeiro
+Drohne fliegt selbst: erst STOPP|The drone is flying by itself: press STOP first|El dron vuela solo: primero STOP|Le drone vole tout seul : d'abord STOP|Il drone vola da solo: prima STOP|O drone está voando sozinho: primeiro STOP
+V-Stick an (*)|V-Stick on (*)|V-Stick activado (*)|V-Stick activé (*)|V-Stick attivato (*)|V-Stick ligado (*)
+V-Stick an|V-Stick on|V-Stick activo|V-Stick actif|V-Stick attivo|V-Stick ativo
+Anderes Fenster über der App: angehalten|Another window over the app: stopped|Otra ventana sobre la app: detenido|Autre fenêtre par-dessus l'app : arrêt|Un'altra finestra sopra l'app: fermo|Outra janela sobre o app: parado
+Nicht gestartet: Steuerung nicht übernommen|Not started: could not take control|No iniciado: no se pudo tomar el control|Non lancé : prise de contrôle impossible|Non avviato: controllo non ottenuto|Não iniciado: não foi possível assumir o comando
+Zur Sicherheit STOPP drücken|Press STOP to be safe|Por seguridad, pulsa STOP|Par sécurité, appuyez sur STOP|Per sicurezza premi STOP|Por segurança, aperte STOP
+Landen. Mit V-Stick kannst du abbrechen|Landing. You can cancel with V-Stick|Aterrizando. Puedes cancelar con V-Stick|Atterrissage. Vous pouvez annuler avec V-Stick|Atterraggio. Puoi annullare con V-Stick|Pousando. Você pode cancelar com o V-Stick
+Verbindung zum Controller verloren|Connection to the controller lost|Conexión con el mando perdida|Liaison avec la radiocommande perdue|Collegamento con il radiocomando perso|Conexão com o controle perdida
+Drohne nicht freigegeben: nur 30 m hoch und 50 m weit. Oben links antippen|Drone not cleared: only 30 m high and 50 m out. Tap at the top left|Dron sin autorizar: solo 30 m de altura y 50 m de distancia. Toca arriba a la izquierda|Drone non autorisé : 30 m de haut et 50 m de distance au maximum. Touchez en haut à gauche|Drone non autorizzato: solo 30 m di quota e 50 m di distanza. Tocca in alto a sinistra|Drone não autorizado: só 30 m de altura e 50 m de distância. Toque no alto à esquerda
+Einstellungen|Settings|Ajustes|Réglages|Impostazioni|Configurações
+Gesichert|Locked|Bloqueado|Verrouillé|Bloccato|Travado
+Scharf|Unlocked|Desbloqueado|Déverrouillé|Sbloccato|Destravado
+Kein Controller verbunden|No controller connected|Ningún mando conectado|Aucune radiocommande connectée|Nessun radiocomando collegato|Nenhum controle conectado
+Start|Take off|Despegar|Décoller|Decollo|Decolar
+Landen|Land|Aterrizar|Atterrir|Atterra|Pousar
+Mission|Mission|Misión|Mission|Missione|Missão
+Folgen|Follow|Seguir|Suivre|Segui|Seguir
+Messen|Measure|Medir|Mesurer|Misura|Medir
+Abbrechen|Cancel|Cancelar|Annuler|Annulla|Cancelar
+Erst den automatischen Flug anhalten|Stop the automatic flight first|Primero detén el vuelo automático|Arrêtez d'abord le vol automatique|Prima ferma il volo automatico|Pare primeiro o voo automático
+Bergmodus aus|Mountain mode off|Modo montaña desactivado|Mode montagne désactivé|Modalità montagna disattivata|Modo montanha desligado
+Bergmodus wirklich anmachen?|Really turn on mountain mode?|¿Activar de verdad el modo montaña?|Activer vraiment le mode montagne ?|Attivare davvero la modalità montagna?|Ativar mesmo o modo montanha?
+Die Drohne kann damit über 120 m über Grund steigen.|This lets the drone climb above 120 m over the ground.|Así el dron puede subir a más de 120 m sobre el suelo.|Le drone peut alors monter à plus de 120 m au-dessus du sol.|Così il drone può salire oltre 120 m dal suolo.|Assim o drone pode subir a mais de 120 m acima do solo.
+Gewissenhaft verwenden: Erlaubt sind 120 m über dem Boden unter der Drohne.|Use it responsibly: the legal limit is 120 m above the ground below the drone.|Úsalo con responsabilidad: se permiten 120 m sobre el suelo que hay bajo el dron.|À utiliser avec prudence : la limite légale est de 120 m au-dessus du sol sous le drone.|Usala con responsabilità: sono consentiti 120 m sopra il terreno sotto il drone.|Use com responsabilidade: são permitidos 120 m acima do solo sob o drone.
+Die App kennt nur die Höhe ab Startpunkt.|The app only knows the altitude above the home point.|La app solo conoce la altura desde el punto de origen.|L'app ne connaît que l'altitude depuis le point de départ.|L'app conosce solo la quota dal punto di partenza.|O app só conhece a altura a partir do ponto de origem.
+In der Drohne sind # m ab Startpunkt eingestellt.|The drone is set to # m above the home point.|El dron está ajustado a # m desde el punto de origen.|Le drone est réglé sur # m depuis le point de départ.|Il drone è impostato su # m dal punto di partenza.|O drone está ajustado para # m a partir do ponto de origem.
+Höher steigt sie nicht, bis du das in DJI Fly änderst.|It will not climb higher until you change that in DJI Fly.|No subirá más hasta que lo cambies en DJI Fly.|Il ne montera pas plus haut tant que vous ne l'aurez pas modifié dans DJI Fly.|Non salirà oltre finché non lo cambi in DJI Fly.|Ele não subirá mais até você mudar isso no DJI Fly.
+Automatisch geht im Bergmodus nur der Rückweg.|In mountain mode only the way back can be flown automatically.|En modo montaña solo el regreso es automático.|En mode montagne, seul le retour est automatique.|In modalità montagna solo il rientro è automatico.|No modo montanha só o retorno é automático.
+Ich übernehme die Verantwortung|I accept responsibility|Asumo la responsabilidad|J'en prends la responsabilité|Mi assumo la responsabilità|Assumo a responsabilidade
+Bergmodus an: Höhe über Grund selbst im Blick behalten|Mountain mode on: keep an eye on the height above ground yourself|Modo montaña activado: vigila tú la altura sobre el suelo|Mode montagne activé : surveillez vous-même la hauteur au-dessus du sol|Modalità montagna attivata: controlla tu l'altezza dal suolo|Modo montanha ligado: fique de olho na altura acima do solo
+Motoren laufen schon|Motors are already running|Los motores ya están en marcha|Les moteurs tournent déjà|I motori sono già accesi|Os motores já estão ligados
+Automatischer Start|Automatic takeoff|Despegue automático|Décollage automatique|Decollo automatico|Decolagem automática
+Die Motoren starten, die Drohne hebt ab und schwebt in rund 1 m Höhe.|The motors start, the drone takes off and hovers at about 1 m.|Los motores arrancan, el dron despega y se mantiene a alrededor de 1 m de altura.|Les moteurs démarrent, le drone décolle et reste en vol stationnaire à environ 1 m.|I motori si avviano, il drone decolla e resta fermo a circa 1 m di quota.|Os motores ligam, o drone decola e paira a cerca de 1 m de altura.
+Abstand halten.|Keep your distance.|Mantén la distancia.|Gardez vos distances.|Mantieni la distanza.|Mantenha distância.
+Propeller frei?|Propellers clear?|¿Hélices libres?|Hélices dégagées ?|Eliche libere?|Hélices livres?
+Zum Starten halten|Hold to take off|Mantén pulsado para despegar|Maintenir pour décoller|Tieni premuto per decollare|Segure para decolar
+// ---- Einstellungsblatt ----
+Flug|Flight|Vuelo|Vol|Volo|Voo
+Kamera|Camera|Cámara|Caméra|Fotocamera|Câmera
+Funk|Radio|Radio|Radio|Radio|Rádio
+Info|Info|Info|Infos|Info|Info
+Schließen|Close|Cerrar|Fermer|Chiudi|Fechar
+Flugmodus|Flight mode|Modo de vuelo|Mode de vol|Modalità di volo|Modo de voo
+Bis # m/s, steigen bis # m/s, drehen bis #°/s.|Up to # m/s, climbing up to # m/s, turning up to #°/s.|Hasta # m/s, subida hasta # m/s, giro hasta #°/s.|Jusqu'à # m/s, montée jusqu'à # m/s, rotation jusqu'à #°/s.|Fino a # m/s, salita fino a # m/s, rotazione fino a #°/s.|Até # m/s, subida até # m/s, giro até #°/s.
+Gilt für die Bildschirmknüppel.|Applies to the on-screen sticks.|Se aplica a las palancas en pantalla.|Vaut pour les joysticks à l'écran.|Vale per gli stick sullo schermo.|Vale para as alavancas na tela.
+Sie fliegt jetzt höchstens 30 m hoch und 50 m weit.|It currently flies at most 30 m high and 50 m out.|Ahora vuela como máximo a 30 m de altura y 50 m de distancia.|Il vole pour l'instant à 30 m de haut et 50 m de distance au maximum.|Ora vola al massimo a 30 m di quota e 50 m di distanza.|Agora ele voa no máximo a 30 m de altura e 50 m de distância.
+V-Stick, Folgen und Mission gehen nur bis 20 m um den Startpunkt, dahinter nimmt sie die App nicht an.|V-Stick, Follow and Mission only work within 20 m of the home point, beyond that it does not accept the app.|V-Stick, Seguir y Misión solo funcionan a 20 m del punto de origen; más allá no acepta la app.|V-Stick, Suivre et Mission ne marchent qu'à 20 m autour du point de départ ; au-delà, il n'accepte pas l'app.|V-Stick, Segui e Missione funzionano solo entro 20 m dal punto di partenza, oltre non accetta l'app.|V-Stick, Seguir e Missão só funcionam até 20 m do ponto de origem; além disso ele não aceita o app.
+Freigeben kann nur DJI Fly: am Boden öffnen, warten, bis das Kamerabild da ist, Hinweise zur Flugzone bestätigen, wieder hierher wechseln.|Only DJI Fly can clear it: open it on the ground, wait for the camera image, confirm the flight zone notices, then switch back here.|Solo DJI Fly puede autorizarlo: ábrelo en tierra, espera la imagen de la cámara, confirma los avisos de la zona de vuelo y vuelve aquí.|Seul DJI Fly peut l'autoriser : ouvrez-le au sol, attendez l'image de la caméra, confirmez les avertissements de zone de vol, puis revenez ici.|Solo DJI Fly può autorizzarlo: aprilo a terra, attendi l'immagine della fotocamera, conferma gli avvisi sulla zona di volo e torna qui.|Só o DJI Fly pode autorizar: abra-o no chão, espere a imagem da câmera, confirme os avisos da zona de voo e volte para cá.
+Die Drohne dabei anlassen.|Leave the drone switched on.|Deja el dron encendido.|Laissez le drone allumé.|Lascia acceso il drone.|Deixe o drone ligado.
+Nach jedem Akkuwechsel ist es wieder nötig.|This is needed again after every battery change.|Hay que repetirlo tras cada cambio de batería.|À refaire après chaque changement de batterie.|Va rifatto dopo ogni cambio di batteria.|É preciso repetir após cada troca de bateria.
+DJI Fly öffnen|Open DJI Fly|Abrir DJI Fly|Ouvrir DJI Fly|Apri DJI Fly|Abrir o DJI Fly
+Zustand|Status|Estado|État|Stato|Estado
+Flugmodus der Drohne|Drone flight mode|Modo de vuelo del dron|Mode de vol du drone|Modalità di volo del drone|Modo de voo do drone
+Steuerung liegt bei|In control|Tiene el control|Aux commandes|Al comando|No comando
+Controller|Controller|Mando|Radiocommande|Radiocomando|Controle
+Satelliten|Satellites|Satélites|Satellites|Satelliti|Satélites
+#  (Güte # von #)|#  (quality # of #)|#  (calidad # de #)|#  (qualité # sur #)|#  (qualità # su #)|#  (qualidade # de #)
+Kurs|Heading|Rumbo|Cap|Direzione|Rumo
+Startpunkt|Home point|Punto de origen|Point de départ|Punto di partenza|Ponto de origem
+gesetzt|set|fijado|défini|impostato|definido
+Akku für den Rückweg|Battery for the way back|Batería para el regreso|Batterie pour le retour|Batteria per il rientro|Bateria para a volta
+Nötig von hier|Needed from here|Necesaria desde aquí|Nécessaire d'ici|Necessaria da qui|Necessária daqui
+Flugzeit bis dahin|Flight time until then|Tiempo de vuelo hasta entonces|Temps de vol d'ici là|Tempo di volo fino ad allora|Tempo de voo até lá
+Warntöne|Warning sounds|Sonidos de aviso|Sons d'alerte|Suoni di avviso|Sons de aviso
+Ziel verloren, automatischer Flug zu Ende, Akku reicht nur noch für den Rückweg, Funk weg.|Target lost, automatic flight finished, battery only enough for the way back, radio link lost.|Objetivo perdido, vuelo automático terminado, batería justa para el regreso, señal perdida.|Cible perdue, vol automatique terminé, batterie juste suffisante pour le retour, liaison perdue.|Soggetto perso, volo automatico finito, batteria sufficiente solo per il rientro, segnale perso.|Alvo perdido, voo automático encerrado, bateria só para a volta, sinal perdido.
+Lautstärke wie Medien.|Volume follows the media volume.|Volumen como el multimedia.|Volume des médias.|Volume come i contenuti multimediali.|Volume igual ao de mídia.
+Grenzen der App|App limits|Límites de la app|Limites de l'app|Limiti dell'app|Limites do app
+Bergmodus|Mountain mode|Modo montaña|Mode montagne|Modalità montagna|Modo montanha
+Steigen bis|Climb to|Subida hasta|Montée jusqu'à|Salita fino a|Subida até
+Grenze in der Drohne|Limit in the drone|Límite en el dron|Limite dans le drone|Limite nel drone|Limite no drone
+# m ab Startpunkt|# m above home point|# m desde el origen|# m depuis le départ|# m dalla partenza|# m a partir da origem
+Weg zur Mission höchstens|Maximum distance to the mission|Distancia máxima hasta la misión|Distance maximale jusqu'à la mission|Distanza massima fino alla missione|Distância máxima até a missão
+Anzeige|Display|Pantalla|Affichage|Schermo|Exibição
+Positionskarte|Position map|Mapa de posición|Carte de position|Mappa di posizione|Mapa de posição
+Solllinie im Missionsflug|Planned route during missions|Ruta prevista durante la misión|Trajet prévu pendant la mission|Rotta prevista durante la missione|Rota prevista durante a missão
+Neigungsanzeige im Bild|Tilt indicator in the image|Indicador de inclinación en la imagen|Indicateur d'inclinaison dans l'image|Indicatore di inclinazione nell'immagine|Indicador de inclinação na imagem
+Karte unten links – antippen vergrößert sie.|Map at the bottom left – tap to enlarge it.|Mapa abajo a la izquierda – tócalo para ampliarlo.|Carte en bas à gauche – touchez-la pour l'agrandir.|Mappa in basso a sinistra – toccala per ingrandirla.|Mapa embaixo à esquerda – toque para ampliar.
+Neigungsanzeige: senkrechte Skala = Kameraneigung, Querlinie = Schräglage der Drohne.|Tilt indicator: vertical scale = camera tilt, cross line = bank angle of the drone.|Indicador de inclinación: escala vertical = inclinación de la cámara, línea transversal = inclinación lateral del dron.|Indicateur d'inclinaison : échelle verticale = inclinaison de la caméra, ligne transversale = inclinaison latérale du drone.|Indicatore di inclinazione: scala verticale = inclinazione della fotocamera, linea trasversale = inclinazione laterale del drone.|Indicador de inclinação: escala vertical = inclinação da câmera, linha transversal = inclinação lateral do drone.
+Verbindung|Connection|Conexión|Liaison|Collegamento|Conexão
+Steuerung|Control|Control|Commande|Comandi|Comando
+Bild|Image|Imagen|Image|Immagine|Imagem
+Bildrate§Funk|Video data rate|Tasa de datos de vídeo|Débit vidéo|Velocità dati video|Taxa de dados do vídeo
+Kanal|Channel|Canal|Canal|Canale|Canal
+Region|Region|Región|Région|Regione|Região
+Strom vom Controller|Power from the controller|Alimentación desde el mando|Alimentation par la radiocommande|Alimentazione dal radiocomando|Energia do controle
+Laden verweigern|Refuse charging|Rechazar la carga|Refuser la charge|Rifiuta la ricarica|Recusar a carga
+Laden|Charging|Carga|Charge|Ricarica|Carga
+erlaubt|allowed|permitida|autorisée|consentita|permitida
+Controller nicht verbunden|controller not connected|mando no conectado|radiocommande non connectée|radiocomando non collegato|controle não conectado
+frei|allowed|permitida|autorisée|consentita|permitida
+gesperrt|blocked|bloqueada|bloquée|bloccata|bloqueada
+kein Root|no root|sin root|pas de root|nessun root|sem root
+Akku unter # %|battery below #%|batería por debajo del # %|batterie sous # %|batteria sotto il #%|bateria abaixo de #%
+geht auf diesem Gerät nicht|not possible on this device|no es posible en este dispositivo|impossible sur cet appareil|non possibile su questo dispositivo|não é possível neste aparelho
+Schont den Akku des Controllers.|Saves the battery of the controller.|Cuida la batería del mando.|Ménage la batterie de la radiocommande.|Risparmia la batteria del radiocomando.|Poupa a bateria do controle.
+Braucht Root.|Needs root.|Necesita root.|Nécessite le root.|Richiede il root.|Precisa de root.
+Unter # % Akku lädt das Gerät trotzdem.|Below #% battery the device charges anyway.|Por debajo del # % de batería, el dispositivo se carga igualmente.|En dessous de # % de batterie, l'appareil se recharge quand même.|Sotto il #% di batteria il dispositivo si ricarica comunque.|Abaixo de #% de bateria o aparelho carrega mesmo assim.
+Übertragung ins WLAN|Streaming over Wi-Fi|Transmisión por wifi|Diffusion en Wi-Fi|Trasmissione via Wi-Fi|Transmissão por Wi-Fi
+Zeigt das Livebild in VLC auf anderen Geräten im Heimnetz.|Shows the live view in VLC on other devices in your home network.|Muestra la imagen en directo en VLC en otros dispositivos de tu red.|Affiche l'image en direct dans VLC sur d'autres appareils du réseau local.|Mostra l'immagine live in VLC su altri dispositivi della rete di casa.|Mostra a imagem ao vivo no VLC em outros aparelhos da rede local.
+Übertragung stoppen|Stop streaming|Detener la transmisión|Arrêter la diffusion|Ferma la trasmissione|Parar a transmissão
+Übertragung starten|Start streaming|Iniciar la transmisión|Lancer la diffusion|Avvia la trasmissione|Iniciar a transmissão
+Zuschauer|Viewers|Espectadores|Spectateurs|Spettatori|Espectadores
+Geplant|Planned|Planificada|Planifiée|Pianificata|Planejada
+Fortschritt|Progress|Progreso|Progression|Avanzamento|Progresso
+# Runden|# laps|# vueltas|# tours|# giri|# voltas
+# von #|# of #|# de #|# sur #|# di #|# de #
+Noch keine Mission.|No mission yet.|Aún no hay misión.|Pas encore de mission.|Ancora nessuna missione.|Nenhuma missão ainda.
+#   Auf der Karte planen|#   Plan on the map|#   Planificar en el mapa|#   Planifier sur la carte|#   Pianifica sulla mappa|#   Planejar no mapa
+#   Mission fortsetzen|#   Resume mission|#   Reanudar la misión|#   Reprendre la mission|#   Riprendi la missione|#   Retomar a missão
+#   Mission fliegen|#   Fly mission|#   Iniciar la misión|#   Lancer la mission|#   Avvia la missione|#   Iniciar a missão
+Von vorn beginnen|Start from the beginning|Empezar desde el principio|Recommencer du début|Ricomincia da capo|Recomeçar do início
+Datei aus Downloads laden|Load file from Downloads|Cargar archivo de Descargas|Charger un fichier de Téléchargements|Carica file da Download|Carregar arquivo de Downloads
+Weiter geht es ab Punkt #.|It continues from point #.|Continúa desde el punto #.|Reprise au point #.|Si riprende dal punto #.|Continua a partir do ponto #.
+Die App fliegt die Drohne selbst.|The app flies the drone itself.|La app vuela el dron por sí misma.|L'app pilote elle-même le drone.|L'app pilota il drone da sola.|O app pilota o drone sozinho.
+Controller und dieses Gerät müssen verbunden bleiben, die App im Vordergrund.|The controller and this device must stay connected, with the app in the foreground.|El mando y este dispositivo deben seguir conectados y la app en primer plano.|La radiocommande et cet appareil doivent rester connectés, l'app au premier plan.|Il radiocomando e questo dispositivo devono restare collegati, con l'app in primo piano.|O controle e este aparelho precisam ficar conectados, com o app em primeiro plano.
+Abbrechen mit STOPP oder einem Knüppel am Controller.|Cancel with STOP or a stick on the controller.|Cancela con STOP o con una palanca del mando.|Annulez avec STOP ou un joystick de la radiocommande.|Annulla con STOP o con uno stick del radiocomando.|Cancele com STOP ou com uma alavanca do controle.
+Abbrechen mit STOPP.|Cancel with STOP.|Cancela con STOP.|Annulez avec STOP.|Annulla con STOP.|Cancele com STOP.
+Drohne|Drone|Dron|Drone|Drone|Drone
+Akku|Battery|Batería|Batterie|Batteria|Bateria
+Spannung|Voltage|Tensión|Tension|Tensione|Tensão
+Startsperre|Takeoff block|Bloqueo de despegue|Blocage du décollage|Blocco del decollo|Bloqueio de decolagem
+keine|none|ninguno|aucun|nessuno|nenhum
+Code #|Code #|Código #|Code #|Codice #|Código #
+verbunden|connected|conectado|connecté|collegato|conectado
+getrennt|disconnected|desconectado|déconnecté|scollegato|desconectado
+Knüppelmeldung|Stick feedback|Señal de las palancas|Retour des joysticks|Segnale degli stick|Sinal das alavancas
+Version|Version|Versión|Version|Versione|Versão
+Protokoll ein/aus|Show/hide log|Mostrar/ocultar registro|Afficher/masquer le journal|Mostra/nascondi registro|Mostrar/ocultar registro
+Flugprotokoll|Flight log|Registro de vuelo|Journal de vol|Registro di volo|Registro de voo
+Liegt unter Android/data/*/files/flug, die letzten # bleiben.|Stored under Android/data/*/files/flug, the last # are kept.|Se guarda en Android/data/*/files/flug; se conservan los últimos #.|Enregistré sous Android/data/*/files/flug, les # derniers sont conservés.|Salvato in Android/data/*/files/flug, restano gli ultimi #.|Fica em Android/data/*/files/flug, os últimos # são mantidos.
+Keine Koordinaten darin.|It contains no coordinates.|No contiene coordenadas.|Il ne contient aucune coordonnée.|Non contiene coordinate.|Não contém coordenadas.
+Messung|Measurement|Medición|Mesure|Misurazione|Medição
+Knopf „Messen“ rechts: zeichnet alles außer dem Bild auf.|“Measure” button on the right: records everything except the image.|Botón «Medir» a la derecha: graba todo menos la imagen.|Bouton « Mesurer » à droite : enregistre tout sauf l'image.|Pulsante «Misura» a destra: registra tutto tranne l'immagine.|Botão “Medir” à direita: grava tudo, menos a imagem.
+Enthält Koordinaten und Seriennummern, nicht weitergeben.|Contains coordinates and serial numbers, do not share it.|Contiene coordenadas y números de serie, no lo compartas.|Contient des coordonnées et des numéros de série, à ne pas partager.|Contiene coordinate e numeri di serie, non condividere.|Contém coordenadas e números de série, não compartilhe.
+Liegt unter files/messung und bleibt, bis du sie löschst.|Stored under files/messung and kept until you delete it.|Se guarda en files/messung hasta que la borres.|Enregistrée sous files/messung jusqu'à ce que vous la supprimiez.|Salvata in files/messung finché non la cancelli.|Fica em files/messung até você apagar.
+Sprache|Language|Idioma|Langue|Lingua|Idioma
+Wie am Gerät|Same as device|Como el dispositivo|Comme l'appareil|Come il dispositivo|Como no aparelho
+Controller nimmt keine Daten an: am Controller übernehmen|The controller accepts no data: take over on the controller|El mando no acepta datos: toma el control con el mando|La radiocommande n'accepte pas de données : reprenez la main dessus|Il radiocomando non accetta dati: prendi il controllo da lì|O controle não aceita dados: assuma o comando por ele
+Merker gesetzt. Beenden geht nach der Landung|Marker set. You can stop it after landing|Marca añadida. Se puede detener tras aterrizar|Repère ajouté. Arrêt possible après l'atterrissage|Marcatore inserito. Puoi fermarla dopo l'atterraggio|Marcador adicionado. Dá para encerrar após o pouso
+Messung gespeichert|Measurement saved|Medición guardada|Mesure enregistrée|Misurazione salvata|Medição salva
+# Einträge verloren|# entries lost|# entradas perdidas|# entrées perdues|# voci perse|# registros perdidos
+Messung startet nicht|Measurement does not start|La medición no arranca|La mesure ne démarre pas|La misurazione non parte|A medição não inicia
+Messung läuft. Antippen im Flug setzt einen Merker|Measurement running. Tapping during flight sets a marker|Medición en curso. Tocar en vuelo añade una marca|Mesure en cours. Toucher en vol ajoute un repère|Misurazione in corso. Un tocco in volo inserisce un marcatore|Medição em andamento. Tocar em voo adiciona um marcador
+Messung beendet|Measurement ended|Medición terminada|Mesure terminée|Misurazione terminata|Medição encerrada
+Über 120 m ab Startpunkt: Höhe über Grund prüfen|More than 120 m above the home point: check the height above ground|Más de 120 m sobre el punto de origen: comprueba la altura sobre el suelo|Plus de 120 m au-dessus du point de départ : vérifiez la hauteur au-dessus du sol|Oltre 120 m sopra il punto di partenza: controlla l'altezza dal suolo|Mais de 120 m acima do ponto de origem: verifique a altura acima do solo
+Akku # %: jetzt zurückfliegen|Battery #%: fly back now|Batería al # %: vuelve ahora|Batterie à # % : rentrez maintenant|Batteria al #%: torna indietro ora|Bateria em #%: volte agora
+Gerät ist heiß: Erkennung rechnet weniger|Device is hot: detection runs less often|El dispositivo está caliente: la detección trabaja menos|L'appareil chauffe : la détection calcule moins|Il dispositivo è caldo: il rilevamento lavora meno|O aparelho está quente: a detecção trabalha menos
+Übertragung aus|Streaming off|Transmisión desactivada|Diffusion arrêtée|Trasmissione disattivata|Transmissão desligada
+Bitte lokales Netzwerk erlauben, dann LIVE noch einmal antippen|Please allow local network access, then tap LIVE again|Permite la red local y vuelve a tocar LIVE|Autorisez le réseau local, puis touchez LIVE à nouveau|Consenti la rete locale, poi tocca di nuovo LIVE|Permita a rede local e toque em LIVE de novo
+LIVE im WLAN: *|LIVE on Wi-Fi: *|LIVE por wifi: *|LIVE en Wi-Fi : *|LIVE via Wi-Fi: *|LIVE por Wi-Fi: *
+LIVE gesperrt: Netzzugriff dieser App in den Tablet-Einstellungen erlauben|LIVE blocked: allow network access for this app in the device settings|LIVE bloqueado: permite el acceso a la red de esta app en los ajustes del dispositivo|LIVE bloqué : autorisez l'accès réseau de cette app dans les réglages de l'appareil|LIVE bloccato: consenti l'accesso alla rete per questa app nelle impostazioni del dispositivo|LIVE bloqueado: permita o acesso à rede deste app nas configurações do aparelho
+LIVE geht nicht: *|LIVE does not work: *|LIVE no funciona: *|LIVE ne marche pas : *|LIVE non funziona: *|LIVE não funciona: *
+KREIS|CIRCLE|CÍRCULO|CERCLE|CERCHIO|CÍRCULO
+LANDUNG|LANDING|ATERRIZAJE|ATTERRISSAGE|ATTERRAGGIO|POUSO
+erzwungen|forced|forzado|forcé|forzato|forçado
+START|TAKEOFF|DESPEGUE|DÉCOLLAGE|DECOLLO|DECOLAGEM
+AUTO-START|AUTO TAKEOFF|DESPEGUE AUTOMÁTICO|DÉCOLLAGE AUTO|DECOLLO AUTOMATICO|DECOLAGEM AUTOMÁTICA
+WEGPUNKTE|WAYPOINTS|PUNTOS DE RUTA|POINTS DE PASSAGE|WAYPOINT|PONTOS DA ROTA
+RÜCKKEHR|RETURN|REGRESO|RETOUR|RIENTRO|RETORNO
+JOYSTICK|JOYSTICK|JOYSTICK|JOYSTICK|JOYSTICK|JOYSTICK
+SPORT|SPORT|SPORT|SPORT|SPORT|SPORT
+MOTORSTART|MOTOR START|ARRANQUE DE MOTORES|DÉMARRAGE DES MOTEURS|AVVIO MOTORI|PARTIDA DOS MOTORES
+Nur am Boden, Motoren aus|Only on the ground, motors off|Solo en tierra, con los motores apagados|Uniquement au sol, moteurs coupés|Solo a terra, motori spenti|Só no chão, com os motores desligados
+DJI Fly ist auf diesem Gerät nicht installiert|DJI Fly is not installed on this device|DJI Fly no está instalado en este dispositivo|DJI Fly n'est pas installé sur cet appareil|DJI Fly non è installato su questo dispositivo|O DJI Fly não está instalado neste aparelho
+Knüppel links: hoch, runter, drehen|Left stick: up, down, turn|Palanca izquierda: subir, bajar, girar|Joystick gauche : monter, descendre, pivoter|Stick sinistro: su, giù, rotazione|Alavanca esquerda: subir, descer, girar
+Knüppel rechts: vor, zurück, seitlich|Right stick: forward, back, sideways|Palanca derecha: adelante, atrás, lateral|Joystick droit : avant, arrière, latéral|Stick destro: avanti, indietro, laterale|Alavanca direita: frente, trás, lateral
+hoch|up|subir|monter|su|subir
+runter|down|bajar|descendre|giù|descer
+vor|forward|adelante|avant|avanti|frente
+zurück|back|atrás|arrière|indietro|trás
+links|left|izq.|gauche|sin.|esq.
+rechts|right|der.|droite|des.|dir.
+Auslöser|Shutter button|Disparador|Déclencheur|Pulsante di scatto|Disparador
+Karte oder Luftbild|Map or aerial image|Mapa o foto aérea|Carte ou vue aérienne|Mappa o foto aerea|Mapa ou foto aérea
+Auf Drohne zentrieren|Centre on drone|Centrar en el dron|Centrer sur le drone|Centra sul drone|Centralizar no drone
+Karte verkleinern|Shrink map|Reducir el mapa|Réduire la carte|Riduci la mappa|Reduzir o mapa
+Livebild: Ziel antippen oder Rahmen aufziehen|Live view: tap a target or draw a frame|Imagen en directo: toca un objetivo o dibuja un recuadro|Image en direct : touchez une cible ou tracez un cadre|Immagine live: tocca un soggetto o traccia un riquadro|Imagem ao vivo: toque em um alvo ou desenhe um quadro
+Rahmen zu klein|Frame too small|Recuadro demasiado pequeño|Cadre trop petit|Riquadro troppo piccolo|Quadro pequeno demais
+Die letzte Messung wird noch gespeichert|The last measurement is still being saved|Aún se está guardando la última medición|La dernière mesure est encore en cours d'enregistrement|L'ultima misurazione è ancora in salvataggio|A última medição ainda está sendo salva
+Zu wenig Speicher frei|Not enough free storage|Poco espacio libre|Espace libre insuffisant|Spazio libero insufficiente|Pouco espaço livre
+Datei geht nicht auf|The file cannot be opened|No se puede abrir el archivo|Impossible d'ouvrir le fichier|Impossibile aprire il file|Não foi possível abrir o arquivo
+Datei voll|File full|Archivo lleno|Fichier plein|File pieno|Arquivo cheio
+Speicher fast voll|Storage almost full|Memoria casi llena|Stockage presque plein|Memoria quasi piena|Memória quase cheia
+Livebild: diese Adresse mit /live.ts in VLC oeffnen (Medien, Netzwerkstream).|Live view: open this address with /live.ts in VLC (Media, Network Stream).|Imagen en directo: abre esta dirección con /live.ts en VLC (Medio, Volcado de red).|Image en direct : ouvrez cette adresse avec /live.ts dans VLC (Média, Flux réseau).|Immagine live: apri questo indirizzo con /live.ts in VLC (Media, Flusso di rete).|Imagem ao vivo: abra este endereço com /live.ts no VLC (Mídia, Fluxo de rede).
+// ---- Folgen ----
+Flüge|Flights|Vuelos|Vols|Voli|Voos
+Suche|Search|Búsqueda|Recherche|Ricerca|Busca
+Abläufe|Sequences|Secuencias|Séquences|Sequenze|Sequências
+Werte|Values|Valores|Valeurs|Valori|Valores
+Die Drohne bleibt stehen und dreht sich mit dem Ziel mit.|The drone stays in place and turns with the target.|El dron se queda en su sitio y gira con el objetivo.|Le drone reste sur place et pivote avec la cible.|Il drone resta sul posto e ruota con il soggetto.|O drone fica parado e gira com o alvo.
+Hinter dem Ziel her, Blick in Laufrichtung.|Behind the target, looking in its direction of travel.|Detrás del objetivo, mirando hacia donde se mueve.|Derrière la cible, vue dans le sens de sa marche.|Dietro al soggetto, vista nella direzione di marcia.|Atrás do alvo, olhando na direção do movimento.
+Neben dem Ziel her.|Beside the target.|Al lado del objetivo.|À côté de la cible.|Di fianco al soggetto.|Ao lado do alvo.
+Seite unter Werte.|Choose the side under Values.|El lado se elige en Valores.|Côté à choisir sous Valeurs.|Il lato si sceglie in Valori.|Escolha o lado em Valores.
+Vor dem Ziel her, Blick zurück.|Ahead of the target, looking back.|Delante del objetivo, mirando atrás.|Devant la cible, vue vers l'arrière.|Davanti al soggetto, vista all'indietro.|À frente do alvo, olhando para trás.
+Braucht viel freien Platz.|Needs a lot of free space.|Necesita mucho espacio libre.|Nécessite beaucoup d'espace libre.|Serve molto spazio libero.|Precisa de muito espaço livre.
+Im Kreis um das Ziel, auch wenn es sich bewegt.|In a circle around the target, even while it moves.|En círculo alrededor del objetivo, aunque se mueva.|En cercle autour de la cible, même si elle bouge.|In cerchio intorno al soggetto, anche se si muove.|Em círculo ao redor do alvo, mesmo que se mova.
+Bleibt immer in derselben Himmelsrichtung vom Ziel.|Always stays in the same compass direction from the target.|Permanece siempre en la misma dirección cardinal respecto al objetivo.|Reste toujours du même point cardinal par rapport à la cible.|Resta sempre nella stessa direzione cardinale rispetto al soggetto.|Fica sempre na mesma direção cardeal em relação ao alvo.
+Lösen|Release|Soltar|Libérer|Rilascia|Soltar
+Ziel|Target|Objetivo|Cible|Soggetto|Alvo
+Erkennung startet …|Detection starting …|Iniciando la detección …|Démarrage de la détection …|Avvio del rilevamento …|Iniciando a detecção …
+Das Modell wird geladen.|Loading the model.|Cargando el modelo.|Chargement du modèle.|Caricamento del modello.|Carregando o modelo.
+Kein Livebild|No live view|Sin imagen en directo|Pas d'image en direct|Nessuna immagine live|Sem imagem ao vivo
+Drohne bremst und schwebt|Drone braking and hovering|El dron frena y se queda en el aire|Le drone freine et reste en vol stationnaire|Il drone frena e resta fermo in volo|O drone freia e paira
+Ohne Bild keine Erkennung.|No detection without an image.|Sin imagen no hay detección.|Pas de détection sans image.|Senza immagine niente rilevamento.|Sem imagem não há detecção.
+Verfolgt *|Following: *|Siguiendo: *|Suit : *|Segue: *|Seguindo: *
+Gewählt|Selected|Elegido|Choisi|Scelto|Escolhido
+Person #|Person #|Persona #|Personne #|Persona #|Pessoa #
+Rad #|Bike #|Bici #|Vélo #|Bici #|Bicicleta #
+Auto #|Car #|Coche #|Voiture #|Auto #|Carro #
+Tier #|Animal #|Animal #|Animal #|Animale #|Animal #
+Objekt #|Object #|Objeto #|Objet #|Oggetto #|Objeto #
+Welches ist das Ziel?|Which one is the target?|¿Cuál es el objetivo?|Quelle est la cible ?|Qual è il soggetto?|Qual é o alvo?
+Bitte im Bild antippen.|Please tap it in the image.|Tócalo en la imagen.|Touchez-la dans l'image.|Toccalo nell'immagine.|Toque nele na imagem.
+Drohne wartet.|The drone is waiting.|El dron espera.|Le drone attend.|Il drone aspetta.|O drone está esperando.
+Ziel verdeckt, sucht …|Target hidden, searching …|Objetivo tapado, buscando …|Cible masquée, recherche …|Soggetto coperto, ricerca …|Alvo encoberto, procurando …
+Erscheint es wieder, wird es übernommen.|If it reappears, it is picked up again.|Si reaparece, se retoma.|Si elle réapparaît, elle est reprise.|Se riappare, viene ripreso.|Se reaparecer, será retomado.
+Ziel verloren|Target lost|Objetivo perdido|Cible perdue|Soggetto perso|Alvo perdido
+Neu antippen oder Rahmen aufziehen.|Tap again or draw a frame.|Toca de nuevo o dibuja un recuadro.|Touchez à nouveau ou tracez un cadre.|Tocca di nuovo o traccia un riquadro.|Toque de novo ou desenhe um quadro.
+Noch nichts erkannt|Nothing detected yet|Aún no se detecta nada|Rien détecté pour l'instant|Ancora nulla di rilevato|Nada detectado ainda
+# Objekt erkannt|# object detected|# objeto detectado|# objet détecté|# oggetto rilevato|# objeto detectado
+# Objekte erkannt|# objects detected|# objetos detectados|# objets détectés|# oggetti rilevati|# objetos detectados
+Ziel antippen oder Rahmen aufziehen.|Tap a target or draw a frame.|Toca un objetivo o dibuja un recuadro.|Touchez une cible ou tracez un cadre.|Tocca un soggetto o traccia un riquadro.|Toque em um alvo ou desenhe um quadro.
+Anhalten|Stop|Detener|Arrêter|Ferma|Parar
+Nur drehen|Turn only|Solo girar|Pivoter|Solo rotazione|Só girar
+Hinterher|Behind|Detrás|Derrière|Dietro|Atrás
+Seitlich|Beside|Al lado|À côté|Di lato|Ao lado
+Voraus|Ahead|Delante|Devant|Davanti|À frente
+Umkreisen|Orbit|Orbitar|Orbite|Orbita|Orbitar
+Feste Richtung|Fixed direction|Dirección fija|Direction fixe|Direzione fissa|Direção fixa
+Wegfliegen|Fly away|Alejarse|S'éloigner|Allontanarsi|Afastar-se
+Kreis|Circle|Círculo|Cercle|Cerchio|Círculo
+Spirale|Spiral|Espiral|Spirale|Spirale|Espiral
+Bumerang|Boomerang|Bumerán|Boomerang|Boomerang|Bumerangue
+Kreis mit Fotos|Circle with photos|Círculo con fotos|Cercle avec photos|Cerchio con foto|Círculo com fotos
+Bereit. Folgen tippen, die Kamera folgt mit.|Ready. Tap Follow, the camera follows too.|Listo. Toca Seguir, la cámara también sigue.|Prêt. Touchez Suivre, la caméra suit aussi.|Pronto. Tocca Segui, anche la fotocamera segue.|Pronto. Toque em Seguir, a câmera acompanha.
+Tipp: Kamera am Rad auf etwa #° stellen (jetzt #°)|Tip: set the camera to about #° with the dial (now #°)|Consejo: ajusta la cámara a unos #° con la rueda (ahora #°)|Conseil : réglez la caméra à environ #° avec la molette (actuellement #°)|Consiglio: regola la fotocamera a circa #° con la rotellina (ora #°)|Dica: ajuste a câmera para cerca de #° com a roda (agora #°)
+Bereit. Folgen tippen.|Ready. Tap Follow.|Listo. Toca Seguir.|Prêt. Touchez Suivre.|Pronto. Tocca Segui.|Pronto. Toque em Seguir.
+Abstand # m, höchstens # m/s, nie näher als # m|Distance # m, at most # m/s, never closer than # m|Distancia # m, máximo # m/s, nunca a menos de # m|Distance # m, # m/s au maximum, jamais à moins de # m|Distanza # m, al massimo # m/s, mai a meno di # m|Distância # m, no máximo # m/s, nunca a menos de # m
+Steigt auf # m.|Climbs to # m.|Sube a # m.|Monte à # m.|Sale a # m.|Sobe a # m.
+Sinkt auf # m.|Descends to # m.|Baja a # m.|Descend à # m.|Scende a # m.|Desce a # m.
+Bis # m vom Startpunkt.|Up to # m from the home point.|Hasta # m del punto de origen.|Jusqu'à # m du point de départ.|Fino a # m dal punto di partenza.|Até # m do ponto de origem.
+An der Drohne noch ungetestet.|Not yet tested on the real drone.|Aún sin probar con el dron real.|Pas encore testé sur le vrai drone.|Non ancora provato sul drone reale.|Ainda não testado no drone real.
+Die mitlaufende Kamera ist an der Drohne noch ungetestet.|The following camera has not been tested on the real drone yet.|El seguimiento de la cámara aún no se ha probado con el dron real.|Le suivi par la caméra n'a pas encore été testé sur le vrai drone.|L'inseguimento della fotocamera non è ancora stato provato sul drone reale.|O acompanhamento da câmera ainda não foi testado no drone real.
+Höchstens # m/s, bis # m vom Startpunkt.|At most # m/s, up to # m from the home point.|Máximo # m/s, hasta # m del punto de origen.|# m/s au maximum, jusqu'à # m du point de départ.|Al massimo # m/s, fino a # m dal punto di partenza.|No máximo # m/s, até # m do ponto de origem.
+Erkennung im Livebild|Detection in the live view|Detección en la imagen|Détection dans l'image|Rilevamento nell'immagine|Detecção na imagem
+Läuft ganz auf diesem Gerät, ohne Internet.|Runs entirely on this device, without internet.|Funciona solo en este dispositivo, sin internet.|Fonctionne entièrement sur cet appareil, sans internet.|Funziona interamente su questo dispositivo, senza internet.|Roda inteiramente neste aparelho, sem internet.
+Ziel im Bild antippen oder einen Rahmen aufziehen.|Tap a target in the image or draw a frame.|Toca un objetivo en la imagen o dibuja un recuadro.|Touchez une cible dans l'image ou tracez un cadre.|Tocca un soggetto nell'immagine o traccia un riquadro.|Toque em um alvo na imagem ou desenhe um quadro.
+Art|Type|Tipo|Type|Tipo|Tipo
+Vorgabe laden|Load preset|Cargar ajuste predefinido|Charger un préréglage|Carica preimpostazione|Carregar predefinição
+Fußgänger|Pedestrian|Peatón|Piéton|Pedone|Pedestre
+Fahrrad|Bicycle|Bicicleta|Vélo|Bicicletta|Bicicleta
+Auto§Fahrzeug|Car|Coche|Voiture|Auto|Carro
+Vorgabe Auto geladen|Preset loaded: car|Ajuste cargado: coche|Préréglage chargé : voiture|Preimpostazione caricata: auto|Predefinição carregada: carro
+Vorgabe Fußgänger geladen|Preset loaded: pedestrian|Ajuste cargado: peatón|Préréglage chargé : piéton|Preimpostazione caricata: pedone|Predefinição carregada: pedestre
+Vorgabe Fahrrad geladen|Preset loaded: bicycle|Ajuste cargado: bicicleta|Préréglage chargé : vélo|Preimpostazione caricata: bicicletta|Predefinição carregada: bicicleta
+Mehr unter Werte.|More under Values.|Más en Valores.|Plus sous Valeurs.|Altro in Valori.|Mais em Valores.
+An der Drohne lief bisher nur kurzes Hinterherfliegen (29.12.2026).|On the real drone only a short follow from behind has been flown so far (#).|Con el dron real solo se ha volado hasta ahora un breve seguimiento por detrás (#).|Sur le vrai drone, seul un court suivi par l'arrière a été testé jusqu'ici (#).|Sul drone reale finora è stato provato solo un breve inseguimento da dietro (#).|No drone real só foi testado até agora um breve seguimento por trás (#).
+Alles andere, auch die mitlaufende Kamera, ist nur simuliert.|Everything else, including the following camera, has only been simulated.|Todo lo demás, también el seguimiento de la cámara, solo se ha simulado.|Tout le reste, y compris le suivi par la caméra, n'a été que simulé.|Tutto il resto, compreso l'inseguimento della fotocamera, è stato solo simulato.|Todo o resto, inclusive o acompanhamento da câmera, só foi simulado.
+Kurzvideos mit Ziel|Quick shots with target|Vídeos cortos con objetivo|Vidéos courtes avec cible|Video brevi con soggetto|Vídeos curtos com alvo
+Vorher ein Ziel im Bild antippen.|First tap a target in the image.|Antes toca un objetivo en la imagen.|Touchez d'abord une cible dans l'image.|Prima tocca un soggetto nell'immagine.|Antes toque em um alvo na imagem.
+Mit „Video, solange das Ziel verfolgt wird“ (Werte) läuft die Aufnahme von selbst.|With “Video while following the target” (Values) recording runs by itself.|Con «Vídeo mientras se sigue el objetivo» (Valores) la grabación va sola.|Avec « Vidéo tant que la cible est suivie » (Valeurs), l'enregistrement se fait tout seul.|Con «Video finché il soggetto è inseguito» (Valori) la registrazione parte da sola.|Com “Vídeo enquanto o alvo é seguido” (Valores) a gravação roda sozinha.
+Zurück und hoch, Blick aufs Ziel|Back and up, looking at the target|Atrás y arriba, mirando al objetivo|En arrière et vers le haut, vue sur la cible|Indietro e in alto, vista sul soggetto|Para trás e para cima, olhando para o alvo
+Einmal um das Ziel|Once around the target|Una vuelta al objetivo|Un tour de la cible|Un giro intorno al soggetto|Uma volta ao redor do alvo
+Kreis, der größer und höher wird|A circle that grows wider and higher|Círculo cada vez más amplio y alto|Cercle qui s'élargit et monte|Cerchio che si allarga e sale|Círculo que fica maior e mais alto
+Weiter Bogen und zurück|Wide arc and back|Arco amplio y vuelta|Grand arc et retour|Ampio arco e ritorno|Arco amplo e volta
+Hält an jeder Stelle und fotografiert|Stops at every position and takes a photo|Se detiene en cada punto y hace una foto|S'arrête à chaque position et photographie|Si ferma in ogni punto e scatta|Para em cada posição e fotografa
+Fliegt rückwärts und steigt, Blick aufs Ziel, dann Halt.|Flies backwards and climbs, looking at the target, then stops.|Vuela hacia atrás y sube mirando al objetivo, luego se detiene.|Recule et monte, vue sur la cible, puis s'arrête.|Vola all'indietro e sale guardando il soggetto, poi si ferma.|Voa para trás e sobe olhando para o alvo, depois para.
+Fliegt im jetzigen Abstand um das Ziel.|Flies around the target at the current distance.|Vuela alrededor del objetivo a la distancia actual.|Tourne autour de la cible à la distance actuelle.|Vola intorno al soggetto alla distanza attuale.|Voa ao redor do alvo na distância atual.
+Kreist und entfernt sich dabei.|Circles while moving away.|Da vueltas mientras se aleja.|Tourne en s'éloignant.|Gira allontanandosi.|Circula enquanto se afasta.
+Fliegt einen Bogen um das Ziel und kommt zurück.|Flies an arc around the target and comes back.|Vuela en arco alrededor del objetivo y vuelve.|Décrit un arc autour de la cible et revient.|Compie un arco intorno al soggetto e torna.|Faz um arco ao redor do alvo e volta.
+# Fotos rund um das Ziel, jedes im Stand.|# photos around the target, each while hovering still.|# fotos alrededor del objetivo, cada una en parado.|# photos autour de la cible, chacune à l'arrêt.|# foto intorno al soggetto, ognuna da fermo.|# fotos ao redor do alvo, cada uma com o drone parado.
+Ohne Ziel|Without target|Sin objetivo|Sans cible|Senza soggetto|Sem alvo
+Rakete|Rocket|Cohete|Fusée|Razzo|Foguete
+Senkrecht hoch|Straight up|En vertical hacia arriba|À la verticale vers le haut|In verticale verso l'alto|Reto para cima
+Steigt # m senkrecht, höchstens bis # m.|Climbs # m straight up, to # m at most.|Sube # m en vertical, hasta # m como máximo.|Monte de # m à la verticale, jusqu'à # m au maximum.|Sale di # m in verticale, al massimo fino a # m.|Sobe # m na vertical, no máximo até # m.
+Rundum-Panorama|Full panorama|Panorama completo|Panorama complet|Panorama completo|Panorama completo
+Panorama|Panorama|Panorama|Panorama|Panorama|Panorama
+Dreht sich und fotografiert|Turns and takes photos|Gira y hace fotos|Pivote et photographie|Ruota e scatta foto|Gira e fotografa
+# Fotos im Kreis, die Drohne bleibt an der Stelle.|# photos all around, the drone stays in place.|# fotos en redondo, el dron no se mueve de su sitio.|# photos tout autour, le drone reste sur place.|# foto tutt'intorno, il drone resta sul posto.|# fotos em volta, o drone fica no lugar.
+Zeitraffer|Time-lapse|Time-lapse|Timelapse|Timelapse|Timelapse
+Gerade Strecke, Foto im Takt|Straight line, photos at intervals|Línea recta, fotos a intervalos|Ligne droite, photos à intervalles|Linea retta, foto a intervalli|Linha reta, fotos em intervalos
+*, # m mit # m/s, alle # s ein Foto.|*, # m at # m/s, one photo every # s.|*, # m a # m/s, una foto cada # s.|*, # m à # m/s, une photo toutes les # s.|*, # m a # m/s, una foto ogni # s.|*, # m a # m/s, uma foto a cada # s.
+Weg zurück|Way back|Camino de vuelta|Chemin du retour|Percorso di ritorno|Caminho de volta
+Denselben Weg zum Startpunkt|The same way to the home point|El mismo camino al punto de origen|Le même chemin vers le point de départ|Lo stesso percorso fino alla partenza|O mesmo caminho até a origem
+Noch kein Weg aufgezeichnet|No route recorded yet|Aún no hay ningún camino grabado|Aucun trajet enregistré pour l'instant|Ancora nessun percorso registrato|Nenhum caminho gravado ainda
+Fliegt den geflogenen Weg rückwärts, # m, und schwebt dann am Startpunkt.|Flies the recorded route back, # m, then hovers at the home point.|Recorre al revés el camino volado, # m, y se queda en el aire en el punto de origen.|Refait le trajet en sens inverse, # m, puis reste en vol stationnaire au point de départ.|Ripercorre il tragitto all'indietro, # m, poi resta fermo in volo al punto di partenza.|Refaz o caminho voado ao contrário, # m, e paira no ponto de origem.
+Bleibt das Livebild weg, steigt sie senkrecht auf # m und fliegt dort heim.|If the live view is lost, it climbs straight up to # m and flies home at that altitude.|Si se pierde la imagen, sube en vertical a # m y vuelve a esa altura.|Si l'image se coupe, il monte à la verticale à # m et rentre à cette altitude.|Se l'immagine si interrompe, sale in verticale a # m e rientra a quella quota.|Se a imagem sumir, ele sobe na vertical até # m e volta nessa altura.
+Ist nach oben frei?|Is it clear above?|¿Está libre por encima?|La voie est-elle libre au-dessus ?|È libero in alto?|Está livre acima?
+Kurzvideos|Quick shots|Vídeos cortos|Vidéos courtes|Video brevi|Vídeos curtos
+Fläche absuchen|Search an area|Rastrear una zona|Explorer une zone|Perlustra un'area|Vasculhar uma área
+Fliegt Bahnen vor der Drohne in der jetzigen Höhe, Blick nach vorn.|Flies lanes in front of the drone at the current altitude, looking ahead.|Vuela en pasadas delante del dron a la altura actual, mirando al frente.|Vole en bandes devant le drone à l'altitude actuelle, vue vers l'avant.|Vola a strisce davanti al drone alla quota attuale, vista in avanti.|Voa em faixas à frente do drone na altura atual, olhando para a frente.
+Gefundenes wird gezählt und auf der Karte eingetragen.|Finds are counted and marked on the map.|Lo encontrado se cuenta y se marca en el mapa.|Ce qui est trouvé est compté et marqué sur la carte.|Ciò che trova viene contato e segnato sulla mappa.|O que for encontrado é contado e marcado no mapa.
+# Bahnen|# lanes|# pasadas|# bandes|# strisce|# faixas
+Suche starten|Start search|Iniciar búsqueda|Lancer la recherche|Avvia la ricerca|Iniciar busca
+Erkennung startet, dann noch einmal tippen|Detection is starting, then tap again|La detección está arrancando, luego toca otra vez|La détection démarre, touchez ensuite à nouveau|Il rilevamento si avvia, poi tocca di nuovo|A detecção está iniciando, depois toque de novo
+# × # m vor der Drohne|# × # m in front of the drone|# × # m delante del dron|# × # m devant le drone|# × # m davanti al drone|# × # m à frente do drone
+# m hoch|# m high|# m de altura|# m de haut|# m di quota|# m de altura
+Gefunden|Found|Encontrado|Trouvé|Trovato|Encontrado
+Nur beim Suchen|Only while searching|Solo al buscar|En recherche seulement|Solo in ricerca|Só na busca
+Immer eintragen|Always mark|Marcar siempre|Toujours marquer|Segna sempre|Marcar sempre
+Bisher|So far|Hasta ahora|Jusqu'ici|Finora|Até agora
+Auf der Karte zeigen|Show on the map|Mostrar en el mapa|Afficher sur la carte|Mostra sulla mappa|Mostrar no mapa
+Liste leeren|Clear list|Vaciar la lista|Vider la liste|Svuota l'elenco|Limpar a lista
+Der Ort ist geschätzt, meist auf wenige Meter genau.|The position is estimated, usually accurate to a few metres.|La posición es estimada, normalmente con un error de pocos metros.|La position est estimée, en général à quelques mètres près.|La posizione è stimata, di solito con pochi metri di errore.|A posição é estimada, em geral com erro de poucos metros.
+Was weit läuft, kann doppelt gezählt werden.|Anything that moves far may be counted twice.|Lo que se mueva mucho puede contarse dos veces.|Ce qui se déplace loin peut être compté deux fois.|Ciò che si sposta molto può essere contato due volte.|O que se move muito pode ser contado duas vezes.
+Eigene Profile|My profiles|Perfiles propios|Profils personnels|Profili personali|Perfis próprios
+Platz #|Slot #|Perfil #|Profil #|Profilo #|Perfil #
+Laden§Profil|Load|Cargar|Charger|Carica|Carregar
+Jetzige Werte hier speichern|Save current values here|Guardar aquí los valores actuales|Enregistrer ici les valeurs actuelles|Salva qui i valori attuali|Salvar aqui os valores atuais
+Mit den jetzigen Werten überschreiben|Overwrite with current values|Sobrescribir con los valores actuales|Remplacer par les valeurs actuelles|Sovrascrivi con i valori attuali|Substituir pelos valores atuais
+Profil # geladen|Profile # loaded|Perfil # cargado|Profil # chargé|Profilo # caricato|Perfil # carregado
+Profil # gespeichert|Profile # saved|Perfil # guardado|Profil # enregistré|Profilo # salvato|Perfil # salvo
+Erkennung|Detection|Detección|Détection|Rilevamento|Detecção
+Zielverlust|Target loss|Pérdida del objetivo|Perte de la cible|Perdita del soggetto|Perda do alvo
+Sicherheit|Safety|Seguridad|Sécurité|Sicurezza|Segurança
+Messwerte|Readings|Mediciones|Mesures|Misure|Medições
+Rechenzeit je Erkennung|Compute time per detection|Tiempo por detección|Temps de calcul par détection|Tempo di calcolo per rilevamento|Tempo por detecção
+Ausgewertete Bilder|Images analysed|Imágenes analizadas|Images analysées|Immagini analizzate|Imagens analisadas
+# je Sekunde|# per second|# por segundo|# par seconde|# al secondo|# por segundo
+Decoder|Decoder|Decodificador|Décodeur|Decoder|Decodificador
+Kameraneigung|Camera tilt|Inclinación de la cámara|Inclinaison de la caméra|Inclinazione della fotocamera|Inclinação da câmera
+folgt nicht|not following|no sigue|ne suit pas|non segue|não acompanha
+keine Meldung|no report|sin datos|aucun retour|nessun dato|sem dados
+Alles zurücksetzen|Reset everything|Restablecer todo|Tout réinitialiser|Ripristina tutto|Redefinir tudo
+Alle Werte zurücksetzen?|Reset all values?|¿Restablecer todos los valores?|Réinitialiser toutes les valeurs ?|Ripristinare tutti i valori?|Redefinir todos os valores?
+Eigene Profile und Abläufe bleiben erhalten.|Your profiles and sequences are kept.|Tus perfiles y secuencias se conservan.|Vos profils et séquences sont conservés.|I tuoi profili e le tue sequenze restano.|Seus perfis e sequências são mantidos.
+Zum Zurücksetzen halten|Hold to reset|Mantén pulsado para restablecer|Maintenir pour réinitialiser|Tieni premuto per ripristinare|Segure para redefinir
+# m nördlich|# m north|# m al norte|# m au nord|# m a nord|# m ao norte
+# m nordöstlich|# m northeast|# m al noreste|# m au nord-est|# m a nord-est|# m a nordeste
+# m östlich|# m east|# m al este|# m à l'est|# m a est|# m a leste
+# m südöstlich|# m southeast|# m al sureste|# m au sud-est|# m a sud-est|# m a sudeste
+# m südlich|# m south|# m al sur|# m au sud|# m a sud|# m ao sul
+# m südwestlich|# m southwest|# m al suroeste|# m au sud-ouest|# m a sud-ovest|# m a sudoeste
+# m westlich|# m west|# m al oeste|# m à l'ouest|# m a ovest|# m a oeste
+# m nordwestlich|# m northwest|# m al noroeste|# m au nord-ouest|# m a nord-ovest|# m a noroeste
+Eigener Ablauf|Custom sequence|Secuencia propia|Séquence personnelle|Sequenza personale|Sequência própria
+Noch leer.|Still empty.|Aún vacía.|Encore vide.|Ancora vuota.|Ainda vazia.
+Unten Bausteine antippen, sie kommen ans Ende.|Tap blocks below, they are added at the end.|Toca los bloques de abajo, se añaden al final.|Touchez les blocs ci-dessous, ils s'ajoutent à la fin.|Tocca i blocchi qui sotto, si aggiungono in fondo.|Toque nos blocos abaixo, eles entram no final.
+Ablauf starten|Start sequence|Iniciar secuencia|Lancer la séquence|Avvia la sequenza|Iniciar sequência
+Ablauf #|Sequence #|Secuencia #|Séquence #|Sequenza #|Sequência #
+Ablauf|Sequence|Secuencia|Séquence|Sequenza|Sequência
+# Schritte nacheinander.|# steps one after another.|# pasos seguidos.|# étapes à la suite.|# passi di seguito.|# passos em sequência.
+Klappt einer nicht, hält die Drohne an.|If one fails, the drone stops.|Si uno falla, el dron se detiene.|Si l'une échoue, le drone s'arrête.|Se uno non riesce, il drone si ferma.|Se um falhar, o drone para.
+Enthält Schritte mit Ziel: vorher eins im Bild antippen.|Contains steps with a target: tap one in the image first.|Contiene pasos con objetivo: antes toca uno en la imagen.|Contient des étapes avec cible : touchez-en d'abord une dans l'image.|Contiene passi con soggetto: prima toccane uno nell'immagine.|Contém passos com alvo: antes toque em um na imagem.
+Baustein anfügen|Add block|Añadir bloque|Ajouter un bloc|Aggiungi blocco|Adicionar bloco
+Höchstens 40 Schritte|40 steps at most|40 pasos como máximo|40 étapes au maximum|Al massimo 40 passi|No máximo 40 passos
+weniger|less|menos|moins|meno|menos
+mehr|more|más|plus|più|mais
+nach oben|move up|subir|monter|sposta su|mover para cima
+entfernen|remove|quitar|supprimer|rimuovi|remover
+// ---- Bausteine und was gerade geschieht ----
+Vor / zurück|Forward / back|Adelante / atrás|Avant / arrière|Avanti / indietro|Frente / trás
+Rechts / links|Right / left|Derecha / izquierda|Droite / gauche|Destra / sinistra|Direita / esquerda
+Steigen / sinken|Climb / descend|Subir / bajar|Monter / descendre|Sali / scendi|Subir / descer
+Drehen|Turn|Girar|Pivoter|Ruota|Girar
+Warten|Wait|Esperar|Attendre|Attendi|Esperar
+Video an|Start video|Iniciar vídeo|Démarrer la vidéo|Avvia video|Iniciar vídeo
+Video aus|Stop video|Detener vídeo|Arrêter la vidéo|Ferma video|Parar vídeo
+Hinterherfliegen|Follow behind|Seguir por detrás|Suivre par derrière|Segui da dietro|Seguir por trás
+Seitlich begleiten|Follow beside|Acompañar de lado|Accompagner de côté|Accompagna di lato|Acompanhar de lado
+Vorausfliegen|Fly ahead|Volar delante|Voler devant|Vola davanti|Voar à frente
+Kreis ums Ziel|Circle the target|Círculo al objetivo|Cercle autour de la cible|Cerchio sul soggetto|Círculo no alvo
+Wegfliegen vom Ziel|Fly away from target|Alejarse del objetivo|S'éloigner de la cible|Allontanati dal soggetto|Afastar-se do alvo
+Spirale ums Ziel|Spiral around target|Espiral al objetivo|Spirale autour de la cible|Spirale sul soggetto|Espiral no alvo
+Weg zurück zum Start|Way back to start|Camino de vuelta al inicio|Chemin du retour au départ|Ritorno alla partenza|Caminho de volta à origem
+Suchflug|Search flight|Vuelo de búsqueda|Vol de recherche|Volo di ricerca|Voo de busca
+wartet aufs Bild (Foto)|waiting for the image (photo)|espera la imagen (foto)|attend l'image (photo)|attende l'immagine (foto)|aguarda a imagem (foto)
+schwebt|hovering|en el aire|en vol stationnaire|fermo in volo|pairando
+richtet die Kamera aus|aligning the camera|orienta la cámara|oriente la caméra|orienta la fotocamera|ajusta a câmera
+* beendet|* finished|* terminado|* terminé|* terminato|* encerrado
+* abgebrochen: Ziel zu oft verloren|* cancelled: target lost too often|* cancelado: objetivo perdido demasiadas veces|* annulé : cible perdue trop souvent|* annullato: soggetto perso troppe volte|* cancelado: alvo perdido vezes demais
+* abgebrochen: Ziel nicht mehr zu sehen|* cancelled: target no longer visible|* cancelado: el objetivo ya no se ve|* annulé : la cible n'est plus visible|* annullato: soggetto non più visibile|* cancelado: o alvo não está mais visível
+* fertig: Drohne schwebt, Controller steuert|* finished: drone hovering, controller has control|* terminado: dron en el aire, controla el mando|* terminé : drone en vol stationnaire, la radiocommande a la main|* completato: drone fermo in volo, comanda il radiocomando|* concluído: drone pairando, o controle está no comando
+Fertig: Drohne schwebt, Controller steuert|Done: drone hovering, controller has control|Hecho: dron en el aire, controla el mando|Terminé : drone en vol stationnaire, la radiocommande a la main|Fatto: drone fermo in volo, comanda il radiocomando|Pronto: drone pairando, o controle está no comando
+Verfolgung beendet|Following ended|Seguimiento terminado|Suivi terminé|Inseguimento terminato|Seguimento encerrado
+fliegt denselben Weg zurück|flying back the same way|vuelve por el mismo camino|refait le même chemin en sens inverse|torna per la stessa via|volta pelo mesmo caminho
+fliegt zurück|flying back|retrocede|revient en arrière|torna indietro|voa para trás
+dreht zum Ziel|turning to the target|gira hacia el objetivo|pivote vers la cible|ruota verso il soggetto|gira para o alvo
+schaut sich um|looking around|mira alrededor|regarde autour|si guarda intorno|olha ao redor
+weicht aus|backing away|se aparta|s'écarte|si scosta|se afasta
+hält die Stelle|holding position|mantiene la posición|maintient sa position|mantiene la posizione|mantém a posição
+vor # m/s|forward # m/s|adelante # m/s|avant # m/s|avanti # m/s|frente # m/s
+zurück # m/s|back # m/s|atrás # m/s|arrière # m/s|indietro # m/s|trás # m/s
+nach rechts # m/s|right # m/s|derecha # m/s|droite # m/s|destra # m/s|direita # m/s
+nach links # m/s|left # m/s|izquierda # m/s|gauche # m/s|sinistra # m/s|esquerda # m/s
+steigt|climbing|sube|monte|sale|sobe
+sinkt|descending|baja|descend|scende|desce
+dreht rechts|turning right|gira a la derecha|pivote à droite|ruota a destra|gira à direita
+dreht links|turning left|gira a la izquierda|pivote à gauche|ruota a sinistra|gira à esquerda
+dreht|turning|gira|pivote|ruota|gira
+wartet|waiting|espera|attend|attende|espera
+fliegt vor|flying forward|avanza|avance|avanza|avança
+fliegt nach rechts|flying right|vuela a la derecha|va à droite|vola a destra|voa para a direita
+fliegt nach links|flying left|vuela a la izquierda|va à gauche|vola a sinistra|voa para a esquerda
+Livebild steht|Live view frozen|Imagen congelada|Image figée|Immagine bloccata|Imagem congelada
+Livebild fehlt: angehalten.|Live view missing: stopped.|Falta la imagen: detenido.|Image absente : arrêt.|Manca l'immagine: fermo.|Falta a imagem: parado.
+Rückweg fertig: Drohne schwebt am Startpunkt, bitte landen|Way back finished: drone hovering at the home point, please land|Regreso terminado: dron en el aire en el punto de origen, aterriza|Retour terminé : drone en vol stationnaire au point de départ, veuillez atterrir|Rientro completato: drone fermo in volo al punto di partenza, atterra|Retorno concluído: drone pairando no ponto de origem, pouse
+Rückweg fertig: Drohne schwebt ohne Livebild # m über dem Startpunkt, bitte landen|Way back finished: drone hovering without live view # m above the home point, please land|Regreso terminado: dron en el aire sin imagen a # m sobre el punto de origen, aterriza|Retour terminé : drone en vol stationnaire sans image à # m au-dessus du point de départ, veuillez atterrir|Rientro completato: drone fermo in volo senza immagine # m sopra il punto di partenza, atterra|Retorno concluído: drone pairando sem imagem # m acima do ponto de origem, pouse
+Kein Livebild: steigt auf # m und fliegt dort heim. Abbruch: STOPP oder Knüppel|No live view: climbing to # m and flying home there. Cancel: STOP or sticks|Sin imagen: sube a # m y vuelve a esa altura. Cancelar: STOP o palancas|Pas d'image : monte à # m et rentre à cette altitude. Annuler : STOP ou joysticks|Nessuna immagine: sale a # m e rientra a quella quota. Annulla: STOP o stick|Sem imagem: sobe a # m e volta nessa altura. Cancelar: STOP ou alavancas
+Bild wieder da: sinkt über dem Startpunkt|Image back: descending above the home point|Imagen recuperada: baja sobre el punto de origen|Image revenue : descend au-dessus du point de départ|Immagine tornata: scende sopra il punto di partenza|Imagem de volta: desce sobre o ponto de origem
+Kein Livebild: steigt auf # m|No live view: climbing to # m|Sin imagen: sube a # m|Pas d'image : monte à # m|Nessuna immagine: sale a # m|Sem imagem: sobe a # m
+Der Weg liegt höher als # m: Rückweg nur im Bergmodus.|The route is higher than # m: way back only in mountain mode.|El camino está a más de # m: regreso solo en modo montaña.|Le trajet passe plus haut que # m : retour uniquement en mode montagne.|Il percorso è più alto di # m: rientro solo in modalità montagna.|O caminho passa de # m de altura: retorno só no modo montanha.
+Kein Weg aufgezeichnet|No route recorded|Ningún camino grabado|Aucun trajet enregistré|Nessun percorso registrato|Nenhum caminho gravado
+Rückkehrhöhe # m: fliegt über dem Weg heim|Return altitude # m: flying home above the route|Altura de regreso # m: vuelve por encima del camino|Altitude de retour # m : rentre au-dessus du trajet|Quota di rientro # m: rientra sopra il percorso|Altura de retorno # m: volta por cima do caminho
+Foto # von #|photo # of #|foto # de #|photo # sur #|foto # di #|foto # de #
+Foto #|photo #|foto #|photo #|foto #|foto #
+steigt senkrecht|climbing straight up|sube en vertical|monte à la verticale|sale in verticale|sobe na vertical
+Suche fertig|Search finished|Búsqueda terminada|Recherche terminée|Ricerca completata|Busca concluída
+sucht|searching|busca|cherche|cerca|procura
+Bahn # von #|lane # of #|pasada # de #|bande # sur #|striscia # di #|faixa # de #
+# Person|# person|# persona|# personne|# persona|# pessoa
+# Personen|# people|# personas|# personnes|# persone|# pessoas
+# Rad|# bike|# bici|# vélo|# bici|# bicicleta
+# Räder|# bikes|# bicis|# vélos|# bici|# bicicletas
+# Auto|# car|# coche|# voiture|# auto|# carro
+# Autos|# cars|# coches|# voitures|# auto|# carros
+# Tier|# animal|# animal|# animal|# animale|# animal
+# Tiere|# animals|# animales|# animaux|# animali|# animais
+nichts gefunden|nothing found|nada encontrado|rien trouvé|nulla trovato|nada encontrado
+Schritt # von #|step # of #|paso # de #|étape # sur #|passo # di #|passo # de #
+Schritt # von # abgebrochen.|step # of # cancelled.|paso # de # cancelado.|étape # sur # annulée.|passo # di # annullato.|passo # de # cancelado.
+kein Ziel zu sehen, abgebrochen.|no target visible, cancelled.|no se ve ningún objetivo, cancelado.|aucune cible visible, annulé.|nessun soggetto visibile, annullato.|nenhum alvo visível, cancelado.
+// ---- Starten ----
+Erst anhalten|Stop first|Primero detén el vuelo|Arrêtez d'abord|Prima ferma|Pare primeiro
+Erkennung startet nicht|Detection does not start|La detección no arranca|La détection ne démarre pas|Il rilevamento non parte|A detecção não inicia
+* eingetragen|Marked: *|Marcado: *|Marqué : *|Segnato: *|Marcado: *
+# Objekte eingetragen|# objects marked|# objetos marcados|# objets marqués|# oggetti segnati|# objetos marcados
+Erkennung angehalten|Detection stopped|Detección detenida|Détection arrêtée|Rilevamento fermato|Detecção parada
+Fehler|error|error|erreur|errore|erro
+Keine frischen Flugdaten|No current flight data|Sin datos de vuelo actuales|Pas de données de vol à jour|Nessun dato di volo aggiornato|Sem dados de voo atuais
+Erst die Erkennung einschalten|Turn on detection first|Primero activa la detección|Activez d'abord la détection|Prima attiva il rilevamento|Ligue a detecção primeiro
+Das Livebild steht|The live view is frozen|La imagen está congelada|L'image est figée|L'immagine è bloccata|A imagem está congelada
+Erst ein Ziel im Bild antippen|Tap a target in the image first|Primero toca un objetivo en la imagen|Touchez d'abord une cible dans l'image|Prima tocca un soggetto nell'immagine|Toque primeiro em um alvo na imagem
+Im Bergmodus geht nur der Rückweg automatisch|In mountain mode only the way back is automatic|En modo montaña solo el regreso es automático|En mode montagne, seul le retour est automatique|In modalità montagna solo il rientro è automatico|No modo montanha só o retorno é automático
+Über # m geht nur der Rückweg automatisch, und der braucht den Bergmodus|Above # m only the way back is automatic, and it needs mountain mode|Por encima de # m solo el regreso es automático, y necesita el modo montaña|Au-dessus de # m, seul le retour est automatique, et il exige le mode montagne|Oltre # m solo il rientro è automatico, e richiede la modalità montagna|Acima de # m só o retorno é automático, e ele precisa do modo montanha
+Kamera folgt dem Ziel von selbst (jetzt #° nach unten)|The camera follows the target by itself (now #° down)|La cámara sigue sola al objetivo (ahora #° hacia abajo)|La caméra suit la cible toute seule (actuellement #° vers le bas)|La fotocamera segue il soggetto da sola (ora #° verso il basso)|A câmera acompanha o alvo sozinha (agora #° para baixo)
+Kamera #° nach unten|Camera #° down|Cámara #° hacia abajo|Caméra #° vers le bas|Fotocamera #° verso il basso|Câmera #° para baixo
+Kameraneigung von Hand: #°|Manual camera tilt: #°|Inclinación manual de la cámara: #°|Inclinaison manuelle de la caméra : #°|Inclinazione manuale della fotocamera: #°|Inclinação manual da câmera: #°
+Startpunkt unbekannt: Entfernung zählt ab hier|Home point unknown: distance counts from here|Punto de origen desconocido: la distancia cuenta desde aquí|Point de départ inconnu : la distance se compte d'ici|Punto di partenza sconosciuto: la distanza si misura da qui|Ponto de origem desconhecido: a distância conta daqui
+Die Drohne sieht keine Hindernisse.|The drone cannot see obstacles.|El dron no ve los obstáculos.|Le drone ne voit pas les obstacles.|Il drone non vede gli ostacoli.|O drone não enxerga obstáculos.
+Weg frei?|Path clear?|¿Camino libre?|La voie est-elle libre ?|Percorso libero?|Caminho livre?
+* läuft. Abbruch: STOPP|* running. Cancel: STOP|* en curso. Cancelar: STOP|* en cours. Annuler : STOP|* in corso. Annulla: STOP|* em andamento. Cancelar: STOP
+Ziel nicht mehr zu sehen|target no longer visible|el objetivo ya no se ve|la cible n'est plus visible|soggetto non più visibile|o alvo não está mais visível
+Fehler beim Start|Error at start|Error al iniciar|Erreur au lancement|Errore all'avvio|Erro ao iniciar
+Ziel nicht zu sehen: Art nicht gewechselt|Target not visible: type not changed|Objetivo no visible: tipo sin cambiar|Cible non visible : type inchangé|Soggetto non visibile: tipo non cambiato|Alvo não visível: tipo não alterado
+Drohne wartet dort.|The drone is waiting there.|El dron espera ahí.|Le drone y attend.|Il drone aspetta lì.|O drone espera ali.
+Jemand, der genauso aussieht, war beim Ziel|Someone who looks the same was near the target|Alguien con el mismo aspecto estuvo junto al objetivo|Quelqu'un de même apparence était près de la cible|Qualcuno dall'aspetto identico era vicino al soggetto|Alguém com a mesma aparência esteve perto do alvo
+Nach der Begegnung nicht sicher, wer das Ziel ist|After the encounter it is unclear who the target is|Tras el encuentro no está claro quién es el objetivo|Après la rencontre, on ne sait plus qui est la cible|Dopo l'incontro non è chiaro chi sia il soggetto|Após o encontro, não está claro quem é o alvo
+Das Ziel sieht plötzlich anders aus|The target suddenly looks different|El objetivo de pronto se ve distinto|La cible a soudain changé d'apparence|Il soggetto ha improvvisamente un altro aspetto|O alvo de repente parece diferente
+Jemand, der genauso aussieht, steht beim Ziel|Someone who looks the same is next to the target|Alguien con el mismo aspecto está junto al objetivo|Quelqu'un de même apparence est à côté de la cible|Qualcuno dall'aspetto identico è accanto al soggetto|Alguém com a mesma aparência está ao lado do alvo
+Mehrere sehen aus wie das Ziel|Several look like the target|Varios se parecen al objetivo|Plusieurs ressemblent à la cible|Più persone o oggetti somigliano al soggetto|Vários se parecem com o alvo
+bitte antippen|please tap it|tócalo|touchez-la|toccalo|toque nele
+Ziel nicht zu sehen|Target not visible|Objetivo no visible|Cible non visible|Soggetto non visibile|Alvo não visível
+Ziel wiedergefunden (Nr. #)|Target found again (no. #)|Objetivo recuperado (n.º #)|Cible retrouvée (n° #)|Soggetto ritrovato (n. #)|Alvo reencontrado (n.º #)
+Ziel wiedergefunden|Target found again|Objetivo recuperado|Cible retrouvée|Soggetto ritrovato|Alvo reencontrado
+Hier ist nichts erkannt.|Nothing detected here.|Aquí no se detecta nada.|Rien de détecté ici.|Qui non è rilevato nulla.|Nada detectado aqui.
+Rahmen um das Objekt ziehen.|Draw a frame around the object.|Dibuja un recuadro alrededor del objeto.|Tracez un cadre autour de l'objet.|Traccia un riquadro intorno all'oggetto.|Desenhe um quadro ao redor do objeto.
+// ---- Werte der Verfolgung ----
+Abstand|Distance|Distancia|Distance|Distanza|Distância
+Waagerechter Abstand zum Ziel.|Horizontal distance to the target.|Distancia horizontal al objetivo.|Distance horizontale à la cible.|Distanza orizzontale dal soggetto.|Distância horizontal até o alvo.
+Höhe über dem Startpunkt der Drohne.|Altitude above the home point of the drone.|Altura sobre el punto de origen del dron.|Altitude au-dessus du point de départ du drone.|Quota sopra il punto di partenza del drone.|Altura acima do ponto de origem do drone.
+Höchsttempo|Maximum speed|Velocidad máxima|Vitesse maximale|Velocità massima|Velocidade máxima
+Schneller fliegt die Verfolgung nie.|Following never flies faster than this.|El seguimiento nunca vuela más rápido.|Le suivi ne vole jamais plus vite.|L'inseguimento non vola mai più veloce.|O seguimento nunca voa mais rápido.
+Gehen 1,5 – Laufen 4 – Rad 7.|Walking 1,5 – running 4 – cycling 7.|Andar 1,5 – correr 4 – bici 7.|Marche 1,5 – course 4 – vélo 7.|Camminata 1,5 – corsa 4 – bici 7.|Caminhada 1,5 – corrida 4 – bicicleta 7.
+Kamera folgt|Camera follows|La cámara sigue|La caméra suit|La fotocamera segue|A câmera acompanha
+An: Die Kamera kippt mit und hält das Ziel auf der gewünschten Bildhöhe, die Drohne hält Abstand und Höhe.|On: the camera tilts along and keeps the target at the chosen height in the image, the drone keeps distance and altitude.|Sí: la cámara se inclina y mantiene el objetivo a la altura elegida de la imagen; el dron mantiene distancia y altura.|Oui : la caméra s'incline et garde la cible à la hauteur voulue dans l'image, le drone garde distance et altitude.|Sì: la fotocamera si inclina e tiene il soggetto all'altezza scelta nell'immagine, il drone mantiene distanza e quota.|Sim: a câmera se inclina e mantém o alvo na altura escolhida da imagem; o drone mantém distância e altura.
+Drehen am Rädchen geht vor.|Turning the dial takes priority.|La rueda tiene prioridad.|La molette est prioritaire.|La rotellina ha la precedenza.|A roda tem prioridade.
+Aus: Die Kamera bleibt, wie sie steht.|Off: the camera stays as it is.|No: la cámara se queda como está.|Non : la caméra reste telle quelle.|No: la fotocamera resta com'è.|Não: a câmera fica como está.
+Glättung|Smoothing|Suavizado|Lissage|Smorzamento|Suavização
+Mehr = weicher, reagiert aber später.|More = smoother, but reacts later.|Más = más suave, pero reacciona más tarde.|Plus = plus doux, mais réaction plus tardive.|Di più = più morbido, ma reagisce più tardi.|Mais = mais suave, mas reage mais tarde.
+Seite|Side|Lado|Côté|Lato|Lado
+Beim seitlichen Begleiten.|When following beside the target.|Al acompañar de lado.|En accompagnement latéral.|Quando accompagna di lato.|Ao acompanhar de lado.
+Links vom Ziel|Left of target|A la izquierda|À gauche|A sinistra|À esquerda
+Rechts vom Ziel|Right of target|A la derecha|À droite|A destra|À direita
+Himmelsrichtung|Compass direction|Dirección cardinal|Point cardinal|Direzione cardinale|Direção cardeal
+Von hier aus schaut die Drohne aufs Ziel: 0 = steht nördlich, 90 = östlich.|The drone looks at the target from here: 0 = north of it, 90 = east.|Desde aquí mira el dron al objetivo: 0 = al norte, 90 = al este.|Le drone regarde la cible depuis ce côté : 0 = au nord, 90 = à l'est.|Da qui il drone guarda il soggetto: 0 = a nord, 90 = a est.|Daqui o drone olha para o alvo: 0 = ao norte, 90 = a leste.
+Tempo im Kreis|Speed in the circle|Velocidad en el círculo|Vitesse en cercle|Velocità in cerchio|Velocidade no círculo
+Beim Umkreisen.|When orbiting.|Al orbitar.|En orbite.|In orbita.|Ao orbitar.
+Drehsinn|Direction of rotation|Sentido de giro|Sens de rotation|Senso di rotazione|Sentido de giro
+Von oben gesehen.|Seen from above.|Visto desde arriba.|Vu de dessus.|Visto dall'alto.|Visto de cima.
+Gegen Uhrzeiger|Counterclockwise|Antihorario|Antihoraire|Antiorario|Anti-horário
+Im Uhrzeiger|Clockwise|Horario|Horaire|Orario|Horário
+Abstand wächst mit dem Tempo|Distance grows with speed|La distancia crece con la velocidad|La distance augmente avec la vitesse|La distanza cresce con la velocità|A distância cresce com a velocidade
+Bei schnellen Zielen mehr Abstand, damit die Drohne rechtzeitig anhalten kann und das Ziel nicht unter ihr verschwindet.|More distance for fast targets, so the drone can stop in time and the target does not disappear below it.|Más distancia con objetivos rápidos, para que el dron pueda frenar a tiempo y el objetivo no desaparezca debajo.|Plus de distance avec les cibles rapides, pour que le drone puisse s'arrêter à temps et que la cible ne disparaisse pas sous lui.|Più distanza con soggetti veloci, così il drone può fermarsi in tempo e il soggetto non sparisce sotto di esso.|Mais distância com alvos rápidos, para o drone conseguir parar a tempo e o alvo não sumir embaixo dele.
+Beschleunigung|Acceleration|Aceleración|Accélération|Accelerazione|Aceleração
+Anfahren.|When starting to move.|Al arrancar.|Au démarrage.|In partenza.|Na partida.
+Bremsen|Braking|Frenado|Freinage|Frenata|Frenagem
+Abbremsen im Normalflug.|Braking in normal flight.|Frenado en vuelo normal.|Freinage en vol normal.|Frenata in volo normale.|Frenagem em voo normal.
+Drehrate|Turn rate|Velocidad de giro|Vitesse de rotation|Velocità di rotazione|Velocidade de giro
+So schnell darf sich die Drohne höchstens drehen.|The fastest the drone may turn.|Velocidad máxima a la que puede girar el dron.|Vitesse maximale à laquelle le drone peut pivoter.|Velocità massima con cui il drone può ruotare.|Velocidade máxima com que o drone pode girar.
+Ziel im Bild, seitlich|Target in image, horizontal|Objetivo en la imagen, horizontal|Cible dans l'image, horizontal|Soggetto nell'immagine, orizzontale|Alvo na imagem, horizontal
+0 = Mitte, positiv = weiter rechts.|0 = centre, positive = further right.|0 = centro, positivo = más a la derecha.|0 = centre, positif = plus à droite.|0 = centro, positivo = più a destra.|0 = centro, positivo = mais à direita.
+Ziel im Bild, senkrecht|Target in image, vertical|Objetivo en la imagen, vertical|Cible dans l'image, vertical|Soggetto nell'immagine, verticale|Alvo na imagem, vertical
+0 = Mitte, positiv = weiter unten.|0 = centre, positive = further down.|0 = centro, positivo = más abajo.|0 = centre, positif = plus bas.|0 = centro, positivo = più in basso.|0 = centro, positivo = mais abaixo.
+Folgt die Kamera nicht, passt die Drohne dafür den Abstand an, wenn „Abstand anpassen“ an ist.|If the camera does not follow, the drone adjusts the distance instead when “Adjust distance” is on.|Si la cámara no sigue, el dron ajusta la distancia cuando «Ajustar distancia» está activado.|Si la caméra ne suit pas, le drone adapte la distance quand « Adapter la distance » est activé.|Se la fotocamera non segue, il drone adatta la distanza quando «Adatta la distanza» è attivo.|Se a câmera não acompanha, o drone ajusta a distância quando “Ajustar distância” está ligado.
+Abstand anpassen|Adjust distance|Ajustar distancia|Adapter la distance|Adatta la distanza|Ajustar distância
+Nur ohne „Kamera folgt“.|Only without “Camera follows”.|Solo sin «La cámara sigue».|Seulement sans « La caméra suit ».|Solo senza «La fotocamera segue».|Só sem “A câmera acompanha”.
+An: Der Abstand folgt der Kameraneigung, damit das Ziel an der gewünschten Bildhöhe bleibt.|On: the distance follows the camera tilt, so the target stays at the chosen height in the image.|Sí: la distancia sigue la inclinación de la cámara para que el objetivo quede a la altura elegida de la imagen.|Oui : la distance suit l'inclinaison de la caméra pour garder la cible à la hauteur voulue dans l'image.|Sì: la distanza segue l'inclinazione della fotocamera, così il soggetto resta all'altezza scelta nell'immagine.|Sim: a distância acompanha a inclinação da câmera para o alvo ficar na altura escolhida da imagem.
+Erkennungsschwelle|Detection threshold|Umbral de detección|Seuil de détection|Soglia di rilevamento|Limiar de detecção
+Niedriger findet mehr, meldet aber auch mehr Falsches.|Lower finds more, but also gives more false alarms.|Más bajo encuentra más, pero también da más falsas alarmas.|Plus bas trouve plus, mais donne aussi plus de fausses alertes.|Più bassa trova di più, ma dà anche più falsi allarmi.|Mais baixo encontra mais, mas também dá mais alarmes falsos.
+Personen|People|Personas|Personnes|Persone|Pessoas
+Fahrräder, Motorräder|Bicycles, motorcycles|Bicicletas, motos|Vélos, motos|Biciclette, moto|Bicicletas, motos
+Autos, Busse, Lkw|Cars, buses, trucks|Coches, autobuses, camiones|Voitures, bus, camions|Auto, autobus, camion|Carros, ônibus, caminhões
+Tiere|Animals|Animales|Animaux|Animali|Animais
+Wiedererkennen|Recognising again|Reconocimiento|Reconnaissance|Riconoscimento|Reconhecimento
+So stark darf das Aussehen abweichen.|How much the appearance may differ.|Cuánto puede variar el aspecto.|Écart d'apparence toléré.|Quanto può variare l'aspetto.|Quanto a aparência pode variar.
+Niedriger ist strenger: lieber nachfragen als verwechseln.|Lower is stricter: better to ask than to mix up targets.|Más bajo es más estricto: mejor preguntar que confundirse.|Plus bas est plus strict : mieux vaut demander que confondre.|Più basso è più severo: meglio chiedere che confondersi.|Mais baixo é mais rigoroso: melhor perguntar do que confundir.
+Bei Zielverlust|When the target is lost|Si se pierde el objetivo|Si la cible est perdue|Se il soggetto è perso|Ao perder o alvo
+Gebremst wird immer sofort.|The drone always brakes immediately.|Siempre frena de inmediato.|Le drone freine toujours immédiatement.|Frena sempre subito.|O drone sempre freia na hora.
+Danach: stehen bleiben, auf der Stelle umschauen oder denselben Weg zurückfliegen (ohne Livebild auf Rückkehrhöhe).|Then: stay put, look around on the spot or fly back the same way (without live view at return altitude).|Después: quedarse quieto, mirar alrededor o volver por el mismo camino (sin imagen, a la altura de regreso).|Ensuite : rester sur place, regarder autour ou refaire le même chemin en sens inverse (sans image, à l'altitude de retour).|Poi: restare fermo, guardarsi intorno o tornare per la stessa via (senza immagine, alla quota di rientro).|Depois: ficar parado, olhar ao redor ou voltar pelo mesmo caminho (sem imagem, na altura de retorno).
+Schweben|Hover|Estacionario|Stationnaire|Resta fermo|Pairar
+Umschauen|Look around|Mirar alrededor|Regarder autour|Guardarsi intorno|Olhar ao redor
+Wartezeit|Waiting time|Tiempo de espera|Temps d'attente|Tempo di attesa|Tempo de espera
+So lange wartet oder sucht die Drohne, dann bekommt der Controller die Steuerung zurück.|The drone waits or searches this long, then the controller gets control back.|El dron espera o busca este tiempo; después el mando recupera el control.|Le drone attend ou cherche pendant ce temps, puis la radiocommande reprend la main.|Il drone attende o cerca per questo tempo, poi il controllo torna al radiocomando.|O drone espera ou procura por esse tempo, depois o controle reassume o comando.
+Mindestabstand|Minimum distance|Distancia mínima|Distance minimale|Distanza minima|Distância mínima
+Luftlinie zum Ziel.|Straight line to the target.|En línea recta hasta el objetivo.|En ligne droite jusqu'à la cible.|In linea d'aria dal soggetto.|Em linha reta até o alvo.
+Kommt es näher, weicht die Drohne aus.|If it comes closer, the drone backs away.|Si se acerca más, el dron se aparta.|Si elle s'approche davantage, le drone s'écarte.|Se si avvicina di più, il drone si scosta.|Se ele chegar mais perto, o drone se afasta.
+Mindesthöhe|Minimum altitude|Altura mínima|Altitude minimale|Quota minima|Altura mínima
+Über dem Startpunkt.|Above the home point.|Sobre el punto de origen.|Au-dessus du point de départ.|Sopra il punto di partenza.|Acima do ponto de origem.
+Höchsthöhe|Maximum altitude|Altura máxima|Altitude maximale|Quota massima|Altura máxima
+Die 118 m der App und DJIs Grenzen gelten immer zusätzlich.|The 118 m of the app and DJI's limits always apply as well.|Los 118 m de la app y los límites de DJI se aplican siempre además.|Les 118 m de l'app et les limites de DJI s'appliquent toujours en plus.|Valgono sempre anche i 118 m dell'app e i limiti di DJI.|Os 118 m do app e os limites da DJI sempre valem também.
+Rückkehrhöhe ohne Bild|Return altitude without image|Altura de regreso sin imagen|Altitude de retour sans image|Quota di rientro senza immagine|Altura de retorno sem imagem
+Bleibt beim „Weg zurück“ das Livebild weg, steigt die Drohne senkrecht auf diese Höhe über dem Startpunkt und fliegt dort heim.|If the live view is lost during “Way back”, the drone climbs straight up to this altitude above the home point and flies home there.|Si en «Camino de vuelta» se pierde la imagen, el dron sube en vertical a esta altura sobre el punto de origen y vuelve a esa altura.|Si l'image se coupe pendant « Chemin du retour », le drone monte à la verticale à cette altitude au-dessus du point de départ et rentre à cette altitude.|Se durante «Percorso di ritorno» l'immagine si interrompe, il drone sale in verticale a questa quota sopra il punto di partenza e rientra a quella quota.|Se a imagem sumir durante “Caminho de volta”, o drone sobe na vertical até esta altura acima do ponto de origem e volta nela.
+Höher als alle Hindernisse wählen.|Choose it higher than all obstacles.|Elígela más alta que todos los obstáculos.|Choisissez-la plus haute que tous les obstacles.|Sceglila più alta di tutti gli ostacoli.|Escolha acima de todos os obstáculos.
+Entfernung zum Start|Distance from home|Distancia al origen|Distance du départ|Distanza dalla partenza|Distância da origem
+Weiter weg fliegt die Automatik nicht.|Automatic flight never goes farther.|El vuelo automático no va más lejos.|Le vol automatique ne va pas plus loin.|Il volo automatico non va oltre.|O voo automático não vai mais longe.
+Bleib in Sichtweite.|Keep the drone in sight.|Mantén el dron a la vista.|Gardez le drone en vue.|Tieni il drone in vista.|Mantenha o drone à vista.
+Akku-Reserve|Battery reserve|Reserva de batería|Réserve de batterie|Riserva di batteria|Reserva de bateria
+Bleibt nach dem Rückweg übrig.|Left over after the way back.|Queda tras el regreso.|Reste après le retour.|Rimane dopo il rientro.|Sobra após a volta.
+Die Drohne meldet ihre Neigung.|The drone reports the camera tilt.|El dron comunica la inclinación.|Le drone transmet l'inclinaison.|Il drone comunica l'inclinazione.|O drone informa a inclinação.
+Stimmt sie nicht, von Hand eintragen.|If it is wrong, enter it by hand.|Si no es correcta, introdúcela a mano.|Si elle est fausse, saisissez-la à la main.|Se non è corretta, inseriscila a mano.|Se estiver errada, informe-a à mão.
+Von der Drohne|From the drone|Del dron|Du drone|Dal drone|Do drone
+Von Hand|By hand|A mano|À la main|A mano|À mão
+Neigung von Hand|Tilt by hand|Inclinación a mano|Inclinaison à la main|Inclinazione a mano|Inclinação à mão
+0 = waagerecht, 90 = senkrecht nach unten.|0 = level, 90 = straight down.|0 = horizontal, 90 = vertical hacia abajo.|0 = horizontal, 90 = à la verticale vers le bas.|0 = orizzontale, 90 = in verticale verso il basso.|0 = horizontal, 90 = reto para baixo.
+Bildwinkel waagerecht|Horizontal field of view|Ángulo de visión horizontal|Champ de vision horizontal|Campo visivo orizzontale|Campo de visão horizontal
+Des Livebilds.|Of the live view.|De la imagen en directo.|De l'image en direct.|Dell'immagine live.|Da imagem ao vivo.
+Gerechnet aus DJIs 83° Diagonale, nicht nachgemessen.|Calculated from DJI's 83° diagonal, not measured.|Calculado a partir de la diagonal de 83° de DJI, sin medir.|Calculé à partir de la diagonale de 83° de DJI, non mesuré.|Calcolato dalla diagonale di 83° di DJI, non misurato.|Calculado a partir da diagonal de 83° da DJI, não medido.
+Bildverzögerung|Image delay|Retardo de la imagen|Retard de l'image|Ritardo dell'immagine|Atraso da imagem
+So viel später als die Flugdaten kommt das Bild an.|The image arrives this much later than the flight data.|La imagen llega este tiempo después que los datos de vuelo.|L'image arrive avec ce retard sur les données de vol.|L'immagine arriva con questo ritardo sui dati di volo.|A imagem chega com este atraso em relação aos dados de voo.
+Am 29.12.2026 im Flug gemessen: rund 100 ms.|Measured in flight on 29.12.2026: about 100 ms.|Medido en vuelo el 29.12.2026: unos 100 ms.|Mesuré en vol le 29.12.2026 : environ 100 ms.|Misurato in volo il 29.12.2026: circa 100 ms.|Medido em voo em 29.12.2026: cerca de 100 ms.
+Foto, wenn das Ziel gut im Bild ist|Photo when the target is well in frame|Foto cuando el objetivo esté bien encuadrado|Photo quand la cible est bien cadrée|Foto quando il soggetto è ben inquadrato|Foto quando o alvo estiver bem enquadrado
+Video, solange das Ziel verfolgt wird|Video while following the target|Vídeo mientras se sigue el objetivo|Vidéo tant que la cible est suivie|Video finché il soggetto è inseguito|Vídeo enquanto o alvo é seguido
+Fotoabstand|Photo interval|Intervalo de fotos|Intervalle photo|Intervallo foto|Intervalo de fotos
+Für automatische Fotos und den Zeitraffer.|For automatic photos and the time-lapse.|Para las fotos automáticas y el time-lapse.|Pour les photos automatiques et le timelapse.|Per le foto automatiche e il timelapse.|Para as fotos automáticas e o timelapse.
+Strecke|Distance|Distancia|Distance|Distanza|Distância
+Wegfliegen, Spirale, Bumerang: so weit.|Fly away, spiral, boomerang: this far.|Alejarse, espiral, bumerán: esta distancia.|S'éloigner, spirale, boomerang : cette distance.|Allontanarsi, spirale, boomerang: questa distanza.|Afastar-se, espiral, bumerangue: esta distância.
+Rakete: so hoch.|Rocket: this high.|Cohete: esta altura.|Fusée : cette hauteur.|Razzo: questa altezza.|Foguete: esta altura.
+Runden|Laps|Vueltas|Tours|Giri|Voltas
+Kreis und Spirale.|Circle and spiral.|Círculo y espiral.|Cercle et spirale.|Cerchio e spirale.|Círculo e espiral.
+Fotos im Panorama|Photos in the panorama|Fotos en el panorama|Photos du panorama|Foto nel panorama|Fotos no panorama
+Bei 71° Bildwinkel überlappen 10 Fotos etwa zur Hälfte.|With a 71° field of view, 10 photos overlap by about half.|Con 71° de ángulo de visión, 10 fotos se solapan más o menos a la mitad.|Avec un champ de 71°, 10 photos se recouvrent d'environ la moitié.|Con un campo visivo di 71°, 10 foto si sovrappongono di circa metà.|Com campo de visão de 71°, 10 fotos se sobrepõem cerca de metade.
+Richtung|Direction|Dirección|Direction|Direzione|Direção
+Der Blick bleibt, wie er beim Start ist.|The view stays as it is at the start.|La vista se queda como al empezar.|La vue reste comme au départ.|La vista resta com'è all'avvio.|A visão fica como está no início.
+Vorwärts|Forwards|Hacia delante|En avant|In avanti|Para a frente
+Rückwärts|Backwards|Hacia atrás|En arrière|All'indietro|Para trás
+Nach rechts|To the right|A la derecha|Vers la droite|A destra|Para a direita
+Nach links|To the left|A la izquierda|Vers la gauche|A sinistra|Para a esquerda
+Hoch|Up|Hacia arriba|Vers le haut|In alto|Para cima
+Fotoabstand: siehe Kamera.|Photo interval: see Camera.|Intervalo de fotos: véase Cámara.|Intervalle photo : voir Caméra.|Intervallo foto: vedi Fotocamera.|Intervalo de fotos: veja Câmera.
+30 m mit 0,5 m/s und einem Foto alle 10 s ergeben 6 Fotos.|30 m at 0,5 m/s with a photo every 10 s gives 6 photos.|30 m a 0,5 m/s con una foto cada 10 s dan 6 fotos.|30 m à 0,5 m/s avec une photo toutes les 10 s donnent 6 photos.|30 m a 0,5 m/s con una foto ogni 10 s danno 6 foto.|30 m a 0,5 m/s com uma foto a cada 10 s dão 6 fotos.
+Breite der Fläche|Width of the area|Anchura del área|Largeur de la zone|Larghezza dell'area|Largura da área
+Quer zur Blickrichtung, die Drohne startet in der Mitte der Vorderkante.|Across the viewing direction, the drone starts in the middle of the front edge.|Perpendicular a la vista; el dron empieza en el centro del borde delantero.|En travers de la vue, le drone part du milieu du bord avant.|Trasversale alla vista, il drone parte dal centro del bordo anteriore.|Transversal à visão, o drone começa no meio da borda da frente.
+Tiefe der Fläche|Depth of the area|Profundidad del área|Profondeur de la zone|Profondità dell'area|Profundidade da área
+In Blickrichtung.|In the viewing direction.|En la dirección de la vista.|Dans le sens de la vue.|Nella direzione della vista.|Na direção da visão.
+Langsamer findet mehr.|Slower finds more.|Más despacio encuentra más.|Plus lent trouve plus.|Più lento trova di più.|Mais devagar encontra mais.
+Fotos beim Umkreisen|Photos when orbiting|Fotos al orbitar|Photos en orbite|Foto in orbita|Fotos ao orbitar
+// ---- Planer und Karte ----
+Dienst meldet #|Service reports #|El servicio responde #|Le service répond #|Il servizio risponde #|O serviço responde #
+zu groß|too large|demasiado grande|trop volumineux|troppo grande|grande demais
+Kein Internet|No internet|Sin internet|Pas d'internet|Nessuna connessione a internet|Sem internet
+Kartendienst antwortet nicht|Map service not responding|El servicio de mapas no responde|Le service de cartes ne répond pas|Il servizio mappe non risponde|O serviço de mapas não responde
+keine Bilddaten|no image data|sin datos de imagen|pas de données d'image|nessun dato immagine|sem dados de imagem
+Gebäudedienst überlastet|Building service overloaded|Servicio de edificios saturado|Service des bâtiments surchargé|Servizio edifici sovraccarico|Serviço de edifícios sobrecarregado
+Karte|Map|Mapa|Carte|Mappa|Mapa
+Luftbild|Aerial|Foto aérea|Vue aérienne|Foto aerea|Foto aérea
+Speichern|Save|Guardar|Enregistrer|Salva|Salvar
+Zurück§letzter Punkt|Undo|Deshacer|Annuler|Annulla|Desfazer
+Zurück§Startpunkt|Return|Volver|Retour|Rientra|Voltar
+Leeren|Clear|Vaciar|Vider|Svuota|Limpar
+Übernehmen|Apply|Aplicar|Appliquer|Applica|Aplicar
+Noch keine Position von der Drohne|No position from the drone yet|Aún no hay posición del dron|Pas encore de position du drone|Ancora nessuna posizione dal drone|Ainda sem posição do drone
+Vier Schrägbilder je Punkt, eins in jede Himmelsrichtung.|Four oblique photos per point, one in each compass direction.|Cuatro fotos oblicuas por punto, una hacia cada punto cardinal.|Quatre photos obliques par point, une vers chaque point cardinal.|Quattro foto oblique per punto, una verso ogni punto cardinale.|Quatro fotos oblíquas por ponto, uma em cada direção cardeal.
+Ecken antippen, zum Ändern ziehen.|Tap the corners, drag to change them.|Toca las esquinas, arrastra para cambiarlas.|Touchez les coins, faites glisser pour modifier.|Tocca gli angoli, trascina per modificare.|Toque nos cantos, arraste para alterar.
+Ein Bild je Punkt, immer senkrecht nach unten.|One photo per point, always straight down.|Una foto por punto, siempre en vertical hacia abajo.|Une photo par point, toujours à la verticale vers le bas.|Una foto per punto, sempre in verticale verso il basso.|Uma foto por ponto, sempre reto para baixo.
+Orthofoto|Orthophoto|Ortofoto|Orthophoto|Ortofoto|Ortofoto
+Oblique|Oblique|Oblicua|Oblique|Obliqua|Oblíqua
+Nur schräg|Oblique only|Solo oblicuas|Obliques seules|Solo oblique|Só oblíquas
+Dazu senkrecht|+ straight down|+ vertical|+ verticale|+ verticale|+ vertical
+Überlappung längs|Forward overlap|Solape longitudinal|Recouvrement longitudinal|Sovrapposizione longitudinale|Sobreposição longitudinal
+Überlappung quer|Side overlap|Solape lateral|Recouvrement latéral|Sovrapposizione laterale|Sobreposição lateral
+Bahnrichtung|Lane direction|Dirección de las pasadas|Direction des bandes|Direzione delle strisce|Direção das faixas
+automatisch|automatic|automática|automatique|automatica|automática
+Gebäude antippen: Fotos ringsum, Blick zur Fassade.|Tap a building: photos all around, facing the façade.|Toca un edificio: fotos alrededor, mirando a la fachada.|Touchez un bâtiment : photos tout autour, vue sur la façade.|Tocca un edificio: foto tutt'intorno, vista sulla facciata.|Toque em um edifício: fotos em volta, de frente para a fachada.
+Abstand zur Wand|Distance to the wall|Distancia a la pared|Distance au mur|Distanza dal muro|Distância da parede
+Unterste Runde|Lowest lap|Vuelta más baja|Tour le plus bas|Giro più basso|Volta mais baixa
+Fotos je Runde|Photos per lap|Fotos por vuelta|Photos par tour|Foto per giro|Fotos por volta
+Mitte antippen, Radius am Rand ziehen.|Tap the centre, drag the edge for the radius.|Toca el centro, arrastra el borde para el radio.|Touchez le centre, tirez le bord pour le rayon.|Tocca il centro, trascina il bordo per il raggio.|Toque no centro, arraste a borda para o raio.
+0 Fotos = Kreisen ohne Halt.|0 photos = circling without stopping.|0 fotos = círculo sin parar.|0 photo = cercle sans arrêt.|0 foto = cerchio senza soste.|0 fotos = círculo sem parar.
+Fotos|Photos|Fotos|Photos|Foto|Fotos
+Ohne Fotos|No photos|Sin fotos|Sans photos|Senza foto|Sem fotos
+Rechtsherum|Clockwise|Horario|Sens horaire|Senso orario|Horário
+Linksherum|Counterclockwise|Antihorario|Sens antihoraire|Senso antiorario|Anti-horário
+Wegpunkte der Reihe nach antippen, zum Ändern ziehen.|Tap waypoints in order, drag to change them.|Toca los puntos de ruta en orden, arrastra para cambiarlos.|Touchez les points de passage dans l'ordre, faites glisser pour modifier.|Tocca i waypoint in ordine, trascina per modificare.|Toque nos pontos da rota em ordem, arraste para alterar.
+Danach|Afterwards|Después|Ensuite|Dopo|Depois
+Fläche|Area|Área|Zone|Area|Área
+Gebäude|Building|Edificio|Bâtiment|Edificio|Edifício
+Punkte|Points|Puntos|Points|Punti|Pontos
+Eine Runde # min|One lap # min|Una vuelta # min|Un tour # min|Un giro # min|Uma volta # min
+Eine Runde # s|One lap # s|Una vuelta # s|Un tour # s|Un giro # s|Uma volta # s
+Der erste Punkt ist * entfernt, eingestellt sind höchstens *.|The first point is * away, the limit is set to *.|El primer punto está a *, el límite ajustado es *.|Le premier point est à *, la limite réglée est *.|Il primo punto è a *, il limite impostato è *.|O primeiro ponto está a *, o limite definido é *.
+Der erste Punkt ist # km entfernt.|The first point is # km away.|El primer punto está a # km.|Le premier point est à # km.|Il primo punto è a # km.|O primeiro ponto está a # km.
+Der erste Punkt ist # m entfernt.|The first point is # m away.|El primer punto está a # m.|Le premier point est à # m.|Il primo punto è a # m.|O primeiro ponto está a # m.
+Hin und zurück reicht dafür kein voller Akku.|A full battery is not enough for the round trip.|Una batería llena no alcanza para ir y volver.|Une batterie pleine ne suffit pas pour l'aller-retour.|Una batteria carica non basta per andata e ritorno.|Uma bateria cheia não dá para ir e voltar.
+Weiter Anflug, *: braucht mindestens # % Akku.|Long approach, *: needs at least #% battery.|Aproximación larga, *: necesita al menos # % de batería.|Approche longue, * : il faut au moins # % de batterie.|Avvicinamento lungo, *: serve almeno il #% di batteria.|Aproximação longa, *: precisa de pelo menos #% de bateria.
+Nicht übernommen|Not applied|No aplicado|Non appliqué|Non applicato|Não aplicado
+Nichts zum Zurücknehmen|Nothing to undo|Nada que deshacer|Rien à annuler|Niente da annullare|Nada para desfazer
+Näher heranzoomen|Zoom in closer|Acércate más|Zoomez davantage|Ingrandisci di più|Aproxime mais
+Gebäudedaten fehlen noch|Building data still missing|Aún faltan los datos de edificios|Données des bâtiments encore manquantes|Mancano ancora i dati degli edifici|Ainda faltam os dados dos edifícios
+Hier ist kein Gebäude eingetragen.|No building is recorded here.|Aquí no hay ningún edificio registrado.|Aucun bâtiment n'est enregistré ici.|Qui non è registrato nessun edificio.|Nenhum edifício registrado aqui.
+Nimm Kreis oder Fläche.|Use Circle or Area.|Usa Círculo o Área.|Utilisez Cercle ou Zone.|Usa Cerchio o Area.|Use Círculo ou Área.
+Höchstens # Punkte|# points at most|# puntos como máximo|# points au maximum|Al massimo # punti|No máximo # pontos
+nur gespeicherte Karten|saved maps only|solo mapas guardados|cartes enregistrées uniquement|solo mappe salvate|só mapas salvos
+Näher heranzoomen, um Gebäude zu sehen|Zoom in closer to see buildings|Acércate más para ver los edificios|Zoomez davantage pour voir les bâtiments|Ingrandisci per vedere gli edifici|Aproxime para ver os edifícios
+Gebäude werden geladen …|Loading buildings …|Cargando edificios …|Chargement des bâtiments …|Caricamento degli edifici …|Carregando edifícios …
+Speichert noch|Still saving|Aún guardando|Enregistrement en cours|Salvataggio in corso|Ainda salvando
+Ausschnitt zu groß: näher heranzoomen|Area too large: zoom in closer|Zona demasiado grande: acércate más|Zone trop grande : zoomez davantage|Area troppo grande: ingrandisci di più|Área grande demais: aproxime mais
+Speichere den Ausschnitt für unterwegs|Saving this area for offline use|Guardando la zona para usarla sin conexión|Enregistrement de la zone pour l'usage hors ligne|Salvataggio dell'area per l'uso offline|Salvando a área para uso offline
+Gespeichert: dieser Ausschnitt geht jetzt ohne Internet|Saved: this area now works without internet|Guardado: esta zona ya funciona sin internet|Enregistré : cette zone fonctionne maintenant sans internet|Salvato: quest'area ora funziona senza internet|Salvo: esta área agora funciona sem internet
+# von # Teilen fehlen, bitte noch einmal speichern|# of # tiles missing, please save again|Faltan # de # partes, guarda otra vez|# parties sur # manquent, veuillez enregistrer à nouveau|Mancano # parti su #, salva di nuovo|Faltam # de # partes, salve de novo
+Alter Plan nicht lesbar|Old plan not readable|Plan antiguo ilegible|Ancien plan illisible|Vecchio piano illeggibile|Plano antigo ilegível
+# Punkte, höchstens # möglich.|# points, # at most possible.|# puntos, máximo posible #.|# points, # au maximum.|# punti, al massimo #.|# pontos, no máximo #.
+# Fotos, höchstens # möglich.|# photos, # at most possible.|# fotos, máximo posible #.|# photos, # au maximum.|# foto, al massimo #.|# fotos, no máximo #.
+Zwei Punkte liegen fast aufeinander.|Two points are almost on top of each other.|Dos puntos están casi superpuestos.|Deux points sont presque superposés.|Due punti sono quasi sovrapposti.|Dois pontos estão quase sobrepostos.
+Zwei Punkte sind über 1,9 km auseinander.|Two points are more than 1,9 km apart.|Dos puntos están a más de 1,9 km uno del otro.|Deux points sont distants de plus de 1,9 km.|Due punti distano più di 1,9 km.|Dois pontos estão a mais de 1,9 km um do outro.
+Reicht nicht mit einem Akku, etwa # Akkus.|One battery is not enough, about # batteries.|No basta una batería, unas # baterías.|Une batterie ne suffit pas, il en faut environ #.|Una batteria non basta, ne servono circa #.|Uma bateria não basta, são cerca de # baterias.
+Nach dem Wechsel geht es am letzten Punkt weiter.|After the change it continues at the last point.|Tras el cambio continúa en el último punto.|Après le changement, reprise au dernier point.|Dopo il cambio si riprende dall'ultimo punto.|Após a troca, continua do último ponto.
+Tippe die Ecken der Fläche auf die Karte.|Tap the corners of the area on the map.|Toca las esquinas del área en el mapa.|Touchez les coins de la zone sur la carte.|Tocca gli angoli dell'area sulla mappa.|Toque nos cantos da área no mapa.
+Noch # Ecke antippen.|Tap # more corner.|Toca # esquina más.|Encore # coin à toucher.|Tocca ancora # angolo.|Toque em mais # canto.
+Noch # Ecken antippen.|Tap # more corners.|Toca # esquinas más.|Encore # coins à toucher.|Tocca ancora # angoli.|Toque em mais # cantos.
+Die Fläche ist zu klein für diese Höhe.|The area is too small for this altitude.|El área es demasiado pequeña para esta altura.|La zone est trop petite pour cette altitude.|L'area è troppo piccola per questa quota.|A área é pequena demais para esta altura.
+Fläche verkleinern oder Überlappung senken.|Make the area smaller or reduce the overlap.|Reduce el área o el solape.|Réduisez la zone ou le recouvrement.|Riduci l'area o la sovrapposizione.|Reduza a área ou a sobreposição.
+Ab # m Höhe passt es.|It fits from # m altitude.|A partir de # m de altura cabe.|À partir de # m d'altitude, cela passe.|Da # m di quota va bene.|A partir de # m de altura cabe.
+Kamera senkrecht nach unten (90°)|Camera straight down (90°)|Cámara en vertical hacia abajo (90°)|Caméra à la verticale vers le bas (90°)|Fotocamera in verticale verso il basso (90°)|Câmera reta para baixo (90°)
+# cm je Bildpunkt|# cm per pixel|# cm por píxel|# cm par pixel|# cm per pixel|# cm por pixel
+Je Punkt 4 Fotos nach Nord, Ost, Süd, West, *, dazu 1 senkrecht|4 photos per point facing north, east, south, west, *, plus 1 straight down|4 fotos por punto hacia el norte, este, sur y oeste, *, más 1 en vertical|4 photos par point vers le nord, l'est, le sud et l'ouest, *, plus 1 à la verticale|4 foto per punto verso nord, est, sud e ovest, *, più 1 in verticale|4 fotos por ponto para norte, leste, sul e oeste, *, mais 1 na vertical
+Je Punkt 4 Fotos nach Nord, Ost, Süd, West, *|4 photos per point facing north, east, south, west, *|4 fotos por punto hacia el norte, este, sur y oeste, *|4 photos par point vers le nord, l'est, le sud et l'ouest, *|4 foto per punto verso nord, est, sud e ovest, *|4 fotos por ponto para norte, leste, sul e oeste, *
+Vor allem Horizont und Himmel im Bild|Mostly horizon and sky in the image|Sobre todo horizonte y cielo en la imagen|Surtout l'horizon et le ciel dans l'image|Soprattutto orizzonte e cielo nell'immagine|Principalmente horizonte e céu na imagem
+# cm je Bildpunkt in der Bildmitte|# cm per pixel in the image centre|# cm por píxel en el centro de la imagen|# cm par pixel au centre de l'image|# cm per pixel al centro dell'immagine|# cm por pixel no centro da imagem
+oben Himmel im Bild|sky at the top of the image|cielo en la parte superior|ciel en haut de l'image|cielo nella parte alta|céu na parte de cima
+Tippe ein Gebäude an.|Tap a building.|Toca un edificio.|Touchez un bâtiment.|Tocca un edificio.|Toque em um edifício.
+Der Umriss ist unbrauchbar.|The outline is unusable.|El contorno no es utilizable.|Le contour est inutilisable.|Il contorno è inutilizzabile.|O contorno não serve.
+Weniger Runden oder weniger Fotos wählen.|Choose fewer laps or fewer photos.|Elige menos vueltas o menos fotos.|Choisissez moins de tours ou moins de photos.|Scegli meno giri o meno foto.|Escolha menos voltas ou menos fotos.
+Kamera etwa #° nach unten (unterste Runde #°)|Camera about #° down (lowest lap #°)|Cámara unos #° hacia abajo (vuelta más baja #°)|Caméra à environ #° vers le bas (tour le plus bas #°)|Fotocamera circa #° verso il basso (giro più basso #°)|Câmera cerca de #° para baixo (volta mais baixa #°)
+Kamera etwa #° nach unten|Camera about #° down|Cámara unos #° hacia abajo|Caméra à environ #° vers le bas|Fotocamera circa #° verso il basso|Câmera cerca de #° para baixo
+Gebäude laut Karte etwa # m hoch|Building about # m high according to the map|Edificio de unos # m según el mapa|Bâtiment d'environ # m de haut d'après la carte|Edificio alto circa # m secondo la mappa|Edifício com cerca de # m segundo o mapa
+Gebäudehöhe unbekannt|Building height unknown|Altura del edificio desconocida|Hauteur du bâtiment inconnue|Altezza dell'edificio sconosciuta|Altura do edifício desconhecida
+# Fotos je Runde|# photos per lap|# fotos por vuelta|# photos par tour|# foto per giro|# fotos por volta
+Die Anfangshöhe ist nicht sicher über dem Dach: der Weg zum ersten Punkt muss frei sein.|The starting altitude is not safely above the roof: the path to the first point must be clear.|La altura inicial no supera con seguridad el tejado: el camino al primer punto debe estar libre.|L'altitude de départ ne dépasse pas le toit avec certitude : le chemin vers le premier point doit être libre.|La quota iniziale non è sicuramente sopra il tetto: il percorso fino al primo punto deve essere libero.|A altura inicial não garante passar acima do telhado: o caminho até o primeiro ponto precisa estar livre.
+Der Rückweg am Ende führt geradeaus, eventuell über das Gebäude.|The way back at the end goes straight, possibly over the building.|El regreso final es en línea recta, quizá por encima del edificio.|Le retour final se fait en ligne droite, éventuellement au-dessus du bâtiment.|Il rientro finale è in linea retta, forse sopra l'edificio.|A volta no final é em linha reta, talvez por cima do edifício.
+Tippe die Mitte des Kreises an.|Tap the centre of the circle.|Toca el centro del círculo.|Touchez le centre du cercle.|Tocca il centro del cerchio.|Toque no centro do círculo.
+Für diesen Radius zu langsam: mindestens # m/s|Too slow for this radius: at least # m/s|Demasiado lento para este radio: al menos # m/s|Trop lent pour ce rayon : # m/s au minimum|Troppo lento per questo raggio: almeno # m/s|Lento demais para este raio: pelo menos # m/s
+Für diesen Radius zu schnell.|Too fast for this radius.|Demasiado rápido para este radio.|Trop rapide pour ce rayon.|Troppo veloce per questo raggio.|Rápido demais para este raio.
+Fliegt im Kreis, bis du STOPP drückst.|Flies in a circle until you press STOP.|Vuela en círculo hasta que pulses STOP.|Vole en cercle jusqu'à ce que vous appuyiez sur STOP.|Vola in cerchio finché non premi STOP.|Voa em círculo até você apertar STOP.
+Filmen oder Fotos selbst auslösen.|Film or take photos yourself.|Graba o haz las fotos manualmente.|Filmez ou déclenchez les photos vous-même.|Filma o scatta le foto manualmente.|Filme ou tire as fotos manualmente.
+Hält an jedem Punkt für ein Foto zur Mitte|Stops at every point for a photo towards the centre|Se detiene en cada punto para una foto hacia el centro|S'arrête à chaque point pour une photo vers le centre|Si ferma in ogni punto per una foto verso il centro|Para em cada ponto para uma foto em direção ao centro
+Tippe die Wegpunkte der Reihe nach an.|Tap the waypoints in order.|Toca los puntos de ruta en orden.|Touchez les points de passage dans l'ordre.|Tocca i waypoint in ordine.|Toque nos pontos da rota em ordem.
+Noch ein Punkt fehlt.|One more point is needed.|Falta un punto.|Il manque encore un point.|Manca ancora un punto.|Falta mais um ponto.
+Ein Foto an jedem Punkt, Blick in Flugrichtung|A photo at every point, looking in the flight direction|Una foto en cada punto, mirando en la dirección de vuelo|Une photo à chaque point, vue dans le sens du vol|Una foto in ogni punto, vista nella direzione di volo|Uma foto em cada ponto, olhando na direção do voo
+Ohne Fotos, Blick in Flugrichtung|No photos, looking in the flight direction|Sin fotos, mirando en la dirección de vuelo|Sans photos, vue dans le sens du vol|Senza foto, vista nella direzione di volo|Sem fotos, olhando na direção do voo
+Der Weg kommt einem anderen Gebäude zu nahe.|The route comes too close to another building.|La ruta pasa demasiado cerca de otro edificio.|Le trajet passe trop près d'un autre bâtiment.|Il percorso passa troppo vicino a un altro edificio.|A rota passa perto demais de outro edifício.
+Der Weg kommt # anderen Gebäuden zu nahe.|The route comes too close to # other buildings.|La ruta pasa demasiado cerca de otros # edificios.|Le trajet passe trop près de # autres bâtiments.|Il percorso passa troppo vicino ad altri # edifici.|A rota passa perto demais de outros # edifícios.

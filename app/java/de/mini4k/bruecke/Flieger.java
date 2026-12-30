@@ -27,7 +27,8 @@ final class Flieger {
     static final class Lage { long t,osd; /** ungerechnet, Stand osd */ double rx,ry,rh; double dt,x,y,h,kurs,vo,vn,vh,hx,hy; int akku; boolean heim; double la0,lo0; }
     static final class Grenzen { double tempo=5, beschl=ANFAHR, bremse=2.5, gier=45, hMin=2, hMax=60, weit=200; }
 
-    static final int MAX=999, AKKU_START=35, AKKU_MIN=30, SATS_MIN=7, JOYSTICK=17;
+    static final int MAX=999, AKKU_START=8, SATS_MIN=7, JOYSTICK=17;
+    /** Akku-Stopp fuer den AUTOMATISCHEN Flug (Mission/Verfolgung), vom Nutzer einstellbar 5..50 %, Standard 30. Handflug begrenzt die App nicht. */ static volatile int AKKU_MIN=30;
     static final double V_MAX=10, V_PROBE=2, STEIGEN=2, SINKEN=1.5, GIER=30, HOCH_MAX=118, BREMS=1.2, ANFAHR=1.5, K=0.6, KG=1.2, ABWEG=15;
     /** Ab dieser Entfernung (m) geht es zuegig zum ersten Punkt und heim, sonst reicht der Akku nicht. */ static final double WEIT=300, REISE=8;
     /** Kamera: erlaubte Abweichung beim Foto (Grad), Vorlauf vor der Ankunft (s), laengstes Warten am Punkt (ms). */ static final double KAM_GENAU=1, KAM_VOR=1.5; static final long KAM_WARTE=15000;
