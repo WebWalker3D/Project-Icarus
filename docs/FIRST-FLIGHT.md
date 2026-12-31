@@ -2,9 +2,8 @@
 
 Take the automatic features into the air **one step at a time**. Only start a step once the
 previous one ran without surprises. On anything unexpected: **STOP**, then fly on with the
-sticks. As of 30 Dec 2026 the pilot reports the automatic functions of the builds up to 5.1/5.2
-(missions, follow modes with camera tracking, short-video moves) as flown and working.
-Everything added in 5.3 and 5.4 is simulation-tested only: use this checklist for those,
+sticks. I have flown and tested all functions of 5.1 and 5.2 (30 Dec 2026, Galaxy Tab A7).
+Everything added in 5.3 and 5.4 is simulation-tested only: I use this checklist for those,
 and for any first flight on a new device or after a larger update.
 
 ## Before every flight, and after every battery swap: the release

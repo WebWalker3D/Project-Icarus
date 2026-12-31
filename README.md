@@ -54,21 +54,20 @@ your own aircraft, at your own risk.
 
 ## Status (be honest about what has actually flown)
 
-**Flown for real (pilot's report, 30 Dec 2026, Galaxy Tab A7, app builds up to 5.1/5.2):**
-manual virtual sticks and the automatic functions that existed at that point: photo
-missions, the follow modes with the camera tracking the subject, and the short-video
-moves. The pilot reports all of them as tested and working. From the flight logs only the
-person-follow flights of that day have been analysed in detail so far.
+**Stable: v5.2.** I have flown and tested all functions of 5.1 and 5.2 on my Galaxy Tab A7
+(30 Dec 2026): manual virtual sticks, photo missions, the follow modes with the camera
+tracking the subject, the short-video moves, the phone layout, the language pack and the
+adjustable battery stop.
 
-**Not flown, and not even started on a device:** everything new in 5.3 and 5.4 (listed
-below). It is built and passes the offline simulation and the checks on the PC, nothing
-more. `docs/FIRST-FLIGHT.md` is the procedure for taking new functions into the air step
-by step.
+**Pre-releases, not flown:** everything new in 5.3 and 5.4 (listed below). I have not
+started these builds on a device yet; they pass the offline simulation and the checks on
+the PC, nothing more. `docs/FIRST-FLIGHT.md` is the procedure I use for taking new
+functions into the air step by step.
 
 **Known weak spots:** animals are detected poorly; two similar-looking people can be
 swapped for a few seconds (the app pauses and asks instead of silently switching); in
 "follow" close to the minimum distance the aircraft swings between approaching and backing
-off every few seconds (seen in a flight log, not fixed yet); after switching back from
+off every few seconds (I saw it in a flight log, not fixed yet); after switching back from
 DJI Fly the live view stays black on some phones (see below); there is no obstacle
 avoidance.
 
@@ -182,7 +181,7 @@ home point (each needs an own capture of the command first), a re-identification
 a detector retrained on aerial images, gestures, and RTMP streaming (the aircraft's stream
 has no key frames, so the device would have to re-encode).
 
-### New since 5.0 (5.2 and 5.3)
+### New since 5.0 (5.1 and 5.2 stable, 5.3 pre-release)
 
 - **Video in waypoint missions (5.3)**: in the planner's "Points" mode choose Photos / Video /
   None. With Video the app switches the camera to video when the mission starts, begins
@@ -203,13 +202,12 @@ has no key frames, so the device would have to re-encode).
   margin in wind or far out — your call, your risk.
 - **Tracking**: "the target suddenly looks different" now only asks you to re-tap when
   another object of the same kind was actually close by; a lone subject whose appearance
-  drifts (light, pose, viewing angle) is simply re-learned. Regression-tested in the
-  simulation, the real-world effect is not yet confirmed in flight.
+  drifts (light, pose, viewing angle) is simply re-learned.
 - **Live view after switching back from DJI Fly — works on some devices only**: after DJI
   Fly the aircraft streamed H.265 with gradual refresh and no key frame at all in the session
-  we logged, so a decoder has nothing clean to start from. The app now requests a key frame
+  I logged, so a decoder has nothing clean to start from. The app now requests a key frame
   (`02/b3`) and starts decoding at the next parameter sets. With that the picture came back
-  on a Galaxy Tab A7 (pilot's observation, no log of it yet). On a Redmi Note 11S it stays
+  on my Galaxy Tab A7 (seen on the screen, no log of it yet). On my Redmi Note 11S it stays
   black: its MediaTek HEVC decoder delivered no picture at all (logged). A fix for such
   devices is open. Since 5.3 the app switches to Android's software HEVC decoder when the
   hardware decoder delivers nothing — an untested attempt. The source still carries
@@ -295,7 +293,7 @@ fetch-deps.sh  downloads ONNX Runtime (MIT)
 
 A note on language: this documentation is in English; the app's interface is written in
 German and translated at display time (six languages, see above); the inline code comments
-are in German (the author's language). The protocol itself is
+are in German (my language). The protocol itself is
 documented in English in `docs/`.
 
 ## License and credits
