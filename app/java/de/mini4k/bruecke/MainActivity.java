@@ -461,12 +461,17 @@ public class MainActivity extends Activity {
     void missionLos(){
         if(!scharf||joyStrom||!motoren||flieger.fliegt||sicht.auto()!=null){ sys("Nicht gestartet: Zustand hat sich geändert"); return; }
         final Flieger.Auftrag a; try{ a=auftrag(missionJson); }catch(Exception e){ sys("Mission-Fehler: "+e.getMessage()); return; } String nein=abweisung(); if(nein==null) nein=freigabe.passt(uhr(),a,Flieger.ab(flieger.erreicht,missionZahl())); if(nein==null) nein=zaunPasst(a,a.kreis!=null?0:Flieger.ab(flieger.erreicht,missionZahl())); if(nein!=null){ sys(nein); return; }
-        notfall.ende(); serie=false; final int h=halt, n=flieger.nummer(); sys("Übernehme die Steuerung …"); filmPlan=0;
+        notfall.ende(); serie=false; final int h=halt, n=flieger.nummer(); sys("Übernehme die Steuerung …"); missionVideo.reset();
         final boolean video=!a.foto&&missionJson.optBoolean("video")&&!filmt;
         new Thread(()->{ try {
             if(a.foto){ sende(APP,CAM,0x40,0x02,0xe1,new byte[]{KCODE[0]},"Modus Foto"); Thread.sleep(400); }
             else if(video){ sende(APP,CAM,0x40,0x02,0xe1,new byte[]{KCODE[1]},"Modus Video"); ui.post(()->{ kameraModus=1; kamModusMs=uhr(); zeige(); }); Thread.sleep(450); }
-            if(holeSteuerung(h)&&scharf&&!joyStrom&&h==halt&&vorn&&flieger.los(n,a)){ ui.post(()->{ if(reiter==3) blattZu(); }); if(video){ filmVon=flieger.erreicht; filmBisEnde=a.kreis!=null; if(a.kreis!=null||a.wp.length-Flieger.ab(filmVon,a.wp.length)<2) filmStart(); else filmPlan=1; }      // nur noch ein Punkt offen: gleich aufnehmen
+            if(holeSteuerung(h)&&scharf&&!joyStrom&&h==halt&&vorn&&flieger.los(n,a)){ ui.post(()->{ if(reiter==3) blattZu(); }); if (video) {
+                    int reached = flieger.erreicht;
+                    boolean circle = a.kreis != null;
+                    boolean immediate = circle || a.wp.length - Flieger.ab(reached, a.wp.length) < 2;
+                    videoAction(missionVideo.begin(reached, circle, immediate, filmt, uhr()));
+                }
                 sys(!video?"Mission läuft. Abbruch: STOPP":a.kreis!=null?"Mission läuft. Abbruch: STOPP":"Mission läuft. Video ab dem ersten Punkt. Abbruch: STOPP"); Protokoll.i(TAG,"FLIEGER los, "+a.wp.length+" Punkte ab "+flieger.erreicht+", Tempo "+a.tempo+", Knueppelmeldung "+knueppelDa()); }
             else gibZurueck(h);
         } catch(Exception e){ sys("Mission-Fehler: "+e.getMessage()); } },"mission-los").start();
@@ -510,17 +515,33 @@ public class MainActivity extends Activity {
 
     /** Fuer das IFrame-Anfordern: Stand der Videobytes und wann zuletzt ein IDR angefordert wurde. */
     private volatile long videoBytesAlt = 0, iframeMs = 0;
-    /** Video in der Punkte-Mission (seit 5.3): 0 = keins, 1 = wartet auf den ersten Punkt, 2 = Aufnahme von der App gestartet. filmVon = Stand von flieger.erreicht beim Losfliegen. */
-    private volatile int filmPlan = 0, filmVon = 0; private volatile long filmSeit = 0; private volatile boolean filmGewarnt = false, filmLief = false, filmBisEnde = false;
-    private void filmStart(){ filmPlan=2; filmSeit=uhr(); filmLief=filmGewarnt=false; if(!filmt) sende(APP,CAM,0x40,0x02,0x02,new byte[]{1},"MISSION REC"); sys("Video läuft"); }
-    private void filmStopp(){ if(filmt||uhr()-filmSeit<4000){ sende(APP,CAM,0x40,0x02,0x02,new byte[]{0},"MISSION STOP"); sys("Video beendet"); } }
-    /** Im Sendetakt: Aufnahme am ersten Punkt starten, am letzten oder beim Ende der Mission beenden. Eine Aufnahme, die der Pilot selbst gestartet hat, fasst die App nie an. */
-    private void filmTakt(){ int z=filmPlan; if(z==0) return;
-        if(!flieger.fliegt){ filmPlan=0; if(z==2) filmStopp(); return; }
-        if(z==1){ if(flieger.erreicht!=filmVon) filmStart(); return; }
-        if(filmt) filmLief=true;
-        if(!filmBisEnde&&flieger.erreicht>=missionZahl()){ filmPlan=0; filmStopp(); }
-        else if(!filmLief&&!filmGewarnt&&uhr()-filmSeit>4000){ filmGewarnt=true; sys("Video startet nicht: bitte von Hand auslösen"); } }
+    private final MissionVideo missionVideo = new MissionVideo();
+
+    private void videoAction(MissionVideo.Action action) {
+        switch (action) {
+            case START:
+                sende(APP, CAM, 0x40, 0x02, 0x02, new byte[]{1}, "MISSION REC");
+                sys("Video läuft");
+                break;
+            case STOP:
+                sende(APP, CAM, 0x40, 0x02, 0x02, new byte[]{0}, "MISSION STOP");
+                sys("Video beendet");
+                break;
+            case WARN:
+                sys("Video startet nicht: bitte von Hand auslösen");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void filmTakt() {
+        if (missionVideo.active()) {
+            videoAction(missionVideo.tick(flieger.fliegt, flieger.erreicht,
+                    missionZahl(), filmt, uhr()));
+        }
+    }
+
     private volatile boolean senderAn = true;
     /** 20 Hz im festen Raster: Rechenzeit und verspaetetes Aufwachen verschieben den naechsten Schlag nicht. */
     void starteSender() {
