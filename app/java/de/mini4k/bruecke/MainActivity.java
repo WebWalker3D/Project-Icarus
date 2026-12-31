@@ -205,6 +205,7 @@ public class MainActivity extends Activity {
     private volatile int verbindung = 0;
     synchronized void schliesse(int g) { if (g == verbindung) schliesse(); }
     synchronized void schliesse() {
+        stopObserver();
         verbindung++; schalterLage=-1;
         ladesperre.setze(false); flieger.ende(); linkAuf = false; joyStrom = false; scharf = false; zeige();
         try { stopService(new Intent(this, Dienst.class)); } catch (Exception e) {}
@@ -555,7 +556,7 @@ public class MainActivity extends Activity {
     void leser(int g, FileInputStream strom4) {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
         Duml.Strom strom = new Duml.Strom();
-        strom.video = (b,o,n) -> { bildMs=uhr(); for (BildTeiler.Bild x : teiler.rein(b,o,n)) { livebild.bild(x); live.bild(x, System.nanoTime()/1000); } };
+        strom.video = (b,o,n) -> { bildMs=uhr(); for (BildTeiler.Bild x : teiler.rein(b,o,n)) { livebild.bild(x); live.bild(x, System.nanoTime()/1000); observeFrame(g, x); } };
         strom.sonst = (b,o,n) -> Rekorder.teil('X',b,o,n);
         byte[] buf = new byte[16384];
         try {
@@ -857,6 +858,7 @@ public class MainActivity extends Activity {
         if(n==1) kameraBlatt();
         if(n==2){ titel("Verbindung"); wert("Steuerung",()->frisch(funkAufMs)?funkAuf+" %":"–"); wert("Bild",()->frisch(funkAbMs)?funkAb+" %":"–"); wert("Bildrate§Funk",()->frisch(rateMs)?String.format(L,"%.1f Mbit/s",rate):"–"); wert("Kanal",()->frisch(kanalMs)?""+kanal:"–"); wert("Region",()->land==null?"–":land+norm(land));
             titel("Strom vom Controller"); schalter("Laden verweigern",nichtLaden,an -> { nichtLaden=an; getSharedPreferences("app",0).edit().putBoolean("nichtLaden",an).apply(); ladesperre.setze(an&&linkAuf); }); wert("Laden",()->!nichtLaden?"erlaubt":!linkAuf?"Controller nicht verbunden":ladesperre.stand); hinweis("Schont den Akku des Controllers. Braucht Root. Unter "+Ladesperre.AKKU_AUF+" % Akku lädt das Gerät trotzdem.");
+            observerPanel();
             titel("Übertragung ins WLAN"); hinweis("Zeigt das Livebild in VLC auf anderen Geräten im Heimnetz."); aktion(live.an()?"Übertragung stoppen":"Übertragung starten",live.an()?ROT:BLAU,v -> { liveToggle(); blattAuf(2); }); wert("Zuschauer",()->live.an()?""+live.zuschauer():"–"); }
         if(n==3){ titel("Mission"); wert("Geplant",()->missionInfo==null?"nein":"ja"); wert("Fortschritt",()->!stueckweise()?(flieger.fliegt?flieger.runden+" Runden":"–"):flieger.erreicht==0?missionZahl()+" Punkte":flieger.erreicht+" von "+missionZahl()); TextView mi=hinweis(""); blattWerte.add(()->{ String x=missionInfo==null?"Noch keine Mission.":missionInfo; Sprache.setze(mi,x); });
             aktion("1   Auf der Karte planen",FELD,v -> planerAuf()); aktion(flieger.erreicht>0?"2   Mission fortsetzen":"2   Mission fliegen",BLAU,v -> missionStart()); if(flieger.erreicht>0&&!flieger.fliegt){ hinweis("Weiter geht es ab Punkt "+(Flieger.ab(flieger.erreicht,missionZahl())+1)+"."); aktion("Von vorn beginnen",FELD,v -> { if(flieger.fliegt) return; flieger.ende(); flieger.erreicht=0; merkeMission(); blattAuf(3); }); } else hinweis("Die App fliegt die Drohne selbst. Controller und dieses Gerät müssen verbunden bleiben, die App im Vordergrund. Abbrechen mit STOPP"+(knueppelDa()?" oder einem Knüppel am Controller.":".")); aktion("Datei aus Downloads laden",0,v -> ladeMission()); }
@@ -985,6 +987,67 @@ public class MainActivity extends Activity {
     private Object waerme; volatile boolean heiss=false;
     private void waermeAn(){ if(android.os.Build.VERSION.SDK_INT<29) return; android.os.PowerManager.OnThermalStatusChangedListener l=s->{ boolean h=s>=android.os.PowerManager.THERMAL_STATUS_SEVERE; Protokoll.i(TAG,"WAERME Stufe "+s); if(h&&!heiss) sys("Gerät ist heiß: Erkennung rechnet weniger"); heiss=h; }; waerme=l; getSystemService(android.os.PowerManager.class).addThermalStatusListener(l); }
     private void waermeAus(){ if(waerme!=null) getSystemService(android.os.PowerManager.class).removeThermalStatusListener((android.os.PowerManager.OnThermalStatusChangedListener)waerme); }
+
+    private volatile ObservationBridge observer;
+    private volatile long observerStart;
+    private boolean openingObserver;
+
+    private void observeFrame(int generation, BildTeiler.Bild frame) {
+        ObservationBridge target = observer;
+        if (target == null || !target.connected() || generation != verbindung) return;
+        long since = observerStart;
+        target.offer(frame, new Observation(uhr(), osdMs > since ? osdMs : 0,
+                lat, lon, hoehe, kurs, nick, roll, vNord, vOst, vRunter, sats,
+                akku, akkuMs > since ? akkuMs : 0, gimbal, gimbalMs > since ? gimbalMs : 0));
+    }
+
+    private synchronized void stopObserver() {
+        ObservationBridge old = observer;
+        observer = null;
+        if (old != null) new Thread(old::close, "icarus-close").start();
+    }
+
+    private void observerPanel() {
+        titel("Kairo · Project Icarus");
+        ObservationBridge current = observer;
+        if (current == null) {
+            hinweis("Read-only video, GPS and telemetry over loopback. Requires a trusted tunnel.");
+            aktion("Start Kairo feed", BLAU, v -> openObserver());
+        } else {
+            hinweis("Session key (private)").setTextIsSelectable(false);
+            TextView key = hinweis(current.token());
+            key.setTextIsSelectable(true);
+            wert("Kairo", () -> current.connected() ? "Connected" : "Waiting");
+            wert("Dropped frames", () -> Long.toString(current.dropped()));
+            aktion("Stop Kairo feed", ROT, v -> { stopObserver(); blattAuf(2); });
+        }
+    }
+
+    private void openObserver() {
+        if (!linkAuf) { sys("Connect the controller first"); return; }
+        if (openingObserver || observer != null) return;
+        openingObserver = true;
+        int generation = verbindung;
+        new Thread(() -> {
+            try {
+                ObservationBridge next = new ObservationBridge(ObservationBridge.PORT);
+                synchronized (MainActivity.this) {
+                    if (generation != verbindung || !linkAuf) next.close();
+                    else {
+                        observerStart = uhr();
+                        observer = next;
+                    }
+                }
+            } catch (java.io.IOException | RuntimeException error) {
+                ui.post(() -> sys("Kairo feed unavailable: " + error.getMessage()));
+            } finally {
+                ui.post(() -> {
+                    openingObserver = false;
+                    if (!isDestroyed() && reiter == 2) blattAuf(2);
+                });
+            }
+        }, "icarus-open").start();
+    }
 
     void liveToggle(){
         if(live.an()){ live.stopp(); zeige(); sys("Übertragung aus"); return; }
