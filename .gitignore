@@ -8,3 +8,11 @@ app/debug.keystore
 # python
 __pycache__/
 *.pyc
+
+# Private observations and local build state
+*.icarus
+.icarus/
+.gradle/
+local.properties
+.idea/
+app/gradle-out/

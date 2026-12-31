@@ -205,6 +205,7 @@ public class MainActivity extends Activity {
     private volatile int verbindung = 0;
     synchronized void schliesse(int g) { if (g == verbindung) schliesse(); }
     synchronized void schliesse() {
+        stopObserver();
         verbindung++; schalterLage=-1;
         ladesperre.setze(false); flieger.ende(); linkAuf = false; joyStrom = false; scharf = false; zeige();
         try { stopService(new Intent(this, Dienst.class)); } catch (Exception e) {}
@@ -460,12 +461,17 @@ public class MainActivity extends Activity {
     void missionLos(){
         if(!scharf||joyStrom||!motoren||flieger.fliegt||sicht.auto()!=null){ sys("Nicht gestartet: Zustand hat sich geändert"); return; }
         final Flieger.Auftrag a; try{ a=auftrag(missionJson); }catch(Exception e){ sys("Mission-Fehler: "+e.getMessage()); return; } String nein=abweisung(); if(nein==null) nein=freigabe.passt(uhr(),a,Flieger.ab(flieger.erreicht,missionZahl())); if(nein==null) nein=zaunPasst(a,a.kreis!=null?0:Flieger.ab(flieger.erreicht,missionZahl())); if(nein!=null){ sys(nein); return; }
-        notfall.ende(); serie=false; final int h=halt, n=flieger.nummer(); sys("Übernehme die Steuerung …"); filmPlan=0;
+        notfall.ende(); serie=false; final int h=halt, n=flieger.nummer(); sys("Übernehme die Steuerung …"); missionVideo.reset();
         final boolean video=!a.foto&&missionJson.optBoolean("video")&&!filmt;
         new Thread(()->{ try {
             if(a.foto){ sende(APP,CAM,0x40,0x02,0xe1,new byte[]{KCODE[0]},"Modus Foto"); Thread.sleep(400); }
             else if(video){ sende(APP,CAM,0x40,0x02,0xe1,new byte[]{KCODE[1]},"Modus Video"); ui.post(()->{ kameraModus=1; kamModusMs=uhr(); zeige(); }); Thread.sleep(450); }
-            if(holeSteuerung(h)&&scharf&&!joyStrom&&h==halt&&vorn&&flieger.los(n,a)){ ui.post(()->{ if(reiter==3) blattZu(); }); if(video){ filmVon=flieger.erreicht; filmBisEnde=a.kreis!=null; if(a.kreis!=null||a.wp.length-Flieger.ab(filmVon,a.wp.length)<2) filmStart(); else filmPlan=1; }      // nur noch ein Punkt offen: gleich aufnehmen
+            if(holeSteuerung(h)&&scharf&&!joyStrom&&h==halt&&vorn&&flieger.los(n,a)){ ui.post(()->{ if(reiter==3) blattZu(); }); if (video) {
+                    int reached = flieger.erreicht;
+                    boolean circle = a.kreis != null;
+                    boolean immediate = circle || a.wp.length - Flieger.ab(reached, a.wp.length) < 2;
+                    videoAction(missionVideo.begin(reached, circle, immediate, filmt, uhr()));
+                }
                 sys(!video?"Mission läuft. Abbruch: STOPP":a.kreis!=null?"Mission läuft. Abbruch: STOPP":"Mission läuft. Video ab dem ersten Punkt. Abbruch: STOPP"); Protokoll.i(TAG,"FLIEGER los, "+a.wp.length+" Punkte ab "+flieger.erreicht+", Tempo "+a.tempo+", Knueppelmeldung "+knueppelDa()); }
             else gibZurueck(h);
         } catch(Exception e){ sys("Mission-Fehler: "+e.getMessage()); } },"mission-los").start();
@@ -509,17 +515,33 @@ public class MainActivity extends Activity {
 
     /** Fuer das IFrame-Anfordern: Stand der Videobytes und wann zuletzt ein IDR angefordert wurde. */
     private volatile long videoBytesAlt = 0, iframeMs = 0;
-    /** Video in der Punkte-Mission (seit 5.3): 0 = keins, 1 = wartet auf den ersten Punkt, 2 = Aufnahme von der App gestartet. filmVon = Stand von flieger.erreicht beim Losfliegen. */
-    private volatile int filmPlan = 0, filmVon = 0; private volatile long filmSeit = 0; private volatile boolean filmGewarnt = false, filmLief = false, filmBisEnde = false;
-    private void filmStart(){ filmPlan=2; filmSeit=uhr(); filmLief=filmGewarnt=false; if(!filmt) sende(APP,CAM,0x40,0x02,0x02,new byte[]{1},"MISSION REC"); sys("Video läuft"); }
-    private void filmStopp(){ if(filmt||uhr()-filmSeit<4000){ sende(APP,CAM,0x40,0x02,0x02,new byte[]{0},"MISSION STOP"); sys("Video beendet"); } }
-    /** Im Sendetakt: Aufnahme am ersten Punkt starten, am letzten oder beim Ende der Mission beenden. Eine Aufnahme, die der Pilot selbst gestartet hat, fasst die App nie an. */
-    private void filmTakt(){ int z=filmPlan; if(z==0) return;
-        if(!flieger.fliegt){ filmPlan=0; if(z==2) filmStopp(); return; }
-        if(z==1){ if(flieger.erreicht!=filmVon) filmStart(); return; }
-        if(filmt) filmLief=true;
-        if(!filmBisEnde&&flieger.erreicht>=missionZahl()){ filmPlan=0; filmStopp(); }
-        else if(!filmLief&&!filmGewarnt&&uhr()-filmSeit>4000){ filmGewarnt=true; sys("Video startet nicht: bitte von Hand auslösen"); } }
+    private final MissionVideo missionVideo = new MissionVideo();
+
+    private void videoAction(MissionVideo.Action action) {
+        switch (action) {
+            case START:
+                sende(APP, CAM, 0x40, 0x02, 0x02, new byte[]{1}, "MISSION REC");
+                sys("Video läuft");
+                break;
+            case STOP:
+                sende(APP, CAM, 0x40, 0x02, 0x02, new byte[]{0}, "MISSION STOP");
+                sys("Video beendet");
+                break;
+            case WARN:
+                sys("Video startet nicht: bitte von Hand auslösen");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void filmTakt() {
+        if (missionVideo.active()) {
+            videoAction(missionVideo.tick(flieger.fliegt, flieger.erreicht,
+                    missionZahl(), filmt, uhr()));
+        }
+    }
+
     private volatile boolean senderAn = true;
     /** 20 Hz im festen Raster: Rechenzeit und verspaetetes Aufwachen verschieben den naechsten Schlag nicht. */
     void starteSender() {
@@ -555,7 +577,7 @@ public class MainActivity extends Activity {
     void leser(int g, FileInputStream strom4) {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
         Duml.Strom strom = new Duml.Strom();
-        strom.video = (b,o,n) -> { bildMs=uhr(); for (BildTeiler.Bild x : teiler.rein(b,o,n)) { livebild.bild(x); live.bild(x, System.nanoTime()/1000); } };
+        strom.video = (b,o,n) -> { bildMs=uhr(); for (BildTeiler.Bild x : teiler.rein(b,o,n)) { livebild.bild(x); live.bild(x, System.nanoTime()/1000); observeFrame(g, x); } };
         strom.sonst = (b,o,n) -> Rekorder.teil('X',b,o,n);
         byte[] buf = new byte[16384];
         try {
@@ -857,6 +879,7 @@ public class MainActivity extends Activity {
         if(n==1) kameraBlatt();
         if(n==2){ titel("Verbindung"); wert("Steuerung",()->frisch(funkAufMs)?funkAuf+" %":"–"); wert("Bild",()->frisch(funkAbMs)?funkAb+" %":"–"); wert("Bildrate§Funk",()->frisch(rateMs)?String.format(L,"%.1f Mbit/s",rate):"–"); wert("Kanal",()->frisch(kanalMs)?""+kanal:"–"); wert("Region",()->land==null?"–":land+norm(land));
             titel("Strom vom Controller"); schalter("Laden verweigern",nichtLaden,an -> { nichtLaden=an; getSharedPreferences("app",0).edit().putBoolean("nichtLaden",an).apply(); ladesperre.setze(an&&linkAuf); }); wert("Laden",()->!nichtLaden?"erlaubt":!linkAuf?"Controller nicht verbunden":ladesperre.stand); hinweis("Schont den Akku des Controllers. Braucht Root. Unter "+Ladesperre.AKKU_AUF+" % Akku lädt das Gerät trotzdem.");
+            observerPanel();
             titel("Übertragung ins WLAN"); hinweis("Zeigt das Livebild in VLC auf anderen Geräten im Heimnetz."); aktion(live.an()?"Übertragung stoppen":"Übertragung starten",live.an()?ROT:BLAU,v -> { liveToggle(); blattAuf(2); }); wert("Zuschauer",()->live.an()?""+live.zuschauer():"–"); }
         if(n==3){ titel("Mission"); wert("Geplant",()->missionInfo==null?"nein":"ja"); wert("Fortschritt",()->!stueckweise()?(flieger.fliegt?flieger.runden+" Runden":"–"):flieger.erreicht==0?missionZahl()+" Punkte":flieger.erreicht+" von "+missionZahl()); TextView mi=hinweis(""); blattWerte.add(()->{ String x=missionInfo==null?"Noch keine Mission.":missionInfo; Sprache.setze(mi,x); });
             aktion("1   Auf der Karte planen",FELD,v -> planerAuf()); aktion(flieger.erreicht>0?"2   Mission fortsetzen":"2   Mission fliegen",BLAU,v -> missionStart()); if(flieger.erreicht>0&&!flieger.fliegt){ hinweis("Weiter geht es ab Punkt "+(Flieger.ab(flieger.erreicht,missionZahl())+1)+"."); aktion("Von vorn beginnen",FELD,v -> { if(flieger.fliegt) return; flieger.ende(); flieger.erreicht=0; merkeMission(); blattAuf(3); }); } else hinweis("Die App fliegt die Drohne selbst. Controller und dieses Gerät müssen verbunden bleiben, die App im Vordergrund. Abbrechen mit STOPP"+(knueppelDa()?" oder einem Knüppel am Controller.":".")); aktion("Datei aus Downloads laden",0,v -> ladeMission()); }
@@ -985,6 +1008,68 @@ public class MainActivity extends Activity {
     private Object waerme; volatile boolean heiss=false;
     private void waermeAn(){ if(android.os.Build.VERSION.SDK_INT<29) return; android.os.PowerManager.OnThermalStatusChangedListener l=s->{ boolean h=s>=android.os.PowerManager.THERMAL_STATUS_SEVERE; Protokoll.i(TAG,"WAERME Stufe "+s); if(h&&!heiss) sys("Gerät ist heiß: Erkennung rechnet weniger"); heiss=h; }; waerme=l; getSystemService(android.os.PowerManager.class).addThermalStatusListener(l); }
     private void waermeAus(){ if(waerme!=null) getSystemService(android.os.PowerManager.class).removeThermalStatusListener((android.os.PowerManager.OnThermalStatusChangedListener)waerme); }
+
+    private volatile ObservationBridge observer;
+    private volatile long observerStart;
+    private boolean openingObserver;
+
+    private void observeFrame(int generation, BildTeiler.Bild frame) {
+        ObservationBridge target = observer;
+        if (target == null || !target.connected() || generation != verbindung) return;
+        long since = observerStart;
+        target.offer(frame, new Observation(uhr(), osdMs > since ? osdMs : 0,
+                lat, lon, hoehe, kurs, nick, roll, vNord, vOst, vRunter, sats,
+                akku, akkuMs > since ? akkuMs : 0, gimbal, gimbalMs > since ? gimbalMs : 0));
+    }
+
+    private synchronized void stopObserver() {
+        ObservationBridge old = observer;
+        observer = null;
+        if (old != null) new Thread(old::close, "icarus-close").start();
+    }
+
+    private void observerPanel() {
+        titel("Kairo · Project Icarus");
+        ObservationBridge current = observer;
+        if (current == null) {
+            hinweis("Nur Lesen: Video, GPS und Telemetrie über Loopback. Vertrauenswürdiger Tunnel erforderlich.");
+            aktion("Kairo-Stream starten", BLAU, v -> openObserver());
+        } else {
+            hinweis("Sitzungsschlüssel (privat)").setTextIsSelectable(false);
+            TextView key = hinweis("");
+            key.setText(current.token());
+            key.setTextIsSelectable(true);
+            wert("Kairo", () -> current.connected() ? "Kairo verbunden" : "Warte auf Kairo");
+            wert("Verworfene Bilder", () -> Long.toString(current.dropped()));
+            aktion("Kairo-Stream stoppen", ROT, v -> { stopObserver(); blattAuf(2); });
+        }
+    }
+
+    private void openObserver() {
+        if (!linkAuf) { sys("Erst Controller verbinden"); return; }
+        if (openingObserver || observer != null) return;
+        openingObserver = true;
+        int generation = verbindung;
+        new Thread(() -> {
+            try {
+                ObservationBridge next = new ObservationBridge(ObservationBridge.PORT);
+                synchronized (MainActivity.this) {
+                    if (generation != verbindung || !linkAuf) next.close();
+                    else {
+                        observerStart = uhr();
+                        observer = next;
+                    }
+                }
+            } catch (java.io.IOException | RuntimeException error) {
+                ui.post(() -> sys("Kairo-Stream nicht verfügbar"));
+            } finally {
+                ui.post(() -> {
+                    openingObserver = false;
+                    if (!isDestroyed() && reiter == 2) blattAuf(2);
+                });
+            }
+        }, "icarus-open").start();
+    }
 
     void liveToggle(){
         if(live.an()){ live.stopp(); zeige(); sys("Übertragung aus"); return; }

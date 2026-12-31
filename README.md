@@ -1,3 +1,20 @@
+# Project Icarus
+
+Project Icarus is Kairo Lab's project to give Kairo an aerial perspective through a DJI Mini 4K and RC-N1C. The first integration connects live camera frames to flight telemetry so Kairo can revisit the same view later.
+
+**Status** · Experimental. No Kairo flight commands are enabled. The original Android app still controls the aircraft. Flight reports and regression results below come from the upstream author. They do not establish compatibility with the Galaxy S22+ or Kairo.
+
+- [Kairo observation stream and replay](docs/ICARUS.md)
+- [Build the Android app](BUILD.md)
+- [Engineering handoff and remaining work](docs/HANDOFF.md)
+- [Kairo Lab](https://lab.kairo.icu)
+
+## Upstream
+
+Based on [swigggis/dji-mini4k-app](https://github.com/swigggis/dji-mini4k-app) at [14df3f3](https://github.com/WebWalker3D/Project-Icarus/tree/14df3f3e19921c0f335cf18577bca17c0a9e7f09). Original attribution, [license](LICENSE) and [third-party notices](THIRD_PARTY.md) apply. The following is the inherited Mini4K Bridge documentation.
+
+---
+
 # Mini4K Bridge — scripted control for the DJI Mini 4K (no SDK)
 
 A self-built Android app that talks to a **DJI Mini 4K** through the **DJI RC-N1C**
