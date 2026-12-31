@@ -49,7 +49,7 @@ revisit that original image. No flight is needed for this milestone.
 - Extract the remaining USB, camera and UI responsibilities incrementally.
   Keep protocol constants, translation dictionary keys, package and resource
   identifiers stable. Translate comments and internal names in reviewable
-  batches. New Kairo panel strings are currently English. Add localized entries.
+  batches. Review the translated Kairo panel labels with native speakers.
 - Benchmark aerial detection on consented footage before changing models.
   This branch contains no production Kairo connection or new flight input.
   Any future flight integration is a separate project stage requiring real

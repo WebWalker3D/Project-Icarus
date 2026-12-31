@@ -1032,20 +1032,21 @@ public class MainActivity extends Activity {
         titel("Kairo · Project Icarus");
         ObservationBridge current = observer;
         if (current == null) {
-            hinweis("Read-only video, GPS and telemetry over loopback. Requires a trusted tunnel.");
-            aktion("Start Kairo feed", BLAU, v -> openObserver());
+            hinweis("Nur Lesen: Video, GPS und Telemetrie über Loopback. Vertrauenswürdiger Tunnel erforderlich.");
+            aktion("Kairo-Stream starten", BLAU, v -> openObserver());
         } else {
-            hinweis("Session key (private)").setTextIsSelectable(false);
-            TextView key = hinweis(current.token());
+            hinweis("Sitzungsschlüssel (privat)").setTextIsSelectable(false);
+            TextView key = hinweis("");
+            key.setText(current.token());
             key.setTextIsSelectable(true);
-            wert("Kairo", () -> current.connected() ? "Connected" : "Waiting");
-            wert("Dropped frames", () -> Long.toString(current.dropped()));
-            aktion("Stop Kairo feed", ROT, v -> { stopObserver(); blattAuf(2); });
+            wert("Kairo", () -> current.connected() ? "Kairo verbunden" : "Warte auf Kairo");
+            wert("Verworfene Bilder", () -> Long.toString(current.dropped()));
+            aktion("Kairo-Stream stoppen", ROT, v -> { stopObserver(); blattAuf(2); });
         }
     }
 
     private void openObserver() {
-        if (!linkAuf) { sys("Connect the controller first"); return; }
+        if (!linkAuf) { sys("Erst Controller verbinden"); return; }
         if (openingObserver || observer != null) return;
         openingObserver = true;
         int generation = verbindung;
@@ -1060,7 +1061,7 @@ public class MainActivity extends Activity {
                     }
                 }
             } catch (java.io.IOException | RuntimeException error) {
-                ui.post(() -> sys("Kairo feed unavailable: " + error.getMessage()));
+                ui.post(() -> sys("Kairo-Stream nicht verfügbar"));
             } finally {
                 ui.post(() -> {
                     openingObserver = false;
