@@ -1,6 +1,17 @@
 # Building the APK
 
-There is no Gradle. The app is built with a plain command-line pipeline:
+## Icarus Gradle build
+
+Use JDK 17, Gradle 8.9 and Android SDK platform 35. Set ANDROID_HOME or
+use local.properties. From the project root run `gradle :app:assembleDebug`.
+The APK appears under `app/gradle-out/outputs/apk/debug/`. This path resolves
+ONNX from Maven Central directly. No manual fetch is needed. The Android
+application ID is inherited. A build signed with another key cannot update
+an installed copy. Back up recordings before changing installations.
+
+## Original shell build
+
+The upstream build uses a plain command-line pipeline:
 `aapt2 compile` → `aapt2 link` → `javac` → `d8` → `zipalign` → `apksigner`.
 The script that runs it is [`app/build.sh`](app/build.sh).
 
