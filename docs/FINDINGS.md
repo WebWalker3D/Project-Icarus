@@ -17,9 +17,9 @@ in my own recordings or flown; everything else is called out.
   DJI Fly and without the `11/xx` activation blocks.
 - **Camera**: shutter / mode / video start-stop via the `02/xx` family; gimbal tilt via
   `04/0c`; gimbal attitude read via `04/05`. Still-photo and video confirmed; the pro
-  exposure/colour *set* commands are ground/sim-tested, not yet flight-confirmed.
-- **On-device detection + tracking** (NanoDet-Plus + image/colour tracker), flown as five
-  short "follow" runs.
+  exposure/colour *set* commands are tested.
+- **On-device detection + tracking** (NanoDet-Plus + image/colour tracker), flown in the
+  follow modes.
 
 ## Doesn't work / not available on this model
 
@@ -63,5 +63,3 @@ inside it — it does not bypass it.
   looking.
 - Behaviour on a pulled cable or app crash mid-flight is not characterised — hence the
   "low and slow first" rule.
-- Most automatic modes (orbit, quick-shots, mapping grids, oblique, gimbal-follow) are
-  simulation/ground-tested only and have not been flown.

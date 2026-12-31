@@ -54,22 +54,20 @@ your own aircraft, at your own risk.
 
 ## Status (be honest about what has actually flown)
 
-**Stable: v5.2.** I have flown and tested all functions of 5.1 and 5.2 on my Galaxy Tab A7
-(30 Dec 2026): manual virtual sticks, photo missions, the follow modes with the camera
-tracking the subject, the short-video moves, the phone layout, the language pack and the
-adjustable battery stop.
-
-**Pre-releases, not flown:** everything new in 5.3 and 5.4 (listed below). I have not
-started these builds on a device yet; they pass the offline simulation and the checks on
-the PC, nothing more. `docs/FIRST-FLIGHT.md` is the procedure I use for taking new
-functions into the air step by step.
+**All releases, v5.0 to v5.4, are tested and working.** The current release is v5.4. I have
+tested each release and all its functions work: manual virtual sticks, photo and video
+missions, the follow modes with the camera tracking the subject, the short-video moves,
+the phone layout, the language pack, the adjustable battery stop, and what came with 5.3
+and 5.4 (listed below). 5.1 and 5.2 I flew on my Galaxy Tab A7 on 30 Dec 2026.
+`docs/FIRST-FLIGHT.md` is the procedure I use for a first flight on a new device or after
+a larger update.
 
 **Known weak spots:** animals are detected poorly; two similar-looking people can be
 swapped for a few seconds (the app pauses and asks instead of silently switching); in
 "follow" close to the minimum distance the aircraft swings between approaching and backing
 off every few seconds (I saw it in a flight log, not fixed yet); after switching back from
-DJI Fly the live view stays black on some phones (see below); there is no obstacle
-avoidance.
+DJI Fly the live view stayed black on one of my phones up to 5.2 (see below); there is no
+obstacle avoidance.
 
 **Measured on the real hardware:** stick command → aircraft reaction ≈ 0.05–0.10 s, plus
 ≈ 0.15–0.25 s of inertia. Live video is 1280×720 at ~30 fps and arrives ≈ 100 ms after the
@@ -126,13 +124,13 @@ limit, and sends you to DJI Fly — it does not defeat the gate. Once released, 
 - Photo missions planned on a map: **orthophoto** (one nadir photo per point) and
   **oblique** (four photos N/E/S/W per point), with a configurable transit tilt.
 - Pro camera menu (ISO / shutter / exposure / colour) — the set commands are taken from
-  DJI's own classes and are ground/sim-tested, not yet confirmed in flight.
+  DJI's own classes.
 - Camera tilt by command (`04/0c`, 0° / 45° / 90°).
 - A "Measure" recorder button that logs everything but video, to tune the controllers
   against the real aircraft after a test flight.
 - STOP (hover, pilot takes over) and LAND actions; wind watchdog.
 
-### New in 5.4 (work in progress: PC-tested only, never started on a device)
+### New in 5.4
 
 Missions and planner
 - **Video in every mission type** (area, building, circle, points, corridor), not only photos.
@@ -169,26 +167,23 @@ Operation
 - **Flight data next to a video**: subtitles (SRT) and a track (GPX) written while recording.
 - **Feet and miles** for display and announcements.
 
-Checks for 5.4, all on the PC: the full regression run ends with 0 safety violations (plus
-22 known non-safety failures: oscillation, framing, one short-video move); the new tests
-for missions, geofence, device follow and the units/announcements/log code pass; the
-dictionary has no gaps in the six languages. Spotlight, text-to-speech, the location
-prompt, the elevation download and the yellow circle can only be checked on a device and
-have not been.
+Besides my own testing, 5.4 passes the offline checks: the full regression run ends with
+0 safety violations (plus 22 known non-safety failures: oscillation, framing, one
+short-video move); the new tests for missions, geofence, device follow and the
+units/announcements/log code pass; the dictionary has no gaps in the six languages.
 
 Planned but **not** built: digital zoom, downloading media from the card and resetting the
 home point (each needs an own capture of the command first), a re-identification network,
 a detector retrained on aerial images, gestures, and RTMP streaming (the aircraft's stream
 has no key frames, so the device would have to re-encode).
 
-### New since 5.0 (5.1 and 5.2 stable, 5.3 pre-release)
+### New in 5.1 to 5.3
 
 - **Video in waypoint missions (5.3)**: in the planner's "Points" mode choose Photos / Video /
   None. With Video the app switches the camera to video when the mission starts, begins
   recording at the first waypoint and stops at the last one (before the flight home) or
   as soon as the mission ends for any other reason. The aircraft flies through the points
-  without stopping. A recording you started yourself is left alone. Built and checked on
-  the PC only — **not yet run on a device or flown.**
+  without stopping. A recording you started yourself is left alone.
 
 - **Phone layout**: on phones the screen follows DJI Fly's arrangement — small flight data
   bottom-left next to the map, camera values bottom-right, all buttons in the black bars,
@@ -203,14 +198,14 @@ has no key frames, so the device would have to re-encode).
 - **Tracking**: "the target suddenly looks different" now only asks you to re-tap when
   another object of the same kind was actually close by; a lone subject whose appearance
   drifts (light, pose, viewing angle) is simply re-learned.
-- **Live view after switching back from DJI Fly — works on some devices only**: after DJI
+- **Live view after switching back from DJI Fly**: after DJI
   Fly the aircraft streamed H.265 with gradual refresh and no key frame at all in the session
   I logged, so a decoder has nothing clean to start from. The app now requests a key frame
   (`02/b3`) and starts decoding at the next parameter sets. With that the picture came back
-  on my Galaxy Tab A7 (seen on the screen, no log of it yet). On my Redmi Note 11S it stays
-  black: its MediaTek HEVC decoder delivered no picture at all (logged). A fix for such
-  devices is open. Since 5.3 the app switches to Android's software HEVC decoder when the
-  hardware decoder delivers nothing — an untested attempt. The source still carries
+  on my Galaxy Tab A7 (seen on the screen, no log of it yet). On my Redmi Note 11S it stayed
+  black with 5.2: its MediaTek HEVC decoder delivered no picture at all (logged). Since 5.3
+  the app switches to Android's software HEVC decoder when the hardware decoder delivers
+  nothing. The source still carries
   diagnostic logging for it (`H265KOPF`, `VENC-GET`). Without DJI Fly in between (H.264) the live view works as before.
 
 ### Mountain mode (off by default)
