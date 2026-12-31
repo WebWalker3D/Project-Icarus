@@ -101,7 +101,7 @@ final class ObservationBridge implements Closeable {
                 continue;
             }
             BildTeiler.Bild b = s.frame;
-            boolean restart = last < 0 || s.id != last + 1 || h264 != b.h264;
+            boolean restart = (b.schluessel && b.vorspann == null) || last < 0 || s.id != last + 1 || h264 != b.h264;
             if (restart && !b.schluessel) continue;
             h264 = b.h264;
             last = s.id;

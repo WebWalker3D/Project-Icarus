@@ -1,6 +1,7 @@
 """Record or replay the Project Icarus observation stream. Python 3.10+."""
 import argparse
 import getpass
+import itertools
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 
 MAGIC = b"ICARUS1\n"
@@ -21,9 +23,13 @@ def exact(stream, size):
     return data
 
 
-def records(stream):
+def records(stream, start_offset=None):
     if exact(stream, len(MAGIC)) != MAGIC:
         raise ValueError("invalid session key or stream version")
+    if start_offset is not None:
+        if start_offset < len(MAGIC):
+            raise ValueError("invalid restart offset")
+        stream.seek(start_offset)
     last_id, last_ms, codec = 0, -1, None
     while True:
         size = stream.read(4)
@@ -62,10 +68,13 @@ def capture(port, path):
             first = next(it, None)
             if first is None:
                 raise ValueError("no frames received")
-            import itertools
+            restart_offset = None
             with path.open("xb") as out:
                 out.write(MAGIC)
                 for row, raw, data in itertools.chain([first], it):
+                    if row["restart"]:
+                        restart_offset = out.tell()
+                    row["restart_offset"] = restart_offset
                     row["offset"] = out.tell()
                     out.write(struct.pack(">II", len(raw), len(data)) + raw + data)
                     out.flush()
@@ -74,8 +83,13 @@ def capture(port, path):
 
 def replay(path, speed):
     start = None
+    offset = len(MAGIC)
     with path.open("rb") as src:
         for row, _, _ in records(src):
+            if row["restart"]:
+                restart_offset = offset
+            row.update(offset=offset, restart_offset=restart_offset)
+            offset = src.tell()
             stamp = row["observation"]["arrival_ms"]
             if start is None:
                 start = time.monotonic()
@@ -85,11 +99,10 @@ def replay(path, speed):
             print(json.dumps(row, separators=(",", ":")), flush=True)
 
 
-def still(path, target, output):
+def still(path, target, output, start_offset=None):
     """Decode from the most recent restart through the requested access unit."""
-    import tempfile
     with path.open("rb") as src, tempfile.TemporaryFile() as segment:
-        for row, _, data in records(src):
+        for row, _, data in records(src, start_offset):
             if row["restart"]:
                 segment.seek(0)
                 segment.truncate()
@@ -101,9 +114,9 @@ def still(path, target, output):
                 segment.seek(0)
                 with tempfile.TemporaryDirectory() as directory:
                     subprocess.run(
-                    ["ffmpeg", "-v", "error", "-xerror", "-f", row["codec"], "-i", "pipe:0",
-                     "-an", "-f", "image2", "-update", "1", "-c:v", "png", "-y",
-                     "last.png"], stdin=segment, cwd=directory, check=True
+                        ["ffmpeg", "-v", "error", "-xerror", "-f", row["codec"], "-i", "pipe:0",
+                         "-an", "-f", "image2", "-update", "1", "-c:v", "png", "-y",
+                         "last.png"], stdin=segment, cwd=directory, check=True
                     )
                     with output.open("xb") as dest:
                         dest.write((Path(directory) / "last.png").read_bytes())
@@ -125,6 +138,7 @@ def main():
     image = sub.add_parser("still")
     image.add_argument("id", type=int)
     image.add_argument("png", type=Path)
+    image.add_argument("--restart-offset", type=int)
     for command in (record, play, image):
         command.add_argument("capture", type=Path)
     args = parser.parse_args()
@@ -135,7 +149,7 @@ def main():
             parser.error("speed must be between 0 and 1000")
         replay(args.capture, args.speed)
     else:
-        still(args.capture, args.id, args.png)
+        still(args.capture, args.id, args.png, args.restart_offset)
 
 
 if __name__ == "__main__":

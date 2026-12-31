@@ -40,11 +40,16 @@ class Bridge(unittest.TestCase):
         self.assertEqual(rows[0]["observation"]["flight_age_ms"], 100)
         replay = sp.check_output(cli + ["replay", path])
         self.assertEqual([json.loads(line) for line in replay.splitlines()],
-                         [{k: v for k, v in r.items() if k != "offset"} for r in rows])
-        for i in (2, 4):
+                         rows)
+        for row in rows:
+            i = row["id"]
             out = root / f"{i}.png"
-            sp.run(cli + ["still", str(i), out, path], check=True)
+            sp.run(cli + ["still", str(i), out, path, "--restart-offset", str(row["restart_offset"])], check=True)
             self.assertTrue(out.read_bytes().startswith(b"\x89PNG"))
+            rgb = sp.check_output(["ffmpeg", "-v", "error", "-i", out, "-pix_fmt", "rgb24",
+                                   "-f", "rawvideo", "pipe:1"])
+            self.assertGreater(rgb[0 if i == 2 else 2], 240)
+            self.assertLess(rgb[2 if i == 2 else 0], 15)
         with self.assertRaises(ValueError):
             list(icarus.records(io.BytesIO(path.read_bytes()[:-1])))
         with self.assertRaises(ValueError):
